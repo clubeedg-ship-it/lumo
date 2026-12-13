@@ -1,0 +1,9 @@
+_.LINE 0,0 1000,0 1000,500 0,500 _C
+_.CIRCLE 500,250 150
+_.TEXT 50,550 50 0 Hermes PoC
+(setq f (open "C:/hermes/poc/report.txt" "w"))
+(write-line (strcat "entities=" (itoa (sslength (ssget "X"))) " acadver=" (getvar "ACADVER") " product=" (getvar "PRODUCT")) f)
+(close f)
+_.SAVEAS 2018 C:/hermes/poc/out.dwg
+_.DXFOUT C:/hermes/poc/out.dxf 16
+

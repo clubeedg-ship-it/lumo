@@ -1,0 +1,41 @@
+(load "C:/hermes/horeca/horeca.lsp")
+_.ZOOM _E
+_.SAVEAS 2018 C:/hermes/horeca/jan-van-94-horeca.dwg
+_.-PLOT
+Y
+Model
+PublishToWeb PNG.pc3
+
+L
+N
+W
+13300,-20000
+34300,1800
+F
+C
+Y
+acad.ctb
+Y
+A
+C:/hermes/horeca/horeca-bg.png
+N
+Y
+_.-PLOT
+Y
+Model
+DWG To PDF.pc3
+ISO full bleed A3 (420.00 x 297.00 MM)
+M
+L
+N
+E
+F
+C
+Y
+acad.ctb
+Y
+A
+C:/hermes/horeca/jan-van-94-horeca.pdf
+N
+Y
+

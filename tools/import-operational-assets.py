@@ -25,6 +25,7 @@ DIRECTORIES = [
     '06-viewers/cart-3d',
     '08-ce-operations/operations/scripts',
     '08-ce-operations/operations/tests',
+    '09-cadwin',
 ]
 FILES = [
     '08-ce-operations/operations/CORE-RESULT.md',

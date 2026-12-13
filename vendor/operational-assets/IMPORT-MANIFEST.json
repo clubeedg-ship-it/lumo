@@ -1,6 +1,6 @@
 {
   "name": "lumo-operational-assets",
-  "generated_at": "2026-12-13T02:11:29.652933+00:00",
+  "generated_at": "2026-12-13T02:12:52.329948+00:00",
   "source_export": "/home/otavio/executive/exports/cutting-edge-operational-assets-20261212/cutting-edge-operational-assets",
   "included_groups": [
     "01-hermes/skills/3d",
@@ -10,6 +10,7 @@
     "06-viewers/cart-3d",
     "08-ce-operations/operations/scripts",
     "08-ce-operations/operations/tests",
+    "09-cadwin",
     "08-ce-operations/operations/CORE-RESULT.md",
     "08-ce-operations/operations/TOMDIX-SPEC.md",
     "09-cadwin/README.md",
@@ -3062,6 +3063,94 @@
       "source_path": "/home/otavio/executive/exports/cutting-edge-operational-assets-20261212/cutting-edge-operational-assets/09-cadwin/README.md",
       "sha256": "2d2c7307961bcd4645cc7e9d2d18d2553179559aef64df1d5f1744d9aaa4683c",
       "bytes": 1049,
+      "status": "reusable-operational-tool"
+    },
+    {
+      "path": "vendor/operational-assets/09-cadwin/dump.py",
+      "source_archive_path": "09-cadwin/dump.py",
+      "source_path": "/home/otavio/executive/exports/cutting-edge-operational-assets-20261212/cutting-edge-operational-assets/09-cadwin/dump.py",
+      "sha256": "01328e8e2daf597379c5aa3118e39a50b085cad367b69e140e4d25f5a3004c5e",
+      "bytes": 676,
+      "status": "reusable-operational-tool"
+    },
+    {
+      "path": "vendor/operational-assets/09-cadwin/dump2.py",
+      "source_archive_path": "09-cadwin/dump2.py",
+      "source_path": "/home/otavio/executive/exports/cutting-edge-operational-assets-20261212/cutting-edge-operational-assets/09-cadwin/dump2.py",
+      "sha256": "636ab98856de4b497c663375343c7e1edfc9f786c0d13ab9b578fe17b9d8df4f",
+      "bytes": 643,
+      "status": "reusable-operational-tool"
+    },
+    {
+      "path": "vendor/operational-assets/09-cadwin/horeca/gen_horeca.py",
+      "source_archive_path": "09-cadwin/horeca/gen_horeca.py",
+      "source_path": "/home/otavio/executive/exports/cutting-edge-operational-assets-20261212/cutting-edge-operational-assets/09-cadwin/horeca/gen_horeca.py",
+      "sha256": "749f6d09aad21be0c411f238e6d6ad0d1eac6eef41c56612fbbf0a46e7ac40b8",
+      "bytes": 6712,
+      "status": "reusable-operational-tool"
+    },
+    {
+      "path": "vendor/operational-assets/09-cadwin/horeca/horeca.lsp",
+      "source_archive_path": "09-cadwin/horeca/horeca.lsp",
+      "source_path": "/home/otavio/executive/exports/cutting-edge-operational-assets-20261212/cutting-edge-operational-assets/09-cadwin/horeca/horeca.lsp",
+      "sha256": "f83f479fb66f1346fdadea0e432d01d41bebce8420277b5f3d25cdb8583dd3c1",
+      "bytes": 7415,
+      "status": "reusable-operational-tool"
+    },
+    {
+      "path": "vendor/operational-assets/09-cadwin/horeca/preview.py",
+      "source_archive_path": "09-cadwin/horeca/preview.py",
+      "source_path": "/home/otavio/executive/exports/cutting-edge-operational-assets-20261212/cutting-edge-operational-assets/09-cadwin/horeca/preview.py",
+      "sha256": "0498c027d313d66dd41bfbc4bd97ab1b6a87253bbbf4e4afc86b5ffd5f3e9e41",
+      "bytes": 1697,
+      "status": "reusable-operational-tool"
+    },
+    {
+      "path": "vendor/operational-assets/09-cadwin/horeca/run.scr",
+      "source_archive_path": "09-cadwin/horeca/run.scr",
+      "source_path": "/home/otavio/executive/exports/cutting-edge-operational-assets-20261212/cutting-edge-operational-assets/09-cadwin/horeca/run.scr",
+      "sha256": "5a06f09d64cf912f2cf6648dbd360d5f23c38f294e4b96ab2c4c238f1d3801ab",
+      "bytes": 404,
+      "status": "reusable-operational-tool"
+    },
+    {
+      "path": "vendor/operational-assets/09-cadwin/inspect_dxf.py",
+      "source_archive_path": "09-cadwin/inspect_dxf.py",
+      "source_path": "/home/otavio/executive/exports/cutting-edge-operational-assets-20261212/cutting-edge-operational-assets/09-cadwin/inspect_dxf.py",
+      "sha256": "556e64e2d88023a14705787a870536e3813fd2eb0b404ec95adfdfad6f6ced7a",
+      "bytes": 612,
+      "status": "reusable-operational-tool"
+    },
+    {
+      "path": "vendor/operational-assets/09-cadwin/poc/plot.scr",
+      "source_archive_path": "09-cadwin/poc/plot.scr",
+      "source_path": "/home/otavio/executive/exports/cutting-edge-operational-assets-20261212/cutting-edge-operational-assets/09-cadwin/poc/plot.scr",
+      "sha256": "63bbd9f60f15e22f31047080dfa496c4e246a9d0b46ed9ac8324bc4557069c2a",
+      "bytes": 114,
+      "status": "reusable-operational-tool"
+    },
+    {
+      "path": "vendor/operational-assets/09-cadwin/poc/test.scr",
+      "source_archive_path": "09-cadwin/poc/test.scr",
+      "source_path": "/home/otavio/executive/exports/cutting-edge-operational-assets-20261212/cutting-edge-operational-assets/09-cadwin/poc/test.scr",
+      "sha256": "19fffb23337672dc7f808306b1e4353d95a7999b224de78b56a705cb00efaed0",
+      "bytes": 352,
+      "status": "reusable-operational-tool"
+    },
+    {
+      "path": "vendor/operational-assets/09-cadwin/render.py",
+      "source_archive_path": "09-cadwin/render.py",
+      "source_path": "/home/otavio/executive/exports/cutting-edge-operational-assets-20261212/cutting-edge-operational-assets/09-cadwin/render.py",
+      "sha256": "d441ab7765cef501b6f01875c7338182e32bfed856201a85797a332092223665",
+      "bytes": 1054,
+      "status": "reusable-operational-tool"
+    },
+    {
+      "path": "vendor/operational-assets/09-cadwin/setup-cadwin.ps1",
+      "source_archive_path": "09-cadwin/setup-cadwin.ps1",
+      "source_path": "/home/otavio/executive/exports/cutting-edge-operational-assets-20261212/cutting-edge-operational-assets/09-cadwin/setup-cadwin.ps1",
+      "sha256": "b89ff50ea96fc164ee3d24b8dc2e17f2c200a39bf711537df8775fde6a6f664b",
+      "bytes": 2671,
       "status": "reusable-operational-tool"
     }
   ]
