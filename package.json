@@ -1,0 +1,11 @@
+{
+  "name": "lumo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Generic interior analysis viewer: enter, measure and budget any space.",
+  "scripts": {
+    "serve": "python3 -m http.server 8080 --directory public",
+    "test": "node tools/manifest-check.mjs"
+  }
+}

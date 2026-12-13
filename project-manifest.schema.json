@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumo.oopuo.nl/schemas/project-manifest-v1.json",
+  "title": "Lumo project manifest",
+  "type": "object",
+  "required": ["schema", "name", "model", "units", "camera", "bounds", "tools"],
+  "properties": {
+    "schema": {"const": "lumo/project@1"},
+    "name": {"type": "string", "minLength": 1},
+    "model": {"type": "string", "pattern": "\\.(glb|gltf)$"},
+    "units": {"enum": ["m", "mm"]},
+    "camera": {
+      "type": "object",
+      "required": ["eye_height_m", "start"],
+      "properties": {
+        "eye_height_m": {"type": "number", "exclusiveMinimum": 0},
+        "start": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}
+      },
+      "additionalProperties": false
+    },
+    "bounds": {
+      "type": "object",
+      "required": ["min", "max"],
+      "properties": {
+        "min": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+        "max": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+      },
+      "additionalProperties": false
+    },
+    "source": {"type": "object"},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "tools": {
+      "type": "object",
+      "properties": {
+        "walk": {"type": "boolean"},
+        "linear": {"type": "boolean"},
+        "surface": {"type": "boolean"},
+        "budget": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
