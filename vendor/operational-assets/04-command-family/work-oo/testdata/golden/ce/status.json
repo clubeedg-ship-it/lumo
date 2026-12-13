@@ -1,0 +1,157 @@
+{
+ "command": "ce status",
+ "tier": "R",
+ "declaration": {
+  "name": "status",
+  "tier": "R",
+  "summary": "Phase, open items, overdue items and money of this project (--all: every project)",
+  "args": [],
+  "flags": [
+   {
+    "name": "all",
+    "type": "bool",
+    "desc": "all valid projects"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "all": {
+      "description": "all valid projects",
+      "type": "boolean"
+     },
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "overdue_total": {
+    "type": "integer"
+   },
+   "projects": {
+    "items": {
+     "properties": {
+      "actual_cost": {
+       "type": "number"
+      },
+      "client": {
+       "type": "string"
+      },
+      "next_steps": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "offer_total_incl_vat": {
+       "type": "number"
+      },
+      "overdue": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "slug": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "actual_cost",
+      "client",
+      "next_steps",
+      "offer_total_incl_vat",
+      "overdue",
+      "slug",
+      "status"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "count",
+   "overdue_total",
+   "projects"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "overdue_total": "number",
+  "projects": [
+   {
+    "actual_cost": "number",
+    "client": "string",
+    "next_steps": "[]",
+    "offer_total_incl_vat": "number",
+    "overdue": "[]",
+    "slug": "string",
+    "status": "string"
+   }
+  ]
+ }
+}

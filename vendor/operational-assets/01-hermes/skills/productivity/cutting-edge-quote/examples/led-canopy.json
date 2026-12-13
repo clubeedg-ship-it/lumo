@@ -1,0 +1,25 @@
+{
+  "title": "LED-canopy",
+  "subtitle": "Gebogen aluminium lichtlijn · 8,5 × 4,4 m · 237,6 m profiel",
+  "date": "2026-10-02",
+  "valid_days": 14,
+  "intro": "Een decoratieve canopy van 72 gebogen aluminium profielen met één doorlopende, dimbare lichtlijn. Rond, gesloten profiel zoals ontworpen; gecoat ná het buigen; compleet geleverd en gemonteerd door één partij.",
+  "items": [
+    {"name": "Profiel & buigwerk", "description": "Aluminium rond profiel Ø 34 mm, 237,6 m, op maat gewalst naar de tekening in alle radii, inclusief alle verbindingsstukken", "amount": 7799},
+    {"name": "Poedercoating", "description": "Gecoat ná het buigen, in de RAL-kleur van uw keuze. Geen scheurtjes, geen naden", "amount": 1758},
+    {"name": "Verlichting", "description": "Doorlopende COB-ledlijn, 2700 K warm wit, CRI 90, dimbaar, geen zichtbare ledpuntjes. Inclusief voedingen, dimmers en bediening", "amount": 2919},
+    {"name": "Ontwerp & tekening", "description": "Productietekening met alle radii en lengtes", "amount": 607},
+    {"name": "Transport & montage", "description": "Levering en montage door twee monteurs in twee dagen", "amount": 2791}
+  ],
+  "total": 15874,
+  "specs": [
+    "Profiel: aluminium, rond Ø 34 mm, gesloten doorsnede · 72 delen, 237,6 m · gewalst in 7 radii (R380–R990) volgens tekening",
+    "Afwerking: poedercoating in RAL-kleur naar keuze, aangebracht na het buigen",
+    "Verlichting: COB-led 24 V, 2700 K, CRI 90, doorlopend zonder zichtbare punten · traploos dimbaar · gevoed in secties voor gelijkmatige helderheid",
+    "Montage: twee monteurs, twee werkdagen, inclusief transport"
+  ],
+  "conditions": [
+    "50% bij opdracht, 50% bij oplevering · Geldig 14 dagen · RAL-kleur te bevestigen bij opdracht",
+    "Niet genoemd is niet inbegrepen; meerwerk alleen na akkoord · Elektrische aansluiting op 230 V ter plaatse door opdrachtgever"
+  ]
+}

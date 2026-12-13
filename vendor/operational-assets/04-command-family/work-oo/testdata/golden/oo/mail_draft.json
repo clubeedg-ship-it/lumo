@@ -1,0 +1,176 @@
+{
+ "command": "oo mail draft",
+ "tier": "W",
+ "declaration": {
+  "name": "mail draft",
+  "tier": "W",
+  "summary": "Create a local draft (reply to a message or a new mail); nothing is sent",
+  "args": [],
+  "flags": [
+   {
+    "name": "reply",
+    "type": "string",
+    "desc": "message id to answer"
+   },
+   {
+    "name": "to",
+    "type": "string",
+    "desc": "recipient address"
+   },
+   {
+    "name": "account",
+    "type": "string",
+    "desc": "sending account (required with --to)"
+   },
+   {
+    "name": "subject",
+    "type": "string"
+   },
+   {
+    "name": "body",
+    "type": "path",
+    "desc": "file or h: handle with the body"
+   },
+   {
+    "name": "attach",
+    "type": "path",
+    "desc": "file to attach (repeatable)",
+    "repeat": true
+   }
+  ],
+  "needs": [
+   "mailgate"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "account": {
+      "description": "sending account (required with --to)",
+      "type": "string"
+     },
+     "attach": {
+      "description": "file to attach (repeatable)",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "body": {
+      "description": "file or h: handle with the body",
+      "type": "string"
+     },
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "reply": {
+      "description": "message id to answer",
+      "type": "string"
+     },
+     "subject": {
+      "description": "",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "to": {
+      "description": "recipient address",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "account": {
+    "type": "string"
+   },
+   "attachments": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "body_preview": {
+    "type": "string"
+   },
+   "draft": {
+    "type": "string"
+   },
+   "send_with": {
+    "type": "string"
+   },
+   "subject": {
+    "type": "string"
+   },
+   "to": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "account",
+   "attachments",
+   "body_preview",
+   "draft",
+   "send_with",
+   "subject",
+   "to"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "account": "string",
+  "attachments": "[]",
+  "body_preview": "string",
+  "draft": "string",
+  "send_with": "string",
+  "subject": "string",
+  "to": "string"
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "command": "ce offer build",
+ "tier": "W",
+ "declaration": {
+  "name": "offer build",
+  "tier": "W",
+  "summary": "Build the offer (JSON, HTML, PDF) from scope and cost; revisions are numbered",
+  "args": [],
+  "flags": [
+   {
+    "name": "new-rev",
+    "type": "bool",
+    "desc": "start a new revision (needed once the latest is sent)"
+   },
+   {
+    "name": "lang",
+    "type": "string",
+    "default": "nl",
+    "enum": [
+     "nl",
+     "en"
+    ]
+   },
+   {
+    "name": "template",
+    "type": "string",
+    "default": "standard"
+   },
+   {
+    "name": "scenario",
+    "type": "string",
+    "desc": "cost scenario to price from",
+    "default": "base"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "lang": {
+      "default": "nl",
+      "description": "",
+      "enum": [
+       "nl",
+       "en"
+      ],
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "new-rev": {
+      "description": "start a new revision (needed once the latest is sent)",
+      "type": "boolean"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "scenario": {
+      "default": "base",
+      "description": "cost scenario to price from",
+      "type": "string"
+     },
+     "template": {
+      "default": "standard",
+      "description": "",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "dir": {
+    "type": "string"
+   },
+   "html": {
+    "type": "string"
+   },
+   "json": {
+    "type": "string"
+   },
+   "lines": {
+    "type": "integer"
+   },
+   "new_rev": {
+    "type": "boolean"
+   },
+   "number": {
+    "type": "string"
+   },
+   "pdf": {
+    "type": "string"
+   },
+   "rev": {
+    "type": "integer"
+   },
+   "status": {
+    "type": "string"
+   },
+   "subtotal": {
+    "type": "number"
+   },
+   "total": {
+    "type": "number"
+   },
+   "vat": {
+    "type": "number"
+   }
+  },
+  "required": [
+   "dir",
+   "html",
+   "json",
+   "lines",
+   "new_rev",
+   "number",
+   "pdf",
+   "rev",
+   "status",
+   "subtotal",
+   "total",
+   "vat"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "dir": "string",
+  "html": "string",
+  "json": "string",
+  "lines": "number",
+  "new_rev": "bool",
+  "number": "string",
+  "pdf": "string",
+  "rev": "number",
+  "status": "string",
+  "subtotal": "number",
+  "total": "number",
+  "vat": "number"
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "command": "oo schema",
+ "tier": "R",
+ "declaration": {
+  "name": "schema",
+  "tier": "R",
+  "summary": "JSON Schema for a command's arguments and output",
+  "args": [
+   {
+    "name": "cmd",
+    "type": "string",
+    "desc": "command words, e.g. svc restart",
+    "required": true,
+    "variadic": true
+   }
+  ],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "cmd": {
+      "description": "command words, e.g. svc restart",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "cmd"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "command": {
+    "type": "string"
+   },
+   "input": {
+    "additionalProperties": {},
+    "type": "object"
+   },
+   "output": {
+    "additionalProperties": {},
+    "type": "object"
+   }
+  },
+  "required": [
+   "command",
+   "input",
+   "output"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "command": "string",
+  "input": {
+   "properties": {
+    "args": {
+     "properties": {
+      "unit": {
+       "description": "string",
+       "type": "string"
+      }
+     },
+     "required": [
+      "string"
+     ],
+     "type": "string"
+    },
+    "flags": {
+     "properties": {
+      "bytes": {
+       "description": "string",
+       "type": "string"
+      },
+      "dry-run": {
+       "description": "string",
+       "type": "string"
+      },
+      "fields": {
+       "description": "string",
+       "type": "string"
+      },
+      "limit": {
+       "description": "string",
+       "type": "string"
+      },
+      "on": {
+       "description": "string",
+       "type": "string"
+      },
+      "output": {
+       "description": "string",
+       "enum": [
+        "string"
+       ],
+       "type": "string"
+      },
+      "quiet": {
+       "description": "string",
+       "type": "string"
+      },
+      "timeout": {
+       "description": "string",
+       "type": "string"
+      },
+      "verbose": {
+       "description": "string",
+       "type": "string"
+      },
+      "wait-healthy": {
+       "description": "string",
+       "type": "string"
+      },
+      "wait-timeout": {
+       "default": "string",
+       "description": "string",
+       "type": "string"
+      }
+     },
+     "type": "string"
+    }
+   },
+   "type": "string"
+  },
+  "output": {
+   "properties": {
+    "cmd": {
+     "type": "string"
+    },
+    "data": {
+     "properties": {
+      "action": {
+       "type": "string"
+      },
+      "active_after": {
+       "type": "string"
+      },
+      "healthy": {
+       "type": "string"
+      },
+      "log_tail": {
+       "type": "string"
+      },
+      "scope": {
+       "type": "string"
+      },
+      "sub_after": {
+       "type": "string"
+      },
+      "unit": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "string"
+     ],
+     "type": "string"
+    },
+    "error": {
+     "properties": {
+      "code": {
+       "type": "string"
+      },
+      "fix": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "string"
+     ],
+     "type": "string"
+    },
+    "log": {
+     "type": "string"
+    },
+    "next": {
+     "items": {
+      "type": "string"
+     },
+     "type": "string"
+    },
+    "ok": {
+     "type": "string"
+    },
+    "snap": {
+     "type": "string"
+    },
+    "tier": {
+     "enum": [
+      "string"
+     ]
+    },
+    "truncated": {
+     "properties": {
+      "handle": {
+       "type": "string"
+      },
+      "shown": {
+       "type": "string"
+      },
+      "total": {
+       "type": "string"
+      }
+     },
+     "type": "string"
+    }
+   },
+   "required": [
+    "string"
+   ],
+   "type": "string"
+  }
+ }
+}

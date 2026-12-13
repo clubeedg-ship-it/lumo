@@ -1,0 +1,174 @@
+{
+ "command": "oo repo ls",
+ "tier": "R",
+ "declaration": {
+  "name": "repo ls",
+  "tier": "R",
+  "summary": "One row per repo: branch, dirty files, ahead/behind",
+  "args": [],
+  "flags": [
+   {
+    "name": "root",
+    "type": "path",
+    "desc": "directory to scan (default ~/work)"
+   },
+   {
+    "name": "dirty",
+    "type": "bool",
+    "desc": "only repos with uncommitted changes"
+   },
+   {
+    "name": "ahead",
+    "type": "bool",
+    "desc": "only repos with unpushed commits"
+   }
+  ],
+  "needs": [
+   "git"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "ahead": {
+      "description": "only repos with unpushed commits",
+      "type": "boolean"
+     },
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dirty": {
+      "description": "only repos with uncommitted changes",
+      "type": "boolean"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "root": {
+      "description": "directory to scan (default ~/work)",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "repos": {
+    "items": {
+     "properties": {
+      "ahead": {
+       "type": "integer"
+      },
+      "behind": {
+       "type": "integer"
+      },
+      "branch": {
+       "type": "string"
+      },
+      "dirty": {
+       "type": "integer"
+      },
+      "last_commit": {
+       "type": "string"
+      },
+      "last_commit_at": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      },
+      "upstream": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "ahead",
+      "behind",
+      "branch",
+      "dirty",
+      "name",
+      "path"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "root": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "count",
+   "repos",
+   "root"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "repos": [
+   {
+    "ahead": "number",
+    "behind": "number",
+    "branch": "string",
+    "dirty": "number",
+    "last_commit": "string",
+    "last_commit_at": "string",
+    "name": "string",
+    "path": "string"
+   }
+  ],
+  "root": "string"
+ }
+}

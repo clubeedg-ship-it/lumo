@@ -1,0 +1,126 @@
+{
+ "command": "oo svc disable",
+ "tier": "W",
+ "declaration": {
+  "name": "svc disable",
+  "tier": "W",
+  "tier_note": "tier depends on arguments (see summary)",
+  "summary": "Disable a unit (D for protected units)",
+  "args": [
+   {
+    "name": "unit",
+    "type": "string",
+    "desc": "systemd unit name",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "needs": [
+   "systemctl"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "unit": {
+      "description": "systemd unit name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "unit"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "action": {
+    "type": "string"
+   },
+   "active_after": {
+    "type": "string"
+   },
+   "healthy": {
+    "type": "boolean"
+   },
+   "log_tail": {
+    "type": "string"
+   },
+   "scope": {
+    "type": "string"
+   },
+   "sub_after": {
+    "type": "string"
+   },
+   "unit": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "action",
+   "active_after",
+   "scope",
+   "sub_after",
+   "unit"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "action": "string",
+  "active_after": "string",
+  "scope": "string",
+  "sub_after": "string",
+  "unit": "string"
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "command": "ce profit",
+ "tier": "R",
+ "declaration": {
+  "name": "profit",
+  "tier": "R",
+  "summary": "Budget vs actual cost and realised margin of one project or all",
+  "args": [
+   {
+    "name": "slug",
+    "type": "string"
+   }
+  ],
+  "flags": [
+   {
+    "name": "all",
+    "type": "bool"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "slug": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "all": {
+      "description": "",
+      "type": "boolean"
+     },
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "note": {
+    "type": "string"
+   },
+   "projects": {
+    "items": {
+     "properties": {
+      "actual_by_category": {
+       "additionalProperties": {
+        "type": "number"
+       },
+       "type": "object"
+      },
+      "actual_cost": {
+       "type": "number"
+      },
+      "budget_by_category": {
+       "additionalProperties": {
+        "type": "number"
+       },
+       "type": "object"
+      },
+      "budget_cost": {
+       "type": "number"
+      },
+      "budget_minus_actual": {
+       "type": "number"
+      },
+      "offer_excl_vat": {
+       "type": "number"
+      },
+      "planned_margin_pct": {
+       "type": "number"
+      },
+      "realised_margin_pct": {
+       "type": "number"
+      },
+      "slug": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "actual_by_category",
+      "actual_cost",
+      "budget_by_category",
+      "budget_cost",
+      "budget_minus_actual",
+      "offer_excl_vat",
+      "planned_margin_pct",
+      "realised_margin_pct",
+      "slug",
+      "status"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "count",
+   "note",
+   "projects"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "note": "string",
+  "projects": [
+   {
+    "actual_by_category": {
+     "materials": "number"
+    },
+    "actual_cost": "number",
+    "budget_by_category": {
+     "contingency": "number",
+     "labour": "number",
+     "materials": "number",
+     "transport": "number"
+    },
+    "budget_cost": "number",
+    "budget_minus_actual": "number",
+    "offer_excl_vat": "number",
+    "planned_margin_pct": "number",
+    "realised_margin_pct": "number",
+    "slug": "string",
+    "status": "string"
+   }
+  ]
+ }
+}

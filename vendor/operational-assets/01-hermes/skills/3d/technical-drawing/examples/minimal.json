@@ -1,0 +1,86 @@
+{
+  "lang": "en",
+  "sheet": {
+    "size": "A3"
+  },
+  "line_group": 0.5,
+  "meta": {
+    "owner": "Example Ltd",
+    "address": "Street 1, City",
+    "title": "Flat bar 40 x 5",
+    "subtitle": "Quotation drawing",
+    "doc_type": "Part drawing",
+    "project": "Demo",
+    "doc_no": "EX-001",
+    "revision": "A",
+    "date": "2026-01-31",
+    "status": "For quotation",
+    "scale": "1:1",
+    "creator": "Example Ltd",
+    "approver": "Example Ltd",
+    "tolerances": "ISO 2768-1 m",
+    "revisions": [
+      {
+        "rev": "A",
+        "date": "2026-01-31",
+        "desc": "First issue",
+        "by": "Example Ltd"
+      }
+    ]
+  },
+  "views": {
+    "v1": {
+      "origin": [
+        60,
+        120
+      ],
+      "scale": 1.0,
+      "ydir": "up"
+    }
+  },
+  "elements": [
+    {
+      "type": "text",
+      "x": 30,
+      "y": 30,
+      "text": "SECTION - SCALE 1:1",
+      "h": 3.5,
+      "bold": true
+    },
+    {
+      "type": "polygon",
+      "view": "v1",
+      "profile": {
+        "kind": "flat",
+        "b": 40,
+        "t": 5
+      },
+      "hatch": true
+    },
+    {
+      "type": "dim_h",
+      "view": "v1",
+      "x1": 0,
+      "x2": 40,
+      "ref_y": 0,
+      "off": 12
+    },
+    {
+      "type": "dim_v",
+      "view": "v1",
+      "y1": 0,
+      "y2": 5,
+      "ref_x": 40,
+      "off": 10
+    },
+    {
+      "type": "notes",
+      "x": 30,
+      "y": 160,
+      "w": 120,
+      "items": [
+        "Dimensions in mm. Do not scale the drawing."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+ "command": "oo repo show",
+ "tier": "R",
+ "declaration": {
+  "name": "repo show",
+  "tier": "R",
+  "summary": "Branch, status and recent log of one repo",
+  "args": [
+   {
+    "name": "path",
+    "type": "path",
+    "desc": "repository directory",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "log",
+    "type": "int",
+    "desc": "commits to list",
+    "default": "10"
+   }
+  ],
+  "needs": [
+   "git"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "path": {
+      "description": "repository directory",
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "log": {
+      "default": "10",
+      "description": "commits to list",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "ahead": {
+    "type": "integer"
+   },
+   "behind": {
+    "type": "integer"
+   },
+   "branch": {
+    "type": "string"
+   },
+   "dirty": {
+    "type": "integer"
+   },
+   "last_commit": {
+    "type": "string"
+   },
+   "last_commit_at": {
+    "type": "string"
+   },
+   "log": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "name": {
+    "type": "string"
+   },
+   "path": {
+    "type": "string"
+   },
+   "remote": {
+    "type": "string"
+   },
+   "status": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "upstream": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "ahead",
+   "behind",
+   "branch",
+   "dirty",
+   "log",
+   "name",
+   "path",
+   "status"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "ahead": "number",
+  "behind": "number",
+  "branch": "string",
+  "dirty": "number",
+  "last_commit": "string",
+  "last_commit_at": "string",
+  "log": [
+   "string"
+  ],
+  "name": "string",
+  "path": "string",
+  "status": [
+   "string"
+  ]
+ }
+}

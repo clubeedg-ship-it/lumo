@@ -1,0 +1,95 @@
+{
+ "command": "oo hermes gateway reload",
+ "tier": "D",
+ "declaration": {
+  "name": "hermes gateway reload",
+  "tier": "D",
+  "summary": "Reload the Hermes gateway (SIGUSR1 through systemd); drops queued messages; always needs approval",
+  "args": [],
+  "flags": [],
+  "needs": [
+   "systemctl"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "action": {
+    "type": "string"
+   },
+   "unit": {
+    "type": "string"
+   },
+   "warning": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "action",
+   "unit",
+   "warning"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "action": "string",
+  "unit": "string",
+  "warning": "string"
+ }
+}

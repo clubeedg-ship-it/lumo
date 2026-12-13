@@ -1,0 +1,7 @@
+schema: 1
+items:
+  - {item: HANDLE-BAR, unit: pc, price: 12.0, supplier: Beslagshop, valid_until: "2099-12-31"}
+  - {item: HINGE-110, unit: pc, price: 3.4, supplier: Beslagshop, valid_until: "2099-12-31"}
+  - {item: PINE-45x45, unit: m, price: 2.8, supplier: Houthandel, valid_until: "2099-12-31"}
+  - {item: PLY18-2500x1250, unit: sheet, price: 64.5, supplier: Houthandel, valid_until: "2099-12-31"}
+  - {item: PLY8-2500x1250, unit: sheet, price: 31.2, supplier: Houthandel, valid_until: "2099-12-31"}

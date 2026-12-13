@@ -1,0 +1,111 @@
+{
+ "command": "ce view serve",
+ "tier": "R",
+ "declaration": {
+  "name": "view serve",
+  "tier": "R",
+  "summary": "Serve the built viewer on 127.0.0.1 for a while (--timeout, default 60s) and print the preview URL",
+  "args": [],
+  "flags": [
+   {
+    "name": "port",
+    "type": "int",
+    "desc": "port (default: a free one)"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "port": {
+      "description": "port (default: a free one)",
+      "type": "integer"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "dir": {
+    "type": "string"
+   },
+   "requests": {
+    "type": "integer"
+   },
+   "served_for": {
+    "type": "string"
+   },
+   "url": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "dir",
+   "requests",
+   "served_for",
+   "url"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "dir": "string",
+  "requests": "number",
+  "served_for": "string",
+  "url": "string"
+ }
+}

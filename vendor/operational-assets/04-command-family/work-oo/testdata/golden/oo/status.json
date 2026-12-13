@@ -1,0 +1,499 @@
+{
+ "command": "oo status",
+ "tier": "R",
+ "declaration": {
+  "name": "status",
+  "tier": "R",
+  "summary": "Cold-start brief: hosts, services, dirty repos, failing cron, Mac, disk",
+  "args": [],
+  "flags": [
+   {
+    "name": "section",
+    "type": "list",
+    "desc": "hosts,svc,repos,cron,mac,disk (default: all)"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "section": {
+      "description": "hosts,svc,repos,cron,mac,disk (default: all)",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "cron": {
+    "properties": {
+     "enabled": {
+      "type": "integer"
+     },
+     "failing": {
+      "items": {
+       "properties": {
+        "enabled": {
+         "type": "boolean"
+        },
+        "failure_streak": {
+         "type": "integer"
+        },
+        "id": {
+         "type": "string"
+        },
+        "last_error": {
+         "type": "string"
+        },
+        "last_run": {
+         "type": "string"
+        },
+        "last_status": {
+         "type": "string"
+        },
+        "model": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "next_run": {
+         "type": "string"
+        },
+        "profile": {
+         "type": "string"
+        },
+        "schedule": {
+         "type": "string"
+        },
+        "state": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "enabled",
+        "failure_streak",
+        "id",
+        "last_status",
+        "name",
+        "profile",
+        "schedule",
+        "state"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "jobs": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "enabled",
+     "failing",
+     "jobs"
+    ],
+    "type": "object"
+   },
+   "disk": {
+    "items": {
+     "properties": {
+      "free_gb": {
+       "type": "number"
+      },
+      "mount": {
+       "type": "string"
+      },
+      "total_gb": {
+       "type": "number"
+      },
+      "used_pct": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "free_gb",
+      "mount",
+      "total_gb",
+      "used_pct"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "hosts": {
+    "items": {
+     "properties": {
+      "kind": {
+       "type": "string"
+      },
+      "latency_ms": {
+       "type": "integer"
+      },
+      "name": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "route": {
+       "type": "string"
+      },
+      "state": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "kind",
+      "latency_ms",
+      "name",
+      "reason",
+      "state"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "mac": {
+    "properties": {
+     "kind": {
+      "type": "string"
+     },
+     "latency_ms": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "route": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "latency_ms",
+     "name",
+     "reason",
+     "state"
+    ],
+    "type": "object"
+   },
+   "problems": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "repos": {
+    "properties": {
+     "ahead": {
+      "items": {
+       "properties": {
+        "ahead": {
+         "type": "integer"
+        },
+        "behind": {
+         "type": "integer"
+        },
+        "branch": {
+         "type": "string"
+        },
+        "dirty": {
+         "type": "integer"
+        },
+        "last_commit": {
+         "type": "string"
+        },
+        "last_commit_at": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "path": {
+         "type": "string"
+        },
+        "upstream": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "ahead",
+        "behind",
+        "branch",
+        "dirty",
+        "name",
+        "path"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "dirty": {
+      "items": {
+       "properties": {
+        "ahead": {
+         "type": "integer"
+        },
+        "behind": {
+         "type": "integer"
+        },
+        "branch": {
+         "type": "string"
+        },
+        "dirty": {
+         "type": "integer"
+        },
+        "last_commit": {
+         "type": "string"
+        },
+        "last_commit_at": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "path": {
+         "type": "string"
+        },
+        "upstream": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "ahead",
+        "behind",
+        "branch",
+        "dirty",
+        "name",
+        "path"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "scanned": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "ahead",
+     "dirty",
+     "scanned"
+    ],
+    "type": "object"
+   },
+   "sections": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "svc": {
+    "properties": {
+     "active": {
+      "type": "integer"
+     },
+     "failed": {
+      "items": {
+       "properties": {
+        "active": {
+         "type": "string"
+        },
+        "description": {
+         "type": "string"
+        },
+        "scope": {
+         "type": "string"
+        },
+        "sub": {
+         "type": "string"
+        },
+        "unit": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "active",
+        "description",
+        "scope",
+        "sub",
+        "unit"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "active",
+     "failed"
+    ],
+    "type": "object"
+   },
+   "time": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "problems",
+   "sections",
+   "time"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "cron": {
+   "enabled": "number",
+   "failing": [
+    {
+     "enabled": "bool",
+     "failure_streak": "number",
+     "id": "string",
+     "last_error": "string",
+     "last_status": "string",
+     "model": "string",
+     "name": "string",
+     "next_run": "string",
+     "profile": "string",
+     "schedule": "string",
+     "state": "string"
+    }
+   ],
+   "jobs": "number"
+  },
+  "disk": [
+   {
+    "free_gb": "number",
+    "mount": "string",
+    "total_gb": "number",
+    "used_pct": "number"
+   }
+  ],
+  "hosts": [
+   {
+    "kind": "string",
+    "latency_ms": "number",
+    "name": "string",
+    "reason": "string",
+    "state": "string"
+   }
+  ],
+  "mac": {
+   "kind": "string",
+   "latency_ms": "number",
+   "name": "string",
+   "reason": "string",
+   "route": "string",
+   "state": "string"
+  },
+  "problems": [
+   "string"
+  ],
+  "repos": {
+   "ahead": [
+    {
+     "ahead": "number",
+     "behind": "number",
+     "branch": "string",
+     "dirty": "number",
+     "last_commit": "string",
+     "last_commit_at": "string",
+     "name": "string",
+     "path": "string",
+     "upstream": "string"
+    }
+   ],
+   "dirty": [
+    {
+     "ahead": "number",
+     "behind": "number",
+     "branch": "string",
+     "dirty": "number",
+     "last_commit": "string",
+     "last_commit_at": "string",
+     "name": "string",
+     "path": "string"
+    }
+   ],
+   "scanned": "number"
+  },
+  "sections": [
+   "string"
+  ],
+  "svc": {
+   "active": "number",
+   "failed": [
+    {
+     "active": "string",
+     "description": "string",
+     "scope": "string",
+     "sub": "string",
+     "unit": "string"
+    }
+   ]
+  },
+  "time": "string"
+ }
+}

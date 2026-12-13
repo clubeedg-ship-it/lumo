@@ -1,0 +1,126 @@
+{
+ "command": "ce quotes ls",
+ "tier": "R",
+ "declaration": {
+  "name": "quotes ls",
+  "tier": "R",
+  "summary": "Imported supplier quotes",
+  "args": [],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "quotes": {
+    "items": {
+     "properties": {
+      "date": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "lines": {
+       "type": "integer"
+      },
+      "supplier": {
+       "type": "string"
+      },
+      "total": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "date",
+      "id",
+      "lines",
+      "supplier",
+      "total"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "count",
+   "quotes"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "quotes": [
+   {
+    "date": "string",
+    "id": "string",
+    "lines": "number",
+    "supplier": "string",
+    "total": "number"
+   }
+  ]
+ }
+}

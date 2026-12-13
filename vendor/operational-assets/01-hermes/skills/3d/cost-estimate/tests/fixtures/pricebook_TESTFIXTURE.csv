@@ -1,0 +1,13 @@
+# kira3d/pricebook@1
+# title: TEST FIXTURE price book (synthetic numbers, NOT prices)
+# status: TEST FIXTURE - synthetic numbers for automated tests only - not a quote, not real prices
+# currency: EUR
+# owner: tests/
+code,description,category,nen2699,unit,material_rate,labour_rate,equipment_rate,waste_pct,supplier,source,valid_from,notes
+T-FLOOR,Test floor finish,Floors,43.1,m2,10.00,5.00,1.00,10,,test fixture,2026-10-18,synthetic
+T-PAINT,Test wall paint,Walls,42.2,m2,"2,50",4.00,0,5,,test fixture,2026-10-18,synthetic (Dutch decimal comma on purpose)
+T-SKIRT,Test skirting,Floors,43.1,m,3.00,2.00,0,10,,test fixture,2026-10-18,synthetic
+T-DOOR,Test door set,Doors,32.1,un,100.00,50.00,0,0,,test fixture,2026-10-18,synthetic
+T-SKIP,Test skip hire,Site,0.2,day,0,0,75.00,0,,test fixture,2026-10-18,synthetic
+T-CLEAN,Test final clean,Site,0.2,lump,0,250.00,0,0,,test fixture,2026-10-18,synthetic
+T-BLANK,Test item with a blank labour rate,Walls,,m2,1.00,,0,0,,test fixture,2026-10-18,blank on purpose -> must exit 2

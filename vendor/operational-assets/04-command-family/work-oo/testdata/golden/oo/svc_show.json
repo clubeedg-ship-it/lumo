@@ -1,0 +1,225 @@
+{
+ "command": "oo svc show",
+ "tier": "R",
+ "declaration": {
+  "name": "svc show",
+  "tier": "R",
+  "summary": "State, since, pid, memory, ports, probe and log tail of a unit or container",
+  "args": [
+   {
+    "name": "unit",
+    "type": "string",
+    "desc": "unit or container name",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "lines",
+    "type": "int",
+    "desc": "log lines",
+    "default": "30"
+   }
+  ],
+  "needs": [
+   "systemctl"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "unit": {
+      "description": "unit or container name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "unit"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "lines": {
+      "default": "30",
+      "description": "log lines",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "active": {
+    "type": "string"
+   },
+   "enabled": {
+    "type": "string"
+   },
+   "kind": {
+    "type": "string"
+   },
+   "load": {
+    "type": "string"
+   },
+   "log_tail": {
+    "type": "string"
+   },
+   "memory_mb": {
+    "type": "number"
+   },
+   "pid": {
+    "type": "string"
+   },
+   "ports": {
+    "items": {
+     "type": "integer"
+    },
+    "type": "array"
+   },
+   "probe": {
+    "properties": {
+     "error": {
+      "type": "string"
+     },
+     "http_code": {
+      "type": "integer"
+     },
+     "latency_ms": {
+      "type": "integer"
+     },
+     "ok": {
+      "type": "boolean"
+     },
+     "target": {
+      "type": "string"
+     },
+     "tls": {
+      "properties": {
+       "days_left": {
+        "type": "integer"
+       },
+       "expires": {
+        "type": "string"
+       },
+       "issuer": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "days_left",
+       "expires",
+       "issuer"
+      ],
+      "type": "object"
+     }
+    },
+    "required": [
+     "http_code",
+     "latency_ms",
+     "ok",
+     "target"
+    ],
+    "type": "object"
+   },
+   "protected": {
+    "type": "boolean"
+   },
+   "restarts": {
+    "type": "string"
+   },
+   "scope": {
+    "type": "string"
+   },
+   "since": {
+    "type": "string"
+   },
+   "sub": {
+    "type": "string"
+   },
+   "unit": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "active",
+   "kind",
+   "log_tail",
+   "ports",
+   "protected",
+   "sub",
+   "unit"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "active": "string",
+  "enabled": "string",
+  "kind": "string",
+  "load": "string",
+  "log_tail": "string",
+  "memory_mb": "number",
+  "pid": "string",
+  "ports": [
+   "number"
+  ],
+  "probe": {
+   "http_code": "number",
+   "latency_ms": "number",
+   "ok": "bool",
+   "target": "string"
+  },
+  "protected": "bool",
+  "restarts": "string",
+  "scope": "string",
+  "since": "string",
+  "sub": "string",
+  "unit": "string"
+ }
+}

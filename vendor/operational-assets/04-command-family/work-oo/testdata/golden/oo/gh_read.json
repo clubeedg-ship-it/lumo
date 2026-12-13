@@ -1,0 +1,163 @@
+{
+ "command": "oo gh read",
+ "tier": "R",
+ "declaration": {
+  "name": "gh read",
+  "tier": "R",
+  "summary": "Read a GitHub file, directory or tree without cloning",
+  "args": [
+   {
+    "name": "target",
+    "type": "string",
+    "desc": "owner/repo[/path]",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "ref",
+    "type": "string",
+    "desc": "branch, tag or sha"
+   },
+   {
+    "name": "tree",
+    "type": "bool",
+    "desc": "list the whole tree"
+   },
+   {
+    "name": "depth",
+    "type": "int",
+    "desc": "max path depth for --tree",
+    "default": "3"
+   }
+  ],
+  "needs": [
+   "gh"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "target": {
+      "description": "owner/repo[/path]",
+      "type": "string"
+     }
+    },
+    "required": [
+     "target"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "depth": {
+      "default": "3",
+      "description": "max path depth for --tree",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "ref": {
+      "description": "branch, tag or sha",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "tree": {
+      "description": "list the whole tree",
+      "type": "boolean"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "content": {
+    "type": "string"
+   },
+   "entries": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "handle": {
+    "type": "string"
+   },
+   "kind": {
+    "type": "string"
+   },
+   "path": {
+    "type": "string"
+   },
+   "ref": {
+    "type": "string"
+   },
+   "repo": {
+    "type": "string"
+   },
+   "size": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "kind",
+   "path",
+   "ref",
+   "repo",
+   "size"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "content": "string",
+  "handle": "string",
+  "kind": "string",
+  "path": "string",
+  "ref": "string",
+  "repo": "string",
+  "size": "number"
+ }
+}

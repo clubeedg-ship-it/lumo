@@ -1,0 +1,149 @@
+{
+ "command": "ce canvas build",
+ "tier": "W",
+ "declaration": {
+  "name": "canvas build",
+  "tier": "W",
+  "tier_note": "tier depends on arguments (see summary)",
+  "summary": "Build the project canvas page (pipeline stages and what is done); --publish also publishes it (tier S)",
+  "args": [],
+  "flags": [
+   {
+    "name": "publish",
+    "type": "bool",
+    "desc": "publish at \u003cslug\u003e-canvas.oopuo.nl"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "publish": {
+      "description": "publish at \u003cslug\u003e-canvas.oopuo.nl",
+      "type": "boolean"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "file": {
+    "type": "string"
+   },
+   "published": {
+    "properties": {
+     "dir": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "snapshot_of_previous": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "dir",
+     "name",
+     "url"
+    ],
+    "type": "object"
+   },
+   "stages": {
+    "items": {
+     "properties": {
+      "note": {
+       "type": "string"
+      },
+      "stage": {
+       "type": "string"
+      },
+      "state": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "note",
+      "stage",
+      "state"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "file",
+   "stages"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "file": "string",
+  "stages": [
+   {
+    "note": "string",
+    "stage": "string",
+    "state": "string"
+   }
+  ]
+ }
+}

@@ -26,6 +26,16 @@ This repository contains only the reusable Lumo tool:
 - architecture and acceptance criteria
 - generic implementation surfaces
 
+## Imported operational runtime
+
+`vendor/operational-assets/` contains the reusable CAD/3D/viewer/costing/publish tools selected from the CuttingEdge operational export. It includes a provenance manifest and preserves source archive paths. Client-specific models and evidence are excluded.
+
+Refresh the import from the pinned export with:
+
+```sh
+python tools/import-operational-assets.py
+```
+
 Project models, client photos, source measurements, prices and project evidence belong in separate project packages. They are loaded by a manifest and are not committed here.
 
 ## Product promise

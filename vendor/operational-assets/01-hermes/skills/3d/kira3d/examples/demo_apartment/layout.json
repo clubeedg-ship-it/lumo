@@ -1,0 +1,22 @@
+{
+  "schema": "kira3d/layout@1",
+  "units": "mm",
+  "furniture": [
+    {"id": "sofa", "type": "sofa", "room": "living", "anchor": {"wall": "N", "along": 0.5, "gap": 50}, "color": "#5B6770"},
+    {"id": "coffee-table", "type": "coffee_table", "room": "living", "center": [2600, 2350], "facing": "S"},
+    {"id": "rug", "type": "rug", "room": "living", "center": [2600, 2600], "facing": "S", "color": "#B9A58C"},
+    {"id": "tv-unit", "type": "tv_unit", "room": "living", "anchor": {"wall": "S", "along": 0.5, "gap": 30}},
+    {"id": "armchair", "type": "armchair", "room": "living", "center": [4400, 2600], "facing": "W", "color": "#A0623F"},
+    {"id": "floor-lamp", "type": "floor_lamp", "room": "living", "center": [4750, 3700]},
+    {"id": "plant", "type": "plant", "room": "living", "center": [450, 3700]},
+    {"id": "pendant", "type": "pendant_light", "room": "living", "center": [2600, 2350]},
+    {"id": "living-ceiling", "type": "ceiling_light", "room": "living", "center": [1300, 1300]},
+    {"id": "bed", "type": "bed", "room": "bedroom", "anchor": {"wall": "E", "along": 0.5, "gap": 20}},
+    {"id": "nightstand-1", "type": "nightstand", "room": "bedroom", "anchor": {"wall": "E", "along": 0.06, "gap": 20}},
+    {"id": "nightstand-2", "type": "nightstand", "room": "bedroom", "anchor": {"wall": "E", "along": 0.94, "gap": 20}},
+    {"id": "lamp-1", "type": "table_lamp", "room": "bedroom", "center": [8570, 500]},
+    {"id": "lamp-2", "type": "table_lamp", "room": "bedroom", "center": [8570, 2700]},
+    {"id": "wardrobe", "type": "wardrobe", "room": "bedroom", "anchor": {"wall": "N", "along": 0.0, "gap": 20}, "size": [1400, 620, 2200]},
+    {"id": "bedroom-ceiling", "type": "ceiling_light", "room": "bedroom", "offset": [0, 0]}
+  ]
+}

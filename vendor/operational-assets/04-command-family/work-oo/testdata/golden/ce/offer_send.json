@@ -1,0 +1,151 @@
+{
+ "command": "ce offer send",
+ "tier": "S",
+ "declaration": {
+  "name": "offer send",
+  "tier": "S",
+  "summary": "Send an offer revision by mail through mailgate (needs approval; mailgate adds its own Telegram approval)",
+  "args": [],
+  "flags": [
+   {
+    "name": "rev",
+    "type": "int",
+    "desc": "offer revision (default: latest)"
+   },
+   {
+    "name": "to",
+    "type": "string",
+    "desc": "recipient address"
+   },
+   {
+    "name": "cover",
+    "type": "path",
+    "desc": "cover text file or h: handle"
+   },
+   {
+    "name": "account",
+    "type": "string",
+    "desc": "mailgate account to send from (default: project mail_account)"
+   }
+  ],
+  "needs": [
+   "mailgate"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "account": {
+      "description": "mailgate account to send from (default: project mail_account)",
+      "type": "string"
+     },
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "cover": {
+      "description": "cover text file or h: handle",
+      "type": "string"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "rev": {
+      "description": "offer revision (default: latest)",
+      "type": "integer"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "to": {
+      "description": "recipient address",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "account": {
+    "type": "string"
+   },
+   "draft": {
+    "type": "string"
+   },
+   "note": {
+    "type": "string"
+   },
+   "queued": {
+    "type": "string"
+   },
+   "rev": {
+    "type": "integer"
+   },
+   "to": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "account",
+   "draft",
+   "note",
+   "queued",
+   "rev",
+   "to"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "account": "string",
+  "draft": "string",
+  "note": "string",
+  "queued": "string",
+  "rev": "number",
+  "to": "string"
+ }
+}

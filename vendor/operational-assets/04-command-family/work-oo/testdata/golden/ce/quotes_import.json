@@ -1,0 +1,135 @@
+{
+ "command": "ce quotes import",
+ "tier": "W",
+ "declaration": {
+  "name": "quotes import",
+  "tier": "W",
+  "summary": "Extract quote lines from a supplier PDF or from a mail (id) with PDF attachments; saved as 03-procurement/quotes/\u003cid\u003e.json",
+  "args": [
+   {
+    "name": "source",
+    "type": "string",
+    "desc": "mail id (account/folder/uid) or a pdf path/handle",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "source": {
+      "description": "mail id (account/folder/uid) or a pdf path/handle",
+      "type": "string"
+     }
+    },
+    "required": [
+     "source"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "date": {
+    "type": "string"
+   },
+   "file": {
+    "type": "string"
+   },
+   "id": {
+    "type": "string"
+   },
+   "lines": {
+    "type": "integer"
+   },
+   "note": {
+    "type": "string"
+   },
+   "supplier": {
+    "type": "string"
+   },
+   "total": {
+    "type": "number"
+   },
+   "unparsed_money_lines": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "date",
+   "file",
+   "id",
+   "lines",
+   "note",
+   "supplier",
+   "total",
+   "unparsed_money_lines"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "date": "string",
+  "file": "string",
+  "id": "string",
+  "lines": "number",
+  "note": "string",
+  "supplier": "string",
+  "total": "number",
+  "unparsed_money_lines": "number"
+ }
+}

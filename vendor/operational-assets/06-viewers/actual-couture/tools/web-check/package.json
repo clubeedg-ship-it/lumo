@@ -1,0 +1,8 @@
+{
+  "name": "actual-couture-viewer-verification",
+  "private": true,
+  "description": "Browser verification tools only. This directory is never published.",
+  "dependencies": {
+    "playwright": "1.66.0"
+  }
+}

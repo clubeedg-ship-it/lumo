@@ -1,0 +1,124 @@
+{
+ "command": "oo plan apply",
+ "tier": "S",
+ "declaration": {
+  "name": "plan apply",
+  "tier": "S",
+  "summary": "Approve and run a plan. Needs a person at an interactive terminal; refuses (exit 4) otherwise and exits 7 when the state changed since the plan",
+  "args": [
+   {
+    "name": "plan",
+    "type": "handle",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "plan": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "plan"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "applied": {
+    "type": "boolean"
+   },
+   "approver": {
+    "type": "string"
+   },
+   "cmd": {
+    "type": "string"
+   },
+   "plan": {
+    "type": "string"
+   },
+   "result": {},
+   "result_log": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "applied",
+   "approver",
+   "cmd",
+   "plan",
+   "result"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "applied": "bool",
+  "approver": "string",
+  "cmd": "string",
+  "plan": "string",
+  "result": {
+   "account": "string",
+   "draft": "string",
+   "note": "string",
+   "queued": "string",
+   "rev": "number",
+   "to": "string"
+  },
+  "result_log": "string"
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "command": "oo publish rm",
+ "tier": "D",
+ "declaration": {
+  "name": "publish rm",
+  "tier": "D",
+  "summary": "Unpublish a name (snapshot of the target is kept for rollback)",
+  "args": [
+   {
+    "name": "name",
+    "type": "string",
+    "desc": "subdomain label, e.g. demo for demo.oopuo.nl",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "needs": [
+   "oopuo"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "name": {
+      "description": "subdomain label, e.g. demo for demo.oopuo.nl",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "name": {
+    "type": "string"
+   },
+   "oopuo_output": {
+    "type": "string"
+   },
+   "snapshot": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "name",
+   "oopuo_output",
+   "snapshot"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "name": "string",
+  "oopuo_output": "string",
+  "snapshot": "string"
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "command": "oo inbox",
+ "tier": "R",
+ "declaration": {
+  "name": "inbox",
+  "tier": "R",
+  "summary": "Mail (all accounts) and WhatsApp merged; WhatsApp reports its dependency state",
+  "args": [],
+  "flags": [
+   {
+    "name": "since",
+    "type": "duration",
+    "desc": "e.g. 1d",
+    "default": "1d"
+   },
+   {
+    "name": "unread",
+    "type": "bool"
+   },
+   {
+    "name": "account",
+    "type": "string",
+    "desc": "account or all",
+    "default": "all"
+   }
+  ],
+  "needs": [
+   "mailgate"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "account": {
+      "default": "all",
+      "description": "account or all",
+      "type": "string"
+     },
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "since": {
+      "default": "1d",
+      "description": "e.g. 1d",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "unread": {
+      "description": "",
+      "type": "boolean"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "accounts": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "count": {
+    "type": "integer"
+   },
+   "mail": {
+    "items": {
+     "properties": {
+      "account": {
+       "type": "string"
+      },
+      "date": {
+       "type": "string"
+      },
+      "folder": {
+       "type": "string"
+      },
+      "from": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "seen": {
+       "type": "boolean"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      },
+      "uid": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account",
+      "date",
+      "folder",
+      "from",
+      "id",
+      "seen",
+      "subject",
+      "to",
+      "uid"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "whatsapp": {
+    "properties": {
+     "available": {
+      "type": "boolean"
+     },
+     "fix": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "available"
+    ],
+    "type": "object"
+   }
+  },
+  "required": [
+   "accounts",
+   "count",
+   "mail",
+   "whatsapp"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "accounts": [
+   "string"
+  ],
+  "count": "number",
+  "mail": [
+   {
+    "account": "string",
+    "date": "string",
+    "folder": "string",
+    "from": "string",
+    "id": "string",
+    "seen": "bool",
+    "subject": "string",
+    "to": "string",
+    "uid": "string"
+   }
+  ],
+  "whatsapp": {
+   "available": "bool",
+   "fix": "string",
+   "reason": "string"
+  }
+ }
+}

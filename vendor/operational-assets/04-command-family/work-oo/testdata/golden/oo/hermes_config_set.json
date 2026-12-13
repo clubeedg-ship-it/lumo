@@ -1,0 +1,158 @@
+{
+ "command": "oo hermes config set",
+ "tier": "W",
+ "declaration": {
+  "name": "hermes config set",
+  "tier": "W",
+  "summary": "Set a Hermes config value: backup, apply, read back; says what it takes to take effect (none | /new | gateway reload)",
+  "args": [
+   {
+    "name": "key",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "value",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "profile",
+    "type": "string",
+    "desc": "Hermes profile (default: the default profile)"
+   }
+  ],
+  "needs": [
+   "hermes"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "key": {
+      "description": "",
+      "type": "string"
+     },
+     "value": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "key",
+     "value"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "profile": {
+      "description": "Hermes profile (default: the default profile)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "effect_basis": {
+    "type": "string"
+   },
+   "file": {
+    "type": "string"
+   },
+   "key": {
+    "type": "string"
+   },
+   "old": {
+    "type": "string"
+   },
+   "profile": {
+    "type": "string"
+   },
+   "read_back": {
+    "type": "string"
+   },
+   "takes_effect": {
+    "type": "string"
+   },
+   "value": {
+    "type": "string"
+   },
+   "verified": {
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "effect_basis",
+   "file",
+   "key",
+   "old",
+   "profile",
+   "read_back",
+   "takes_effect",
+   "value",
+   "verified"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "effect_basis": "string",
+  "file": "string",
+  "key": "string",
+  "old": "string",
+  "profile": "string",
+  "read_back": "string",
+  "takes_effect": "string",
+  "value": "string",
+  "verified": "bool"
+ }
+}

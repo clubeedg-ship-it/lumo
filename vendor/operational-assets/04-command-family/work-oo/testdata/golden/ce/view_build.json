@@ -1,0 +1,148 @@
+{
+ "command": "ce view build",
+ "tier": "W",
+ "declaration": {
+  "name": "view build",
+  "tier": "W",
+  "summary": "Build the interactive 3D viewer site (the one shared viewer.js plus this project's data)",
+  "args": [],
+  "flags": [
+   {
+    "name": "rev",
+    "type": "int",
+    "desc": "built model revision (default: latest)"
+   },
+   {
+    "name": "features",
+    "type": "list",
+    "desc": "measure,explode,labels,materials (default: all)"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "features": {
+      "description": "measure,explode,labels,materials (default: all)",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "rev": {
+      "description": "built model revision (default: latest)",
+      "type": "integer"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "dir": {
+    "type": "string"
+   },
+   "features": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "files": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "index": {
+    "type": "string"
+   },
+   "model_rev": {
+    "type": "integer"
+   },
+   "pieces": {
+    "type": "integer"
+   },
+   "viewer_sha": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "dir",
+   "features",
+   "files",
+   "index",
+   "model_rev",
+   "pieces",
+   "viewer_sha"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "dir": "string",
+  "features": [
+   "string"
+  ],
+  "files": [
+   "string"
+  ],
+  "index": "string",
+  "model_rev": "number",
+  "pieces": "number",
+  "viewer_sha": "string"
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "command": "oo publish ls",
+ "tier": "R",
+ "declaration": {
+  "name": "publish ls",
+  "tier": "R",
+  "summary": "Published sites: name, target, exposure, health",
+  "args": [],
+  "flags": [],
+  "needs": [
+   "oopuo"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "sites": {
+    "items": {
+     "properties": {
+      "exposure": {
+       "type": "string"
+      },
+      "health_code": {
+       "type": "integer"
+      },
+      "health_note": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "noindex": {
+       "type": "boolean"
+      },
+      "target": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "exposure",
+      "health_code",
+      "kind",
+      "name",
+      "noindex",
+      "target",
+      "url"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "unhealthy": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "count",
+   "sites",
+   "unhealthy"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "sites": [
+   {
+    "exposure": "string",
+    "health_code": "number",
+    "kind": "string",
+    "name": "string",
+    "noindex": "bool",
+    "target": "string",
+    "url": "string"
+   }
+  ],
+  "unhealthy": "number"
+ }
+}

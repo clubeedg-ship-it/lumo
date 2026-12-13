@@ -1,0 +1,127 @@
+{
+ "command": "oo wait",
+ "tier": "R",
+ "declaration": {
+  "name": "wait",
+  "tier": "R",
+  "summary": "Wait for a condition: port:HOST:PORT · url:URL[=CODE] · unit:NAME=STATE · pid:N=gone · file:PATH · cmd:\"…\"=0",
+  "args": [
+   {
+    "name": "cond",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "every",
+    "type": "duration",
+    "desc": "poll interval",
+    "default": "2s"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "cond": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "cond"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "every": {
+      "default": "2s",
+      "description": "poll interval",
+      "type": "string"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "checks": {
+    "type": "integer"
+   },
+   "cond": {
+    "type": "string"
+   },
+   "detail": {
+    "type": "string"
+   },
+   "met": {
+    "type": "boolean"
+   },
+   "waited_ms": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "checks",
+   "cond",
+   "detail",
+   "met",
+   "waited_ms"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "checks": "number",
+  "cond": "string",
+  "detail": "string",
+  "met": "bool",
+  "waited_ms": "number"
+ }
+}

@@ -1,0 +1,39 @@
+# Kira3D cost-estimate specs TEMPLATE (kira3d/cost-specs@1). Copy to the job folder as specs.yaml.
+# Validated against ~/.hermes/skills/3d/cost-estimate/references/specs.schema.json.
+# Every markup, BTW rate and price is nano's decision: the values below are deliberately empty (null),
+# and `kira3d estimate` refuses to run until nano fills them in. Write 0 explicitly if none applies.
+schema: kira3d/cost-specs@1
+project:
+  name: ""            # required
+  client: ""
+  address: ""
+  reference: ""
+  revision: "A"       # required
+  date: ""            # YYYY-MM-DD (empty = today)
+  valid_until: ""     # required before issuing: validity date nano sets
+  prepared_by: ""
+  company: "Kira Group"
+  language: nl        # nl | en (PDF labels; numbers always Dutch style: € 1.234,56)
+  notes: []
+  exclusions: []
+currency: EUR
+rooms: {}
+  # <room id from qto/quantities.json>:   surface: <price-book code> | [codes] | {code, factor, note}
+  # surfaces: floor ceiling walls walls_gross skirting columns doors windows stair_edges
+  # "*" applies to every room; a room entry overrides it per surface; null = nothing for that surface.
+  # "*":
+  #   floor: <CODE>
+  #   walls: [<PRIMER-CODE>, <PAINT-CODE>]
+  # <room-id>:
+  #   floor: <CODE>
+  #   items: [{code: <CODE>, quantity: column_face_area}]
+exclude_rooms: []
+items: []
+  # project lines. Either a manual qty with a note, or a measured quantity (room or project total):
+  # - {code: <CODE>, qty: <n>, note: "why this quantity"}
+  # - {code: <CODE>, quantity: door_count}
+markups:
+  contingency_pct: null
+  overhead_pct: null
+  profit_pct: null
+  btw_pct: null

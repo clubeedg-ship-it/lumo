@@ -1,0 +1,203 @@
+{
+ "command": "ce mail",
+ "tier": "R",
+ "declaration": {
+  "name": "mail",
+  "tier": "R",
+  "summary": "Mail threads tied to this project: linked messages plus a search for the client and project slug",
+  "args": [],
+  "flags": [
+   {
+    "name": "since",
+    "type": "duration",
+    "desc": "search window, e.g. 30d",
+    "default": "30d"
+   }
+  ],
+  "needs": [
+   "mailgate"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "since": {
+      "default": "30d",
+      "description": "search window, e.g. 30d",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "found_by_search": {
+    "items": {
+     "properties": {
+      "account": {
+       "type": "string"
+      },
+      "date": {
+       "type": "string"
+      },
+      "folder": {
+       "type": "string"
+      },
+      "from": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "seen": {
+       "type": "boolean"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      },
+      "uid": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account",
+      "date",
+      "folder",
+      "from",
+      "id",
+      "seen",
+      "subject",
+      "to",
+      "uid"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "linked": {
+    "items": {
+     "properties": {
+      "date": {
+       "type": "string"
+      },
+      "from": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "linked_at": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "date",
+      "from",
+      "id",
+      "linked_at",
+      "subject"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "project": {
+    "type": "string"
+   },
+   "search_terms": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "found_by_search",
+   "linked",
+   "project",
+   "search_terms"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "found_by_search": [
+   {
+    "account": "string",
+    "date": "string",
+    "folder": "string",
+    "from": "string",
+    "id": "string",
+    "seen": "bool",
+    "subject": "string",
+    "to": "string",
+    "uid": "string"
+   }
+  ],
+  "linked": "[]",
+  "project": "string",
+  "search_terms": [
+   "string"
+  ]
+ }
+}

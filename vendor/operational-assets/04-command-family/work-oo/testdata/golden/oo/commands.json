@@ -1,0 +1,294 @@
+{
+ "command": "oo commands",
+ "tier": "R",
+ "declaration": {
+  "name": "commands",
+  "tier": "R",
+  "tier_note": "tier depends on arguments (see summary)",
+  "summary": "The whole command tree; --format skill writes the generated SKILL.md",
+  "args": [],
+  "flags": [
+   {
+    "name": "tier",
+    "type": "string",
+    "desc": "only commands of this tier",
+    "enum": [
+     "R",
+     "W",
+     "S",
+     "D"
+    ]
+   },
+   {
+    "name": "format",
+    "type": "string",
+    "desc": "output form",
+    "default": "tree",
+    "enum": [
+     "tree",
+     "json",
+     "skill"
+    ]
+   },
+   {
+    "name": "write",
+    "type": "path",
+    "desc": "with --format skill: write the SKILL.md to this path (tier W)"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "format": {
+      "default": "tree",
+      "description": "output form",
+      "enum": [
+       "tree",
+       "json",
+       "skill"
+      ],
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "tier": {
+      "description": "only commands of this tier",
+      "enum": [
+       "R",
+       "W",
+       "S",
+       "D"
+      ],
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     },
+     "write": {
+      "description": "with --format skill: write the SKILL.md to this path (tier W)",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "bin": {
+    "type": "string"
+   },
+   "commands": {
+    "items": {
+     "properties": {
+      "args": {
+       "items": {
+        "properties": {
+         "desc": {
+          "type": "string"
+         },
+         "enum": {
+          "items": {
+           "type": "string"
+          },
+          "type": "array"
+         },
+         "name": {
+          "type": "string"
+         },
+         "required": {
+          "type": "boolean"
+         },
+         "type": {
+          "type": "string"
+         },
+         "variadic": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "name",
+         "type"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "dry_run": {
+       "type": "boolean"
+      },
+      "example": {
+       "type": "string"
+      },
+      "flags": {
+       "items": {
+        "properties": {
+         "default": {
+          "type": "string"
+         },
+         "desc": {
+          "type": "string"
+         },
+         "enum": {
+          "items": {
+           "type": "string"
+          },
+          "type": "array"
+         },
+         "name": {
+          "type": "string"
+         },
+         "repeat": {
+          "type": "boolean"
+         },
+         "short": {
+          "type": "string"
+         },
+         "type": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "name",
+         "type"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "host_aware": {
+       "type": "boolean"
+      },
+      "name": {
+       "type": "string"
+      },
+      "needs": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "output": {
+       "additionalProperties": {},
+       "type": "object"
+      },
+      "rest": {
+       "type": "boolean"
+      },
+      "summary": {
+       "type": "string"
+      },
+      "tier": {
+       "type": "string"
+      },
+      "tier_note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "args",
+      "dry_run",
+      "flags",
+      "name",
+      "summary",
+      "tier"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "count": {
+    "type": "integer"
+   },
+   "format": {
+    "type": "string"
+   },
+   "text": {
+    "type": "string"
+   },
+   "version": {
+    "type": "string"
+   },
+   "wrote": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "bin",
+   "count",
+   "format",
+   "version"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "bin": "string",
+  "commands": [
+   {
+    "args": "[]",
+    "dry_run": "bool",
+    "flags": [
+     {
+      "default": "string",
+      "enum": [
+       "string"
+      ],
+      "name": "string",
+      "type": "string"
+     }
+    ],
+    "name": "string",
+    "summary": "string",
+    "tier": "string"
+   }
+  ],
+  "count": "number",
+  "format": "string",
+  "version": "string"
+ }
+}

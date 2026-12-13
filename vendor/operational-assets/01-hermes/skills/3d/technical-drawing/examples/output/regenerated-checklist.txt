@@ -1,0 +1,70 @@
+[PASS] Sheet is ISO A-series, landscape (ISO 5457 3.1)
+        420.0 x 297.0 mm -> A3
+[PASS] Single page (one sheet per PDF unless multi-sheet intended)
+        1 page(s)
+[PASS] Frame: continuous 0.7 mm line (ISO 5457 4.2)
+        width 0.70 mm
+[PASS] Borders: 20 mm left (filing margin) incl. frame, 10 mm other sides (ISO 5457 4.2)
+        left 20.0, top 10.0, right 10.0, bottom 10.0 mm
+[PASS] Four centring marks at the sheet axes (ISO 5457 4.3)
+        {'top': True, 'bottom': True, 'left': True, 'right': True}
+[PASS] Grid reference (letters/numerals in border, no I/O) (ISO 5457 4.4)
+        8 column labels, 6 row labels
+[PASS] All line widths from ISO 128-2 series 0.13/0.18/0.25/0.35/0.5/0.7/1/1.4/2
+        used {0.25: 192, 0.35: 24, 0.5: 5808, 0.7: 8}; off-series []
+[PASS] Narrow lines >= 0.25 mm (reproduction/reduction safe, ISO 128-2 note)
+        min width ok
+[PASS] Dashed / chain line proportions per ISO 128-2 (dash 12d gap 3d; chain 24d,3d,~0.5d,3d)
+        ok
+[PASS] Lettering height >= 2.5 mm (labels in title block >= 1.8) (ISO 3098-0/-2, ISO 128-2)
+        all 290 text spans >= 2.5 mm cap height (title-block labels >= 1.8)
+[PASS] ISO 7200 mandatory/core fields present in title block (id no., date, sheet, creator, approval, doc type, scale, revision)
+        all labels found
+[PASS] Legal owner named in title block (ISO 7200, mandatory)
+        owner text found
+[PASS] Date of issue in ISO 8601 form YYYY-MM-DD (ISO 7200 5.1 / ISO 8601)
+        2026-10-19
+[PASS] Revision table / change description present
+        revision table found
+[PASS] Every scale ratio on the sheet is an ISO 5455 recommended scale
+        ratios found ['1:20', '2:1']
+[PASS] Units statement (dimensions in mm)
+        regex: 'maten in mm' / 'dimensions in mm'
+[PASS] 'Do not scale' statement
+        
+[PASS] General tolerances stated (ISO 2768-1 class) for all non-toleranced dimensions
+        ISO 2768 found
+[PASS] Extruded aluminium: profile tolerance standard cited (EN 755-9)
+        
+[PASS] Material specified
+        
+[PASS] Surface-treatment zone marked with chain thick line (ISO 128-2 type 04.2) + coating note
+        6 thick chain/dashed segments
+[PASS] Coating spec: thickness (µm), colour/RAL, gloss, standard
+        
+[PASS] Section hatching: narrow continuous 45 deg, spacing >= 0.7 mm (ISO 128-3 7.2)
+        angle 135 deg, typical spacing 1.50 mm, 57 lines
+[PASS] No overlapping text
+        none
+[PASS] No text crossing the frame line
+        none
+[PASS] Vector content only (no embedded raster)
+        0 images
+[PASS] Fonts embedded (supplier viewer cannot substitute)
+        fonts ['AAAAAA+BitstreamVeraSans-Roman', 'AAAAAA+BitstreamVeraSans-Bold', 'AAAAAA+BitstreamVeraSans-Oblique']
+[PASS] PDF title metadata set
+        CE-LC-PC-001 rev B - Gebogen aluminium U-profiel 30 × 30 × 30 × 3
+
+SUMMARY examples/output/CE-LC-PC-001_B_U-profiel-30x30x30x3_poedercoaten.pdf: {'PASS': 28, 'FAIL': 0, 'WARN': 0, 'N/A': 0}
+MANUAL (review by eye):
+  [ ] Every feature needed to make/quote the part is dimensioned once; nothing is over-dimensioned; no dimension is repeated in a second view.
+  [ ] Dimension lines: >= 10 mm from the outline for the first row, >= 7 mm between rows, never crossing each other; small spans use outside arrows; text readable from bottom/right.
+  [ ] Extension lines: ~1 mm gap at the part, ~2 mm overshoot; arrowheads filled ~15 deg, length ~3 mm.
+  [ ] Each view has its own scale designation (ISO 5455 'SCALE 1:20'); title-block scale lists all scales or says 'as indicated'.
+  [ ] Coating / treatment zones: what is coated (and what is not) is unambiguous from the drawing + legend; open items (RAL) are marked 'TBD' and listed in the transmittal.
+  [ ] Parts list totals recomputed by hand (qty x length) and match the summary; part marks on the parts list match the views.
+  [ ] Wording is the supplier's language (NL for NL suppliers) and uses supplier terms (see SKILL.md term list).
+  [ ] Status field is honest (quotation vs for manufacture) and approver is a named person/role.
+examples/output/CE-LC-PC-001_B_U-profiel-30x30x30x3_poedercoaten.pdf
+examples/output/CE-LC-PC-001_B_U-profiel-30x30x30x3_poedercoaten.png
+warnings: 0

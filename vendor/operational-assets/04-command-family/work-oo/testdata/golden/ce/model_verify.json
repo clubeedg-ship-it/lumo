@@ -1,0 +1,152 @@
+{
+ "command": "ce model verify",
+ "tier": "R",
+ "declaration": {
+  "name": "model verify",
+  "tier": "R",
+  "summary": "Check the model: dimensions vs spec, overlaps, coplanar faces, thickness, scale (exit 0 even with errors: read data.pass)",
+  "args": [],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "bbox_mm": {
+    "items": {
+     "type": "number"
+    },
+    "type": "array"
+   },
+   "checks_run": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "errors": {
+    "type": "integer"
+   },
+   "findings": {
+    "items": {
+     "properties": {
+      "check": {
+       "type": "string"
+      },
+      "detail": {
+       "type": "string"
+      },
+      "parts": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "severity": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "check",
+      "detail",
+      "parts",
+      "severity"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "pass": {
+    "type": "boolean"
+   },
+   "pieces": {
+    "type": "integer"
+   },
+   "warnings": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "bbox_mm",
+   "checks_run",
+   "errors",
+   "findings",
+   "pass",
+   "pieces",
+   "warnings"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "bbox_mm": [
+   "number"
+  ],
+  "checks_run": [
+   "string"
+  ],
+  "errors": "number",
+  "findings": "[]",
+  "pass": "bool",
+  "pieces": "number",
+  "warnings": "number"
+ }
+}

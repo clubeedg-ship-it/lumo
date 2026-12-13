@@ -1,0 +1,110 @@
+{
+ "command": "oo snap restore",
+ "tier": "W",
+ "declaration": {
+  "name": "snap restore",
+  "tier": "W",
+  "summary": "Put a snapshot back (the current state is snapshotted first, so a restore can be undone)",
+  "args": [
+   {
+    "name": "snapshot",
+    "type": "handle",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "snapshot": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "snapshot"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "from": {
+    "type": "string"
+   },
+   "pre_restore_snapshot": {
+    "type": "string"
+   },
+   "restored": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "from",
+   "pre_restore_snapshot",
+   "restored"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "from": "string",
+  "pre_restore_snapshot": "string",
+  "restored": [
+   "string"
+  ]
+ }
+}

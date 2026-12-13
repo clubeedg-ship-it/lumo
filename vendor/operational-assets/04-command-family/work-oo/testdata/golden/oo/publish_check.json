@@ -1,0 +1,166 @@
+{
+ "command": "oo publish check",
+ "tier": "R",
+ "declaration": {
+  "name": "publish check",
+  "tier": "R",
+  "summary": "DNS, TLS, HTTP, headers and robots of a published name",
+  "args": [
+   {
+    "name": "name",
+    "type": "string",
+    "desc": "subdomain label, e.g. demo for demo.oopuo.nl",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "name": {
+      "description": "subdomain label, e.g. demo for demo.oopuo.nl",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "dns": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "dns_ok": {
+    "type": "boolean"
+   },
+   "headers": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "type": "object"
+   },
+   "http_code": {
+    "type": "integer"
+   },
+   "issues": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "name": {
+    "type": "string"
+   },
+   "ok": {
+    "type": "boolean"
+   },
+   "robots": {
+    "type": "string"
+   },
+   "tls": {
+    "properties": {
+     "days_left": {
+      "type": "integer"
+     },
+     "expires": {
+      "type": "string"
+     },
+     "issuer": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "days_left",
+     "expires",
+     "issuer"
+    ],
+    "type": "object"
+   },
+   "url": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "dns",
+   "dns_ok",
+   "headers",
+   "http_code",
+   "issues",
+   "name",
+   "ok",
+   "robots",
+   "url"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "dns": "[]",
+  "dns_ok": "bool",
+  "headers": {},
+  "http_code": "number",
+  "issues": [
+   "string"
+  ],
+  "name": "string",
+  "ok": "bool",
+  "robots": "string",
+  "url": "string"
+ }
+}

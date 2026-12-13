@@ -1,0 +1,145 @@
+{
+ "command": "oo repo diff",
+ "tier": "R",
+ "declaration": {
+  "name": "repo diff",
+  "tier": "R",
+  "summary": "Diff of a repo (working tree, staged, stat or a revision range)",
+  "args": [
+   {
+    "name": "path",
+    "type": "path",
+    "desc": "repository directory",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "staged",
+    "type": "bool"
+   },
+   {
+    "name": "stat",
+    "type": "bool"
+   },
+   {
+    "name": "rev",
+    "type": "string",
+    "desc": "A..B"
+   }
+  ],
+  "needs": [
+   "git"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "path": {
+      "description": "repository directory",
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "rev": {
+      "description": "A..B",
+      "type": "string"
+     },
+     "staged": {
+      "description": "",
+      "type": "boolean"
+     },
+     "stat": {
+      "description": "",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "bytes": {
+    "type": "integer"
+   },
+   "diff": {
+    "type": "string"
+   },
+   "empty": {
+    "type": "boolean"
+   },
+   "handle": {
+    "type": "string"
+   },
+   "path": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "bytes",
+   "diff",
+   "empty",
+   "handle",
+   "path"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "bytes": "number",
+  "diff": "string",
+  "empty": "bool",
+  "handle": "string",
+  "path": "string"
+ }
+}

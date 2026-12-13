@@ -1,0 +1,243 @@
+{
+ "command": "ce offer show",
+ "tier": "R",
+ "declaration": {
+  "name": "offer show",
+  "tier": "R",
+  "summary": "One offer revision in full",
+  "args": [],
+  "flags": [
+   {
+    "name": "rev",
+    "type": "int",
+    "desc": "offer revision (default: latest)"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "rev": {
+      "description": "offer revision (default: latest)",
+      "type": "integer"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "client": {
+    "type": "string"
+   },
+   "cost_sha": {
+    "type": "string"
+   },
+   "date": {
+    "type": "string"
+   },
+   "dir": {
+    "type": "string"
+   },
+   "has_pdf": {
+    "type": "boolean"
+   },
+   "lang": {
+    "type": "string"
+   },
+   "lines": {
+    "items": {
+     "properties": {
+      "amount": {
+       "type": "number"
+      },
+      "desc": {
+       "type": "string"
+      },
+      "qty": {
+       "type": "number"
+      },
+      "unit": {
+       "type": "string"
+      },
+      "unit_price": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "amount",
+      "desc",
+      "qty",
+      "unit",
+      "unit_price"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "note": {
+    "type": "string"
+   },
+   "number": {
+    "type": "string"
+   },
+   "rev": {
+    "type": "integer"
+   },
+   "scenario": {
+    "type": "string"
+   },
+   "schema": {
+    "type": "integer"
+   },
+   "scope": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "sent_at": {
+    "type": "string"
+   },
+   "sent_to": {
+    "type": "string"
+   },
+   "site": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   },
+   "subtotal": {
+    "type": "number"
+   },
+   "template": {
+    "type": "string"
+   },
+   "title": {
+    "type": "string"
+   },
+   "total": {
+    "type": "number"
+   },
+   "valid_until": {
+    "type": "string"
+   },
+   "vat": {
+    "type": "number"
+   },
+   "vat_rate": {
+    "type": "number"
+   }
+  },
+  "required": [
+   "client",
+   "cost_sha",
+   "date",
+   "dir",
+   "has_pdf",
+   "lang",
+   "lines",
+   "number",
+   "rev",
+   "scenario",
+   "schema",
+   "scope",
+   "site",
+   "status",
+   "subtotal",
+   "template",
+   "title",
+   "total",
+   "valid_until",
+   "vat",
+   "vat_rate"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "client": "string",
+  "cost_sha": "string",
+  "date": "string",
+  "dir": "string",
+  "has_pdf": "bool",
+  "lang": "string",
+  "lines": [
+   {
+    "amount": "number",
+    "desc": "string",
+    "qty": "number",
+    "unit": "string",
+    "unit_price": "number"
+   }
+  ],
+  "number": "string",
+  "rev": "number",
+  "scenario": "string",
+  "schema": "number",
+  "scope": "[]",
+  "site": "string",
+  "status": "string",
+  "subtotal": "number",
+  "template": "string",
+  "title": "string",
+  "total": "number",
+  "valid_until": "string",
+  "vat": "number",
+  "vat_rate": "number"
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "command": "ce project show",
+ "tier": "R",
+ "declaration": {
+  "name": "project show",
+  "tier": "R",
+  "summary": "Client, site, phase, money and next steps of one project",
+  "args": [
+   {
+    "name": "slug",
+    "type": "string"
+   }
+  ],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "slug": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "client": {
+    "type": "string"
+   },
+   "contacts": {
+    "items": {
+     "properties": {
+      "email": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "phone": {
+       "type": "string"
+      },
+      "role": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "name"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "dates": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "type": "object"
+   },
+   "dir": {
+    "type": "string"
+   },
+   "money": {
+    "properties": {
+     "actual_cost": {
+      "type": "number"
+     },
+     "budget_cost": {
+      "type": "number"
+     },
+     "offer_excl_vat": {
+      "type": "number"
+     },
+     "offer_rev": {
+      "type": "integer"
+     },
+     "offer_status": {
+      "type": "string"
+     },
+     "offer_total_incl_vat": {
+      "type": "number"
+     },
+     "planned_margin_pct": {
+      "type": "number"
+     },
+     "realised_margin_pct": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "actual_cost",
+     "budget_cost",
+     "offer_excl_vat",
+     "offer_rev",
+     "offer_status",
+     "offer_total_incl_vat",
+     "planned_margin_pct",
+     "realised_margin_pct"
+    ],
+    "type": "object"
+   },
+   "next_steps": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "overdue": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "scope": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "site": {
+    "type": "string"
+   },
+   "slug": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "client",
+   "contacts",
+   "dates",
+   "dir",
+   "money",
+   "next_steps",
+   "overdue",
+   "scope",
+   "site",
+   "slug",
+   "status"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "client": "string",
+  "contacts": "[]",
+  "dates": {},
+  "dir": "string",
+  "money": {
+   "actual_cost": "number",
+   "budget_cost": "number",
+   "offer_excl_vat": "number",
+   "offer_rev": "number",
+   "offer_status": "string",
+   "offer_total_incl_vat": "number",
+   "planned_margin_pct": "number",
+   "realised_margin_pct": "number"
+  },
+  "next_steps": [
+   "string"
+  ],
+  "overdue": "[]",
+  "scope": "[]",
+  "site": "string",
+  "slug": "string",
+  "status": "string"
+ }
+}

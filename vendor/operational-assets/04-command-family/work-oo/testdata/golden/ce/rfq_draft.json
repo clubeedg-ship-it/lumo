@@ -1,0 +1,148 @@
+{
+ "command": "ce rfq draft",
+ "tier": "W",
+ "declaration": {
+  "name": "rfq draft",
+  "tier": "W",
+  "summary": "Draft a request for quotation: parts.csv plus the mail text (or portal pack) in 03-procurement/rfq/rfq-NNN/",
+  "args": [],
+  "flags": [
+   {
+    "name": "supplier",
+    "type": "string",
+    "desc": "supplier name from 03-procurement/suppliers.yaml"
+   },
+   {
+    "name": "parts",
+    "type": "string",
+    "desc": "selector: part ids, globs, material:PLY18 or all"
+   },
+   {
+    "name": "file",
+    "type": "path",
+    "desc": "parts.csv (id,name,material,length_mm,width_mm,thickness_mm,qty)"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "file": {
+      "description": "parts.csv (id,name,material,length_mm,width_mm,thickness_mm,qty)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "parts": {
+      "description": "selector: part ids, globs, material:PLY18 or all",
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "supplier": {
+      "description": "supplier name from 03-procurement/suppliers.yaml",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "channel": {
+    "type": "string"
+   },
+   "csv": {
+    "type": "string"
+   },
+   "dir": {
+    "type": "string"
+   },
+   "id": {
+    "type": "string"
+   },
+   "mail_text": {
+    "type": "string"
+   },
+   "parts": {
+    "type": "integer"
+   },
+   "supplier": {
+    "type": "string"
+   },
+   "to": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "channel",
+   "csv",
+   "dir",
+   "id",
+   "mail_text",
+   "parts",
+   "supplier"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "channel": "string",
+  "csv": "string",
+  "dir": "string",
+  "id": "string",
+  "mail_text": "string",
+  "parts": "number",
+  "supplier": "string",
+  "to": "string"
+ }
+}

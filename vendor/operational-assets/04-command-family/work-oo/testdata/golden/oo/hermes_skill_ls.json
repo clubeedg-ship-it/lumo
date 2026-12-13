@@ -1,0 +1,157 @@
+{
+ "command": "oo hermes skill ls",
+ "tier": "R",
+ "declaration": {
+  "name": "hermes skill ls",
+  "tier": "R",
+  "summary": "Skills across profiles; --drift lists copies that differ",
+  "args": [],
+  "flags": [
+   {
+    "name": "drift",
+    "type": "bool",
+    "desc": "only skills whose copies differ across profiles"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "drift": {
+      "description": "only skills whose copies differ across profiles",
+      "type": "boolean"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "drifted": {
+    "type": "integer"
+   },
+   "skills": {
+    "items": {
+     "properties": {
+      "copies": {
+       "items": {
+        "properties": {
+         "files": {
+          "type": "integer"
+         },
+         "hash": {
+          "type": "string"
+         },
+         "path": {
+          "type": "string"
+         },
+         "profile": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "files",
+         "hash",
+         "path",
+         "profile"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "drift": {
+       "type": "boolean"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "copies",
+      "drift",
+      "name"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "count",
+   "drifted",
+   "skills"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "drifted": "number",
+  "skills": [
+   {
+    "copies": [
+     {
+      "files": "number",
+      "hash": "string",
+      "path": "string",
+      "profile": "string"
+     }
+    ],
+    "drift": "bool",
+    "name": "string"
+   }
+  ]
+ }
+}

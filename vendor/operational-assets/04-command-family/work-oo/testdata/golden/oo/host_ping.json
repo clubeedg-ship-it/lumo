@@ -1,0 +1,119 @@
+{
+ "command": "oo host ping",
+ "tier": "R",
+ "declaration": {
+  "name": "host ping",
+  "tier": "R",
+  "summary": "Reachability of one host: up | asleep | mullvad | tailnet-down | auth",
+  "args": [
+   {
+    "name": "host",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "host": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "host"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "kind": {
+    "type": "string"
+   },
+   "latency_ms": {
+    "type": "integer"
+   },
+   "name": {
+    "type": "string"
+   },
+   "reason": {
+    "type": "string"
+   },
+   "route": {
+    "type": "string"
+   },
+   "state": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "kind",
+   "latency_ms",
+   "name",
+   "reason",
+   "state"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "kind": "string",
+  "latency_ms": "number",
+  "name": "string",
+  "reason": "string",
+  "route": "string",
+  "state": "string"
+ }
+}

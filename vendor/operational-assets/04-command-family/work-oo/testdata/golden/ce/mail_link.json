@@ -1,0 +1,108 @@
+{
+ "command": "ce mail link",
+ "tier": "W",
+ "declaration": {
+  "name": "mail link",
+  "tier": "W",
+  "summary": "Tie a mail to this project (recorded in 03-procurement/mail.json)",
+  "args": [
+   {
+    "name": "mail-id",
+    "type": "string",
+    "desc": "account/folder/uid",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "needs": [
+   "mailgate"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "mail-id": {
+      "description": "account/folder/uid",
+      "type": "string"
+     }
+    },
+    "required": [
+     "mail-id"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "id": {
+    "type": "string"
+   },
+   "linked_total": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "id",
+   "linked_total"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "id": "string",
+  "linked_total": "number"
+ }
+}

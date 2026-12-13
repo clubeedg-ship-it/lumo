@@ -1,0 +1,188 @@
+{
+ "command": "ce draw",
+ "tier": "W",
+ "declaration": {
+  "name": "draw",
+  "tier": "W",
+  "summary": "Drawing sheets from the model: plan, elevation, section, detail as pdf, svg or dxf (A3, dimensioned)",
+  "args": [],
+  "flags": [
+   {
+    "name": "sheet",
+    "type": "string",
+    "default": "plan",
+    "enum": [
+     "plan",
+     "elevation",
+     "section",
+     "detail"
+    ]
+   },
+   {
+    "name": "format",
+    "type": "string",
+    "default": "pdf",
+    "enum": [
+     "pdf",
+     "svg",
+     "dxf"
+    ]
+   },
+   {
+    "name": "scale",
+    "type": "string",
+    "desc": "e.g. 1:20 (default: the largest standard scale that fits)"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "format": {
+      "default": "pdf",
+      "description": "",
+      "enum": [
+       "pdf",
+       "svg",
+       "dxf"
+      ],
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "scale": {
+      "description": "e.g. 1:20 (default: the largest standard scale that fits)",
+      "type": "string"
+     },
+     "sheet": {
+      "default": "plan",
+      "description": "",
+      "enum": [
+       "plan",
+       "elevation",
+       "section",
+       "detail"
+      ],
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "files": {
+    "items": {
+     "properties": {
+      "bytes": {
+       "type": "integer"
+      },
+      "format": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      },
+      "scale": {
+       "type": "string"
+      },
+      "sheet": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "bytes",
+      "format",
+      "path",
+      "scale",
+      "sheet"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "model_rev": {
+    "type": "integer"
+   },
+   "sheets": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "files",
+   "model_rev",
+   "sheets"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "files": [
+   {
+    "bytes": "number",
+    "format": "string",
+    "path": "string",
+    "scale": "string",
+    "sheet": "string"
+   }
+  ],
+  "model_rev": "number",
+  "sheets": [
+   "string"
+  ]
+ }
+}

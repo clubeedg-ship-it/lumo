@@ -1,0 +1,137 @@
+{
+ "command": "oo hermes skill sync",
+ "tier": "W",
+ "declaration": {
+  "name": "hermes skill sync",
+  "tier": "W",
+  "summary": "Copy one skill from a profile to others (one source of truth)",
+  "args": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "from",
+    "type": "string",
+    "desc": "source profile"
+   },
+   {
+    "name": "to",
+    "type": "list",
+    "desc": "target profiles, comma separated"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "name": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "from": {
+      "description": "source profile",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "to": {
+      "description": "target profiles, comma separated",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "files_copied": {
+    "type": "integer"
+   },
+   "from": {
+    "type": "string"
+   },
+   "name": {
+    "type": "string"
+   },
+   "to": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "files_copied",
+   "from",
+   "name",
+   "to"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "files_copied": "number",
+  "from": "string",
+  "name": "string",
+  "to": [
+   "string"
+  ]
+ }
+}

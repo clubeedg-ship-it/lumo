@@ -1,0 +1,195 @@
+{
+ "command": "ce parts ls",
+ "tier": "R",
+ "declaration": {
+  "name": "parts ls",
+  "tier": "R",
+  "summary": "Piece list from the model with sizes and totals per material",
+  "args": [],
+  "flags": [
+   {
+    "name": "material",
+    "type": "string"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "material": {
+      "description": "",
+      "type": "string"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "parts": {
+    "items": {
+     "properties": {
+      "area_m2": {
+       "type": "number"
+      },
+      "id": {
+       "type": "string"
+      },
+      "length_mm": {
+       "type": "number"
+      },
+      "material": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "thickness_mm": {
+       "type": "number"
+      },
+      "width_mm": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "area_m2",
+      "id",
+      "length_mm",
+      "material",
+      "name",
+      "thickness_mm",
+      "width_mm"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "totals": {
+    "items": {
+     "properties": {
+      "area_m2": {
+       "type": "number"
+      },
+      "item": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "length_m": {
+       "type": "number"
+      },
+      "material": {
+       "type": "string"
+      },
+      "pieces": {
+       "type": "integer"
+      },
+      "volume_m3": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "area_m2",
+      "item",
+      "kind",
+      "length_m",
+      "material",
+      "pieces",
+      "volume_m3"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "count",
+   "parts",
+   "totals"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "parts": [
+   {
+    "area_m2": "number",
+    "id": "string",
+    "length_mm": "number",
+    "material": "string",
+    "name": "string",
+    "thickness_mm": "number",
+    "width_mm": "number"
+   }
+  ],
+  "totals": [
+   {
+    "area_m2": "number",
+    "item": "string",
+    "kind": "string",
+    "length_m": "number",
+    "material": "string",
+    "pieces": "number",
+    "volume_m3": "number"
+   }
+  ]
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "command": "oo web fetch",
+ "tier": "R",
+ "declaration": {
+  "name": "web fetch",
+  "tier": "R",
+  "summary": "Fetch a URL (text, html or screenshot); --via mac uses the Mac for blocked sites",
+  "args": [
+   {
+    "name": "url",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "via",
+    "type": "string",
+    "desc": "fetch from another host (e.g. mac)"
+   },
+   {
+    "name": "text",
+    "type": "bool",
+    "desc": "readable text (default)"
+   },
+   {
+    "name": "html",
+    "type": "bool",
+    "desc": "raw html"
+   },
+   {
+    "name": "shot",
+    "type": "bool",
+    "desc": "screenshot handle"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "url": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "html": {
+      "description": "raw html",
+      "type": "boolean"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "shot": {
+      "description": "screenshot handle",
+      "type": "boolean"
+     },
+     "text": {
+      "description": "readable text (default)",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     },
+     "via": {
+      "description": "fetch from another host (e.g. mac)",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "bytes": {
+    "type": "integer"
+   },
+   "handle": {
+    "type": "string"
+   },
+   "http_code": {
+    "type": "integer"
+   },
+   "kind": {
+    "type": "string"
+   },
+   "text": {
+    "type": "string"
+   },
+   "title": {
+    "type": "string"
+   },
+   "url": {
+    "type": "string"
+   },
+   "via": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "bytes",
+   "handle",
+   "http_code",
+   "kind",
+   "url",
+   "via"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "bytes": "number",
+  "handle": "string",
+  "http_code": "number",
+  "kind": "string",
+  "text": "string",
+  "title": "string",
+  "url": "string",
+  "via": "string"
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "command": "oo svc ls",
+ "tier": "R",
+ "declaration": {
+  "name": "svc ls",
+  "tier": "R",
+  "summary": "List services (user and system scope)",
+  "args": [],
+  "flags": [
+   {
+    "name": "state",
+    "type": "string",
+    "desc": "filter by state",
+    "default": "all",
+    "enum": [
+     "failed",
+     "active",
+     "all"
+    ]
+   },
+   {
+    "name": "match",
+    "type": "string",
+    "desc": "regular expression on unit name or description"
+   }
+  ],
+  "needs": [
+   "systemctl"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "match": {
+      "description": "regular expression on unit name or description",
+      "type": "string"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "state": {
+      "default": "all",
+      "description": "filter by state",
+      "enum": [
+       "failed",
+       "active",
+       "all"
+      ],
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "failed": {
+    "type": "integer"
+   },
+   "units": {
+    "items": {
+     "properties": {
+      "active": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "scope": {
+       "type": "string"
+      },
+      "sub": {
+       "type": "string"
+      },
+      "unit": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "active",
+      "description",
+      "scope",
+      "sub",
+      "unit"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "count",
+   "failed",
+   "units"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "failed": "number",
+  "units": [
+   {
+    "active": "string",
+    "description": "string",
+    "scope": "string",
+    "sub": "string",
+    "unit": "string"
+   }
+  ]
+ }
+}

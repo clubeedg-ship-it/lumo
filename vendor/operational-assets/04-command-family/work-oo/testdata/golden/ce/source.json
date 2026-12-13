@@ -1,0 +1,181 @@
+{
+ "command": "ce source",
+ "tier": "R",
+ "declaration": {
+  "name": "source",
+  "tier": "R",
+  "summary": "Vendor candidates for a part (web search, ranked by region and match; the list is saved as a new file in the project)",
+  "args": [
+   {
+    "name": "part-spec",
+    "type": "string",
+    "desc": "what you need, e.g. 'birch plywood 18mm 2500x1250'",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "region",
+    "type": "list",
+    "desc": "NL,BE,DE,EU,… (default NL,EU)"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "part-spec": {
+      "description": "what you need, e.g. 'birch plywood 18mm 2500x1250'",
+      "type": "string"
+     }
+    },
+    "required": [
+     "part-spec"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "region": {
+      "description": "NL,BE,DE,EU,… (default NL,EU)",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "engine": {
+    "type": "string"
+   },
+   "found": {
+    "type": "integer"
+   },
+   "regions": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "saved_to": {
+    "type": "string"
+   },
+   "spec": {
+    "type": "string"
+   },
+   "vendors": {
+    "items": {
+     "properties": {
+      "domain": {
+       "type": "string"
+      },
+      "region_match": {
+       "type": "string"
+      },
+      "score": {
+       "type": "integer"
+      },
+      "snippet": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "domain",
+      "score",
+      "snippet",
+      "title",
+      "url"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "engine",
+   "found",
+   "regions",
+   "spec",
+   "vendors"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "engine": "string",
+  "found": "number",
+  "regions": [
+   "string"
+  ],
+  "saved_to": "string",
+  "spec": "string",
+  "vendors": [
+   {
+    "domain": "string",
+    "region_match": "string",
+    "score": "number",
+    "snippet": "string",
+    "title": "string",
+    "url": "string"
+   }
+  ]
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "command": "ce takeoff",
+ "tier": "W",
+ "declaration": {
+  "name": "takeoff",
+  "tier": "W",
+  "summary": "Quantities from the model: sheets (nested), lengths, volumes and hardware, written to cost/takeoff.json",
+  "args": [],
+  "flags": [],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "created": {
+    "type": "string"
+   },
+   "file": {
+    "type": "string"
+   },
+   "lines": {
+    "items": {
+     "properties": {
+      "basis": {
+       "type": "string"
+      },
+      "desc": {
+       "type": "string"
+      },
+      "item": {
+       "type": "string"
+      },
+      "qty": {
+       "type": "number"
+      },
+      "unit": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "basis",
+      "desc",
+      "item",
+      "qty",
+      "unit"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "model_rev": {
+    "type": "integer"
+   },
+   "model_sha": {
+    "type": "string"
+   },
+   "pieces": {
+    "type": "integer"
+   },
+   "schema": {
+    "type": "integer"
+   },
+   "sheet_area_m2": {
+    "type": "number"
+   }
+  },
+  "required": [
+   "created",
+   "file",
+   "lines",
+   "model_rev",
+   "model_sha",
+   "pieces",
+   "schema",
+   "sheet_area_m2"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "created": "string",
+  "file": "string",
+  "lines": [
+   {
+    "basis": "string",
+    "desc": "string",
+    "item": "string",
+    "qty": "number",
+    "unit": "string"
+   }
+  ],
+  "model_rev": "number",
+  "model_sha": "string",
+  "pieces": "number",
+  "schema": "number",
+  "sheet_area_m2": "number"
+ }
+}

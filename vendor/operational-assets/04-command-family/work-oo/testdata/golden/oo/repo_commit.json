@@ -1,0 +1,139 @@
+{
+ "command": "oo repo commit",
+ "tier": "W",
+ "declaration": {
+  "name": "repo commit",
+  "tier": "W",
+  "summary": "Commit staged changes (--all stages everything first)",
+  "args": [
+   {
+    "name": "path",
+    "type": "path",
+    "desc": "repository directory",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "message",
+    "short": "m",
+    "type": "string",
+    "desc": "commit message"
+   },
+   {
+    "name": "all",
+    "type": "bool",
+    "desc": "stage all changes first"
+   }
+  ],
+  "needs": [
+   "git"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "path": {
+      "description": "repository directory",
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "all": {
+      "description": "stage all changes first",
+      "type": "boolean"
+     },
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "message": {
+      "description": "commit message",
+      "type": "string"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "commit": {
+    "type": "string"
+   },
+   "files_changed": {
+    "type": "integer"
+   },
+   "path": {
+    "type": "string"
+   },
+   "subject": {
+    "type": "string"
+   },
+   "undo": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "commit",
+   "files_changed",
+   "path",
+   "subject",
+   "undo"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "commit": "string",
+  "files_changed": "number",
+  "path": "string",
+  "subject": "string",
+  "undo": "string"
+ }
+}

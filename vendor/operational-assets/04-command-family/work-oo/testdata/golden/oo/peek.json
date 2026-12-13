@@ -1,0 +1,180 @@
+{
+ "command": "oo peek",
+ "tier": "R",
+ "declaration": {
+  "name": "peek",
+  "tier": "R",
+  "summary": "A bounded slice of a file, handle or read-only command output, with total size and a handle",
+  "args": [
+   {
+    "name": "source",
+    "type": "path",
+    "desc": "path or h: handle (or use `-- CMD…`)"
+   }
+  ],
+  "flags": [
+   {
+    "name": "head",
+    "type": "int",
+    "desc": "first N lines"
+   },
+   {
+    "name": "tail",
+    "type": "int",
+    "desc": "last N lines"
+   },
+   {
+    "name": "range",
+    "type": "string",
+    "desc": "A:B line range, 1-based inclusive"
+   },
+   {
+    "name": "grep",
+    "type": "string",
+    "desc": "only lines matching this regular expression"
+   }
+  ],
+  "rest": true,
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "source": {
+      "description": "path or h: handle (or use `-- CMD…`)",
+      "type": "string"
+     }
+    },
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "grep": {
+      "description": "only lines matching this regular expression",
+      "type": "string"
+     },
+     "head": {
+      "description": "first N lines",
+      "type": "integer"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "range": {
+      "description": "A:B line range, 1-based inclusive",
+      "type": "string"
+     },
+     "tail": {
+      "description": "last N lines",
+      "type": "integer"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "rest": {
+    "description": "arguments after --",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "content": {
+    "type": "string"
+   },
+   "exit": {
+    "type": "integer"
+   },
+   "from_line": {
+    "type": "integer"
+   },
+   "handle": {
+    "type": "string"
+   },
+   "matched": {
+    "type": "integer"
+   },
+   "more": {
+    "type": "boolean"
+   },
+   "source": {
+    "type": "string"
+   },
+   "to_line": {
+    "type": "integer"
+   },
+   "total_bytes": {
+    "type": "integer"
+   },
+   "total_lines": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "content",
+   "from_line",
+   "handle",
+   "more",
+   "source",
+   "to_line",
+   "total_bytes",
+   "total_lines"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "content": "string",
+  "from_line": "number",
+  "handle": "string",
+  "matched": "number",
+  "more": "bool",
+  "source": "string",
+  "to_line": "number",
+  "total_bytes": "number",
+  "total_lines": "number"
+ }
+}

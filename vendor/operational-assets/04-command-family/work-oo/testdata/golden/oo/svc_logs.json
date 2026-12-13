@@ -1,0 +1,145 @@
+{
+ "command": "oo svc logs",
+ "tier": "R",
+ "declaration": {
+  "name": "svc logs",
+  "tier": "R",
+  "summary": "Journal lines of a unit",
+  "args": [
+   {
+    "name": "unit",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "since",
+    "type": "string",
+    "desc": "e.g. 1h, 2d or a timestamp",
+    "default": "1h"
+   },
+   {
+    "name": "grep",
+    "type": "string",
+    "desc": "regular expression filter"
+   },
+   {
+    "name": "lines",
+    "type": "int",
+    "desc": "max lines (newest)",
+    "default": "100"
+   }
+  ],
+  "needs": [
+   "journalctl"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "unit": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "unit"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "grep": {
+      "description": "regular expression filter",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "lines": {
+      "default": "100",
+      "description": "max lines (newest)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "since": {
+      "default": "1h",
+      "description": "e.g. 1h, 2d or a timestamp",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "lines": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "total": {
+    "type": "integer"
+   },
+   "unit": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "lines",
+   "total",
+   "unit"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "lines": [
+   "string"
+  ],
+  "total": "number",
+  "unit": "string"
+ }
+}

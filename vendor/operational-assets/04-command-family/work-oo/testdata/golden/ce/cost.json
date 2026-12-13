@@ -1,0 +1,257 @@
+{
+ "command": "ce cost",
+ "tier": "W",
+ "declaration": {
+  "name": "cost",
+  "tier": "W",
+  "summary": "Materials, labour, subcontract, transport and contingency -\u003e cost, price and margin for a scenario",
+  "args": [],
+  "flags": [
+   {
+    "name": "scenario",
+    "type": "string",
+    "desc": "base|lean|premium or one defined in project.yaml",
+    "default": "base"
+   },
+   {
+    "name": "margin",
+    "type": "float",
+    "desc": "share of the price, default from project.yaml (0.30)",
+    "default": "-1"
+   },
+   {
+    "name": "hours",
+    "type": "float",
+    "desc": "labour hours (default estimates.labour_hours)"
+   },
+   {
+    "name": "rate",
+    "type": "float",
+    "desc": "labour EUR/h (default rates.labour)"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "hours": {
+      "description": "labour hours (default estimates.labour_hours)",
+      "type": "number"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "margin": {
+      "default": "-1",
+      "description": "share of the price, default from project.yaml (0.30)",
+      "type": "number"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "rate": {
+      "description": "labour EUR/h (default rates.labour)",
+      "type": "number"
+     },
+     "scenario": {
+      "default": "base",
+      "description": "base|lean|premium or one defined in project.yaml",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "assumptions": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "cost": {
+    "type": "number"
+   },
+   "created": {
+    "type": "string"
+   },
+   "file": {
+    "type": "string"
+   },
+   "lines": {
+    "items": {
+     "properties": {
+      "amount": {
+       "type": "number"
+      },
+      "category": {
+       "type": "string"
+      },
+      "desc": {
+       "type": "string"
+      },
+      "item": {
+       "type": "string"
+      },
+      "qty": {
+       "type": "number"
+      },
+      "supplier": {
+       "type": "string"
+      },
+      "unit": {
+       "type": "string"
+      },
+      "unit_price": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "amount",
+      "category",
+      "desc",
+      "item",
+      "qty",
+      "unit",
+      "unit_price"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "margin": {
+    "type": "number"
+   },
+   "margin_amount": {
+    "type": "number"
+   },
+   "markup_factor": {
+    "type": "number"
+   },
+   "model_rev": {
+    "type": "integer"
+   },
+   "price": {
+    "type": "number"
+   },
+   "scenario": {
+    "type": "string"
+   },
+   "schema": {
+    "type": "integer"
+   },
+   "subtotals": {
+    "additionalProperties": {
+     "type": "number"
+    },
+    "type": "object"
+   },
+   "warnings": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "assumptions",
+   "cost",
+   "created",
+   "file",
+   "lines",
+   "margin",
+   "margin_amount",
+   "markup_factor",
+   "model_rev",
+   "price",
+   "scenario",
+   "schema",
+   "subtotals",
+   "warnings"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "assumptions": [
+   "string"
+  ],
+  "cost": "number",
+  "created": "string",
+  "file": "string",
+  "lines": [
+   {
+    "amount": "number",
+    "category": "string",
+    "desc": "string",
+    "item": "string",
+    "qty": "number",
+    "supplier": "string",
+    "unit": "string",
+    "unit_price": "number"
+   }
+  ],
+  "margin": "number",
+  "margin_amount": "number",
+  "markup_factor": "number",
+  "model_rev": "number",
+  "price": "number",
+  "scenario": "string",
+  "schema": "number",
+  "subtotals": {
+   "contingency": "number",
+   "labour": "number",
+   "materials": "number",
+   "transport": "number"
+  },
+  "warnings": "[]"
+ }
+}

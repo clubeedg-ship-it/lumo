@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#f3f4f2">
+  <title>Langestraat 14 — sourced building model</title>
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="module" src="vendor/model-viewer-4.4.0.min.js"></script>
+  <script type="module" src="app.js?v=2"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><span class="mark" aria-hidden="true">CE</span><div><p class="eyebrow">ACTUAL COUTURE · AMERSFOORT</p><h1>Langestraat 14</h1></div></div>
+    <a class="source-jump" href="#sources">View sources <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="layout">
+    <section class="stage" aria-label="Interactive 3D building viewer">
+      <div class="stage-heading"><span class="tag">EXTERIOR REFERENCE</span><span class="stage-note">Not an interior survey</span></div>
+      <model-viewer id="building" alt="Public 3DBAG exterior reconstruction of the building at Langestraat 14, Amersfoort. No shop interior is modelled."
+        camera-controls touch-action="pan-y" interaction-prompt="none"
+        camera-orbit="35deg 65deg auto" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 90deg auto"
+        shadow-intensity="0.65" exposure="1.15" environment-image="neutral" loading="eager" reveal="auto">
+        <div class="load-message" slot="progress-bar" id="loading">Loading the source-derived model…</div>
+      </model-viewer>
+      <div class="tools" role="group" aria-label="Camera controls">
+        <button id="view-3d" type="button" aria-pressed="true">3D view</button>
+        <button id="view-top" type="button" aria-pressed="false">Top view</button>
+        <button id="rotate" type="button" aria-pressed="false">Auto rotate</button>
+        <button id="reset" type="button">Reset</button>
+      </div>
+      <div class="stage-footer"><p id="viewer-status" role="status">Preparing 3D viewer…</p><p>Drag to orbit · pinch or scroll to zoom</p></div>
+    </section>
+    <aside id="sources" class="evidence" aria-labelledby="evidence-title">
+      <p class="eyebrow">EVIDENCE, NOT AN INVENTED FLOOR PLAN</p>
+      <h2 id="evidence-title">Where this came from</h2>
+      <p class="intro">The geometry is imported from a public building reconstruction. The source records and saved copies are linked below.</p>
+      <article class="card">
+        <div class="card-top"><span class="number">01</span><span class="source-kind">PUBLIC RECONSTRUCTION</span></div>
+        <h3>3DBAG — the 3D geometry</h3>
+        <p>The exterior wall and roof vertices came directly from the published <strong>LoD 2.2</strong> model. Its point-cloud source year is <strong id="survey-year">2023</strong>.</p>
+        <p class="muted">Coordinates were moved to a local origin and neutral display colours applied. No interior or facade openings were invented.</p>
+        <div class="links"><a id="source-3dbag" href="https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0307100000334058" target="_blank" rel="noopener">Original 3DBAG record ↗</a><a id="copy-3dbag" href="evidence/3dbag-building.json" target="_blank" rel="noopener">Saved source JSON ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="number">02</span><span class="source-kind">OFFICIAL DUTCH REGISTER</span></div>
+        <h3>BAG / PDOK — the building record</h3>
+        <dl><div><dt>Outside building footprint</dt><dd id="footprint-area">90.1 m² <small>calculated from the BAG polygon</small></dd></div><div><dt>Registered address-object area</dt><dd>289 m² <small>mixed shop and residential use</small></dd></div></dl>
+        <p class="muted">These are different measurement bases. Neither establishes the leased shop's clear internal area.</p>
+        <div class="links"><a id="source-bag-building" href="evidence/bag-building.json" target="_blank" rel="noopener">Official BAG building API ↗</a><a id="source-bag-address" href="evidence/bag-address.json" target="_blank" rel="noopener">Official BAG address API ↗</a><a href="evidence/bag-building.json" target="_blank" rel="noopener">Saved building record ↗</a><a href="evidence/bag-address.json" target="_blank" rel="noopener">Saved address record ↗</a></div>
+        <p class="identifier">BAG building ID <code>0307100000334058</code></p>
+      </article>
+      <div class="notice"><h3>What we do not have</h3><p>No approved shop-interior drawing from Actual Couture or the municipality has been obtained. The tenant boundary, clear ceiling height, internal floors, stairs, columns and openings remain unverified.</p></div>
+      <details><summary>See the footprint in context</summary><img id="aerial" alt="The registered BAG building outline overlaid on a public PDOK orthophoto. This is not a verified shop-unit boundary." loading="lazy"><a id="reference-pdf" href="#" target="_blank" rel="noopener">Open the three-page reference PDF ↗</a></details>
+      <section class="downloads" aria-labelledby="downloads-title"><h3 id="downloads-title">Model files</h3><a id="download-glb" href="#" download>Download GLB <span>3D model ↗</span></a><a id="download-blend" href="#" download>Download Blender <span>Editable source ↗</span></a><a id="provenance" href="evidence/provenance.json" target="_blank" rel="noopener">Evidence manifest <span>Source URLs + file hashes ↗</span></a></section>
+      <footer class="credits"><p>3DBAG / 3D Geoinformation Research Group, TU Delft. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Derived presentation by CuttingEdge.</p><p>Official register: BAG, served by PDOK. Viewer: Google model-viewer 4.4.0 · <a href="vendor/model-viewer-LICENSE.txt">Apache 2.0</a>.</p><p id="evidence-date"></p></footer>
+    </aside>
+  </main>
+</body>
+</html>

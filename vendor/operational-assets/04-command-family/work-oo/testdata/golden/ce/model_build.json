@@ -1,0 +1,206 @@
+{
+ "command": "ce model build",
+ "tier": "W",
+ "declaration": {
+  "name": "model build",
+  "tier": "W",
+  "summary": "Build the 3D model from model.yaml: .glb, .obj, stats (and .blend when Blender is installed)",
+  "args": [],
+  "flags": [
+   {
+    "name": "part",
+    "type": "string",
+    "desc": "build only this part id"
+   },
+   {
+    "name": "quality",
+    "type": "string",
+    "desc": "final adds the site shell from site.yaml",
+    "default": "preview",
+    "enum": [
+     "preview",
+     "final"
+    ]
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "part": {
+      "description": "build only this part id",
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quality": {
+      "default": "preview",
+      "description": "final adds the site shell from site.yaml",
+      "enum": [
+       "preview",
+       "final"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "bbox_mm": {
+    "items": {
+     "type": "number"
+    },
+    "type": "array"
+   },
+   "blend": {
+    "properties": {
+     "fix": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "type": "object"
+   },
+   "dir": {
+    "type": "string"
+   },
+   "files": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "type": "object"
+   },
+   "new_rev": {
+    "type": "boolean"
+   },
+   "part": {
+    "type": "string"
+   },
+   "parts": {
+    "type": "integer"
+   },
+   "pieces": {
+    "type": "integer"
+   },
+   "quality": {
+    "type": "string"
+   },
+   "rev": {
+    "type": "integer"
+   },
+   "site_walls": {
+    "type": "integer"
+   },
+   "triangles": {
+    "type": "integer"
+   },
+   "volume_m3": {
+    "type": "number"
+   }
+  },
+  "required": [
+   "bbox_mm",
+   "blend",
+   "dir",
+   "files",
+   "new_rev",
+   "parts",
+   "pieces",
+   "quality",
+   "rev",
+   "site_walls",
+   "triangles",
+   "volume_m3"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "bbox_mm": [
+   "number"
+  ],
+  "blend": {
+   "fix": "string",
+   "reason": "string",
+   "status": "string"
+  },
+  "dir": "string",
+  "files": {
+   "glb": "string",
+   "obj": "string",
+   "stats": "string"
+  },
+  "new_rev": "bool",
+  "parts": "number",
+  "pieces": "number",
+  "quality": "string",
+  "rev": "number",
+  "site_walls": "number",
+  "triangles": "number",
+  "volume_m3": "number"
+ }
+}

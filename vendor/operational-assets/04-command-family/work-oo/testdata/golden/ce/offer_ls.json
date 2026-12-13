@@ -1,0 +1,134 @@
+{
+ "command": "ce offer ls",
+ "tier": "R",
+ "declaration": {
+  "name": "offer ls",
+  "tier": "R",
+  "summary": "Offer revisions with status and totals",
+  "args": [],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "offers": {
+    "items": {
+     "properties": {
+      "date": {
+       "type": "string"
+      },
+      "has_pdf": {
+       "type": "boolean"
+      },
+      "number": {
+       "type": "string"
+      },
+      "rev": {
+       "type": "integer"
+      },
+      "sent_to": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "total_incl_vat": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "date",
+      "has_pdf",
+      "number",
+      "rev",
+      "status",
+      "total_incl_vat"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "count",
+   "offers"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "offers": [
+   {
+    "date": "string",
+    "has_pdf": "bool",
+    "number": "string",
+    "rev": "number",
+    "status": "string",
+    "total_incl_vat": "number"
+   }
+  ]
+ }
+}

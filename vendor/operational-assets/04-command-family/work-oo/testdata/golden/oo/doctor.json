@@ -1,0 +1,206 @@
+{
+ "command": "oo doctor",
+ "tier": "R",
+ "declaration": {
+  "name": "doctor",
+  "tier": "R",
+  "summary": "Dependencies and configuration of this host: what works, what is missing and the fix",
+  "args": [],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "all_ok": {
+    "type": "boolean"
+   },
+   "approval_policy": {
+    "type": "string"
+   },
+   "config_dir": {
+    "type": "string"
+   },
+   "config_file_present": {
+    "type": "boolean"
+   },
+   "deps": {
+    "items": {
+     "properties": {
+      "detail": {
+       "type": "string"
+      },
+      "fix": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "ok": {
+       "type": "boolean"
+      },
+      "path": {
+       "type": "string"
+      },
+      "used_by": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "detail",
+      "name",
+      "ok"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "missing": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "protected_units": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "state_dir": {
+    "type": "string"
+   },
+   "state_writable": {
+    "type": "boolean"
+   },
+   "telegram_approver": {
+    "type": "string"
+   },
+   "venvs": {
+    "items": {
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "ok": {
+       "type": "boolean"
+      },
+      "path": {
+       "type": "string"
+      },
+      "python": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "ok",
+      "path"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "all_ok",
+   "approval_policy",
+   "config_dir",
+   "config_file_present",
+   "deps",
+   "missing",
+   "protected_units",
+   "state_dir",
+   "state_writable",
+   "telegram_approver",
+   "venvs"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "all_ok": "bool",
+  "approval_policy": "string",
+  "config_dir": "string",
+  "config_file_present": "bool",
+  "deps": [
+   {
+    "detail": "string",
+    "fix": "string",
+    "name": "string",
+    "ok": "bool",
+    "used_by": "string"
+   }
+  ],
+  "missing": [
+   "string"
+  ],
+  "protected_units": [
+   "string"
+  ],
+  "state_dir": "string",
+  "state_writable": "bool",
+  "telegram_approver": "string",
+  "venvs": [
+   {
+    "name": "string",
+    "ok": "bool",
+    "path": "string"
+   }
+  ]
+ }
+}

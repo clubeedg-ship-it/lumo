@@ -1,0 +1,115 @@
+{
+  "_comment": "Regeneration of the CE-LC-PC-001 coater (poedercoaten) quotation drawing with tdraw.py. Geometry/quantities copied from make_pc_drawing.py (seed). Run: python3 scripts/tdraw.py examples/CE-LC-PC-001_coater.json -o examples/output --check",
+  "lang": "nl",
+  "sheet": {"size": "A3", "style": "iso", "grid": true},
+  "line_group": 0.5,
+  "output": {"basename": "CE-LC-PC-001_B_U-profiel-30x30x30x3_poedercoaten", "dpi": 150},
+  "meta": {
+    "owner": "CuttingEdge",
+    "address": "Ookmeerweg 101 · 1068 AP Amsterdam · info@cuttingedge.world · KvK 34153096",
+    "title": "Gebogen aluminium U-profiel 30 × 30 × 30 × 3",
+    "subtitle": "Doorsnede, plat uitgelegde stukken, stuklijst en coatingzones",
+    "project": "LED-canopy bar",
+    "doc_type": "Offertetekening",
+    "doc_no": "CE-LC-PC-001",
+    "revision": "B",
+    "date": "2026-10-19",
+    "status": "Voor offerte",
+    "scale": "2:1 · 1:20",
+    "creator": "CuttingEdge",
+    "approver": "CuttingEdge",
+    "tolerances": "ISO 2768-1 m / EN 755-9",
+    "sheet_no": 1, "sheets_total": 1,
+    "revisions": [
+      {"rev": "A", "date": "2026-10-19", "desc": "Eerste uitgave (seed-tekening)", "by": "CuttingEdge"},
+      {"rev": "B", "date": "2026-10-19", "desc": "ISO 5457/7200/3098: kader, titelblok, tekst", "by": "CuttingEdge"}
+    ]
+  },
+  "profile_width": 30,
+  "profile_height": 30,
+  "round_to": 10,
+  "parts": {
+    "bent": [
+      {"id": "A", "qty": 10, "R": 830, "L": 2200},
+      {"id": "B", "qty": 2, "R": 610, "L": 1960, "remark": "> 180°"},
+      {"id": "C", "qty": 2, "R": 380, "L": 1270, "remark": "> 180°, min. R"},
+      {"id": "D", "qty": 8, "R": 715, "L": 1260},
+      {"id": "E", "qty": 8, "R": 865, "L": 750},
+      {"id": "F", "qty": 8, "R": 830, "L": 2650, "remark": "> 180°, grootste"},
+      {"id": "G", "qty": 28, "R": 962, "L": 930, "remark": "type toegevoegd"},
+      {"id": "H", "qty": 28, "R": 991, "L": 990, "remark": "type toegevoegd"}
+    ],
+    "straight": [
+      {"id": "S1", "qty": 28, "L": 2800, "remark": "langste stuk"},
+      {"id": "S2", "qty": 8, "L": 2050},
+      {"id": "S3", "qty": 4, "L": 1120},
+      {"id": "S4", "qty": 4, "L": 1050},
+      {"id": "S5", "qty": 20, "L": 530},
+      {"id": "S6", "qty": 20, "L": 440}
+    ]
+  },
+  "vars": {
+    "B": 30, "H": 30, "T": 3,
+    "area_vis": "=(B+2*H+2*T)/1000",
+    "area_all": "=area_vis+((B-2*T)+2*(H-T))/1000",
+    "kg_m": "=(B*T+2*(H-T)*T)*1e-6*2700",
+    "area_vis_tot": "=area_vis*m_tot",
+    "area_all_tot": "=area_all*m_tot",
+    "kg_tot": "=kg_m*m_tot"
+  },
+  "views": {
+    "sec": {"origin": [55, 105], "scale": 2.0, "ydir": "up"}
+  },
+  "elements": [
+    {"type": "text", "x": 33, "y": 24, "text": "DOORSNEDE — schaal 2:1", "h": 3.5, "bold": true},
+    {"type": "text", "x": 33, "y": 29, "text": "U 30 × 30 × 30 × 3 · wanddikte 3 mm rondom"},
+    {"type": "text", "x": 33, "y": 33.5, "text": "Aluminium EN AW-6060/6063"},
+
+    {"type": "polygon", "view": "sec", "profile": {"kind": "u", "b": 30, "h": 30, "t": 3}, "hatch": true, "hatch_spacing": 1.5},
+    {"type": "polygon", "view": "sec", "pts": [[-0.8, 30], [-0.8, -0.8], [30.8, -0.8], [30.8, 30]], "close": false, "ltype": "chain_wide"},
+    {"type": "line", "view": "sec", "x1": 0, "y1": 30.8, "x2": 3, "y2": 30.8, "ltype": "chain_wide"},
+    {"type": "line", "view": "sec", "x1": 27, "y1": 30.8, "x2": 30, "y2": 30.8, "ltype": "chain_wide"},
+    {"type": "polygon", "view": "sec", "pts": [[3, 30], [27, 30], [27, 28], [3, 28]], "ltype": "phantom_narrow"},
+
+    {"type": "dim_h", "view": "sec", "x1": 0, "x2": 30, "ref_y": 0, "off": 11},
+    {"type": "dim_v", "view": "sec", "y1": 0, "y2": 30, "ref_x": 0, "off": -11},
+    {"type": "dim_h", "view": "sec", "x1": 27, "x2": 30, "ref_y": 30, "off": -8},
+    {"type": "dim_h", "view": "sec", "x1": 3, "x2": 27, "ref_y": 30, "off": 14, "no_ext": true, "text": "(24)"},
+
+    {"type": "text", "x": 85, "y": 72, "text": "Binnenzijde U:", "align": "c", "italic": true, "gray": 0.3},
+    {"type": "text", "x": 85, "y": 76.5, "text": "geen coatingeis", "align": "c", "italic": true, "gray": 0.3},
+    {"type": "text", "x": 85, "y": 81, "text": "(afgedekt)", "align": "c", "italic": true, "gray": 0.3},
+
+    {"type": "legend", "x": 33, "y": 127, "w": 98, "items": [
+      {"ltype": "chain_wide", "sample_w": 24, "text": "Zichtvlakken: dekkend poedercoaten"},
+      {"ltype": "phantom_narrow", "sample_w": 24, "text": "Diffuserkap: referentie, niet in levering"},
+      {"text": "Binnenzijde U: geen coatingeis", "italic": true}
+    ]},
+
+    {"type": "box", "name": "summary", "x": 33, "y": 148, "w": 98, "title": "SAMENVATTING VOOR OFFERTE", "leading": 5.0, "lines": [
+      "{n_tot} stuks, {m_tot:nl1} m ({n_bent} gebogen, {n_straight} recht)",
+      "Grootste gebogen: F {ew_F} × {eh_F} × 30 (8×)",
+      "Langste stuk: S1, recht 2800 (28×)",
+      "Zichtvlak {area_vis:nl3} m²/m: ca. {area_vis_tot:nl1} m²",
+      "Binnen + buiten {area_all:nl3} m²/m: ca. {area_all_tot:nl1} m²",
+      "Gewicht ca. {kg_m:nl2} kg/m: ca. {kg_tot:nl0} kg",
+      "1 RAL-kleur (n.t.b.), mat/fijne structuur"
+    ]},
+
+    {"type": "text", "x": 135, "y": 24, "text": "GEBOGEN STUKKEN — PLAT UITGELEGD — schaal 1:20", "h": 3.5, "bold": true},
+    {"type": "text", "x": 135, "y": 29, "text": "Omhullende = buitenmaten incl. profiel, naar boven afgerond op 10 mm. R = straal hartlijn; L = lengte hartlijn."},
+    {"type": "bent_parts", "x": 135, "y": 34, "w": 273, "scale": 0.05, "gap_x": 3, "gap_y": 4, "order": ["F","A","B","C","D","E","G","H"]},
+
+    {"type": "notes", "name": "notes", "x": 214, "y": 161, "w": 194, "leading": 4.0, "items": [
+      "Maten in mm. Niet meten op tekening; aangegeven maten zijn bepalend.",
+      "Materiaal: aluminium EN AW-6060/6063, blank. Toleranties: profiel EN 755-9; overige maten ISO 2768-1 klasse m.",
+      "Stukken gebogen en op lengte geleverd; plat uitgelegd getekend, omhullende = bad- en ovenmaat.",
+      "Zichtvlakken dekkend poedercoaten: 1 RAL-kleur (n.t.b.), mat of fijne structuur, binnentoepassing; laagdikte 60–80 µm; chroomvrije voorbehandeling; Qualicoat klasse 1 of gelijkwaardig.",
+      "Binnenzijde U: geen coatingeis (afgedekt door diffuserkap). Niet maskeren; overspray of meecoaten toegestaan — kies de voordeligste werkwijze.",
+      "Ophang- en contactpunten bij voorkeur aan de binnenzijde van de U (niet zichtbaar).",
+      "Aantallen en lengtes: ontwerptekening Bar D STAAL (CuttingEdge, 2026-09-03); typen G, H en S1–S6 toegevoegd. Definitieve stuklijst bij opdracht."
+    ]},
+
+    {"type": "schedule", "x": 33, "y": 207, "row_h": 4.4, "head_h": 10.5, "widths": [15,14,16,13,13,13,34,16,41], "total_remark": "{n_bent} + {n_straight}"}
+  ]
+}

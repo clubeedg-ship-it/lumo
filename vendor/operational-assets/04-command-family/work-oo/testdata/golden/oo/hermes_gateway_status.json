@@ -1,0 +1,120 @@
+{
+ "command": "oo hermes gateway status",
+ "tier": "R",
+ "declaration": {
+  "name": "hermes gateway status",
+  "tier": "R",
+  "summary": "Hermes gateway unit, pid, platforms and active agents",
+  "args": [],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "active": {
+    "type": "string"
+   },
+   "active_agents": {
+    "type": "integer"
+   },
+   "gateway_state": {
+    "type": "string"
+   },
+   "pid": {
+    "type": "integer"
+   },
+   "platforms": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "type": "object"
+   },
+   "protected": {
+    "type": "boolean"
+   },
+   "sub": {
+    "type": "string"
+   },
+   "unit": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "active",
+   "active_agents",
+   "gateway_state",
+   "pid",
+   "platforms",
+   "protected",
+   "sub",
+   "unit"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "active": "string",
+  "active_agents": "number",
+  "gateway_state": "string",
+  "pid": "number",
+  "platforms": {},
+  "protected": "bool",
+  "sub": "string",
+  "unit": "string"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "command": "oo hermes cron pause",
+ "tier": "W",
+ "declaration": {
+  "name": "hermes cron pause",
+  "tier": "W",
+  "summary": "Pause a cron job",
+  "args": [
+   {
+    "name": "id",
+    "type": "string",
+    "desc": "job id (prefix ok)",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "needs": [
+   "hermes"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "id": {
+      "description": "job id (prefix ok)",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "action": {
+    "type": "string"
+   },
+   "id": {
+    "type": "string"
+   },
+   "profile": {
+    "type": "string"
+   },
+   "state_after": {
+    "type": "string"
+   },
+   "state_before": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "action",
+   "id",
+   "profile",
+   "state_after",
+   "state_before"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "action": "string",
+  "id": "string",
+  "profile": "string",
+  "state_after": "string",
+  "state_before": "string"
+ }
+}

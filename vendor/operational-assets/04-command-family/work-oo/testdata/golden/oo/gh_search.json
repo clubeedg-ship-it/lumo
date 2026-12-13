@@ -1,0 +1,145 @@
+{
+ "command": "oo gh search",
+ "tier": "R",
+ "declaration": {
+  "name": "gh search",
+  "tier": "R",
+  "summary": "Search GitHub repos, code or issues",
+  "args": [
+   {
+    "name": "query",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "kind",
+    "type": "string",
+    "default": "repo",
+    "enum": [
+     "repo",
+     "code",
+     "issue"
+    ]
+   }
+  ],
+  "needs": [
+   "gh"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "query": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "kind": {
+      "default": "repo",
+      "description": "",
+      "enum": [
+       "repo",
+       "code",
+       "issue"
+      ],
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "items": {
+    "items": {
+     "additionalProperties": {},
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "kind": {
+    "type": "string"
+   },
+   "query": {
+    "type": "string"
+   },
+   "total": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "items",
+   "kind",
+   "query",
+   "total"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "items": [
+   {
+    "description": "string",
+    "full_name": "string",
+    "html_url": "string",
+    "stargazers_count": "number"
+   }
+  ],
+  "kind": "string",
+  "query": "string",
+  "total": "number"
+ }
+}

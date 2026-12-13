@@ -1,0 +1,10 @@
+# kira3d/pricebook@1
+# title: Kira Group price book
+# currency: EUR
+# owner: nano
+# valid_until:
+# Rules: one row per item. Rates per unit, EXCLUDING BTW. waste_pct = % extra MATERIAL (10 = 10%).
+#        Decimal point or Dutch comma ("2,50"). A blank rate = missing: the estimate refuses to run.
+#        Write 0 only when an item truly has no material/labour/equipment part.
+#        unit: m2 | m | un | h | day | lump | m3 | kg | week | month.   nen2699: optional NEN 2699 code.
+code,description,category,nen2699,unit,material_rate,labour_rate,equipment_rate,waste_pct,supplier,source,valid_from,notes

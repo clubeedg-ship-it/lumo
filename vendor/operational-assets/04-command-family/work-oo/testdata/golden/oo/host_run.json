@@ -1,0 +1,151 @@
+{
+ "command": "oo host run",
+ "tier": "W",
+ "declaration": {
+  "name": "host run",
+  "tier": "W",
+  "summary": "Run a command on a host: capped stdout, handle and exit code",
+  "args": [
+   {
+    "name": "host",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "cwd",
+    "type": "string",
+    "desc": "working directory on the host"
+   }
+  ],
+  "rest": true,
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "host": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "host"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "cwd": {
+      "description": "working directory on the host",
+      "type": "string"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "rest": {
+    "description": "arguments after --",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "capped": {
+    "type": "boolean"
+   },
+   "command": {
+    "type": "string"
+   },
+   "dur_ms": {
+    "type": "integer"
+   },
+   "exit": {
+    "type": "integer"
+   },
+   "handle": {
+    "type": "string"
+   },
+   "host": {
+    "type": "string"
+   },
+   "route": {
+    "type": "string"
+   },
+   "stderr": {
+    "type": "string"
+   },
+   "stdout": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "capped",
+   "command",
+   "dur_ms",
+   "exit",
+   "host",
+   "stderr",
+   "stdout"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "capped": "bool",
+  "command": "string",
+  "dur_ms": "number",
+  "exit": "number",
+  "handle": "string",
+  "host": "string",
+  "route": "string",
+  "stderr": "string",
+  "stdout": "string"
+ }
+}

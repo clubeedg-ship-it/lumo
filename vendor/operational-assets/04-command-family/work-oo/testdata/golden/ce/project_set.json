@@ -1,0 +1,124 @@
+{
+ "command": "ce project set",
+ "tier": "W",
+ "declaration": {
+  "name": "project set",
+  "tier": "W",
+  "summary": "Set a project.yaml field (dotted path, e.g. status won, margin.default 0.35); the result is validated",
+  "args": [
+   {
+    "name": "field",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "value",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "field": {
+      "description": "",
+      "type": "string"
+     },
+     "value": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "field",
+     "value"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "field": {
+    "type": "string"
+   },
+   "new": {
+    "type": "string"
+   },
+   "old": {
+    "type": "string"
+   },
+   "slug": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "field",
+   "new",
+   "old",
+   "slug"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "field": "string",
+  "new": "string",
+  "old": "string",
+  "slug": "string"
+ }
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kira3d/cost-specs@1",
+  "title": "Kira3D cost-estimate specs (specs.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "project", "currency", "markups"],
+  "properties": {
+    "schema": {"const": "kira3d/cost-specs@1"},
+    "project": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "revision"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "client": {"type": "string"},
+        "address": {"type": "string"},
+        "reference": {"type": "string"},
+        "revision": {"type": ["string", "integer"]},
+        "date": {"type": "string", "description": "YYYY-MM-DD; default = today"},
+        "valid_until": {"type": "string", "description": "YYYY-MM-DD; validity of this estimate (nano decides)"},
+        "prepared_by": {"type": "string"},
+        "company": {"type": "string"},
+        "language": {"enum": ["nl", "en"]},
+        "notes": {"type": "array", "items": {"type": "string"}},
+        "exclusions": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "currency": {"const": "EUR"},
+    "rooms": {
+      "type": "object",
+      "description": "room id from quantities.json (or '*' = every room) -> surface -> price-book code(s)",
+      "additionalProperties": {"$ref": "#/$defs/room"}
+    },
+    "exclude_rooms": {"type": "array", "items": {"type": "string"}},
+    "items": {
+      "type": "array",
+      "description": "project-level lines: manual qty (lump sums, hire days, hours) or a measured quantity",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["code"],
+        "properties": {
+          "code": {"type": "string"},
+          "qty": {"type": "number", "exclusiveMinimum": 0},
+          "quantity": {"type": "string"},
+          "room": {"type": "string"},
+          "factor": {"type": "number", "exclusiveMinimum": 0},
+          "note": {"type": "string", "minLength": 1}
+        },
+        "oneOf": [
+          {"required": ["qty", "note"], "not": {"required": ["quantity"]}},
+          {"required": ["quantity"], "not": {"required": ["qty"]}}
+        ]
+      }
+    },
+    "markups": {
+      "type": "object", "additionalProperties": false,
+      "description": "percentages set by nano. All four keys must be present; null = not yet decided (estimate refuses to run)",
+      "required": ["contingency_pct", "overhead_pct", "profit_pct", "btw_pct"],
+      "properties": {
+        "contingency_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "overhead_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "profit_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "btw_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100}
+      }
+    }
+  },
+  "$defs": {
+    "ref": {
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {"type": "object", "additionalProperties": false, "required": ["code"],
+         "properties": {"code": {"type": "string"}, "factor": {"type": "number", "exclusiveMinimum": 0},
+                        "note": {"type": "string"}}},
+        {"type": "null"}
+      ]
+    },
+    "refs": {"oneOf": [{"$ref": "#/$defs/ref"}, {"type": "array", "items": {"$ref": "#/$defs/ref"}}]},
+    "room": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "properties": {
+        "floor": {"$ref": "#/$defs/refs"}, "ceiling": {"$ref": "#/$defs/refs"}, "walls": {"$ref": "#/$defs/refs"},
+        "walls_gross": {"$ref": "#/$defs/refs"}, "skirting": {"$ref": "#/$defs/refs"},
+        "columns": {"$ref": "#/$defs/refs"}, "doors": {"$ref": "#/$defs/refs"}, "windows": {"$ref": "#/$defs/refs"},
+        "stair_edges": {"$ref": "#/$defs/refs"},
+        "items": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["code", "quantity"],
+          "properties": {"code": {"type": "string"}, "quantity": {"type": "string"},
+                         "factor": {"type": "number", "exclusiveMinimum": 0}, "note": {"type": "string"}}}}
+      }
+    }
+  }
+}

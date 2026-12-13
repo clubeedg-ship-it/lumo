@@ -1,0 +1,129 @@
+{
+ "command": "ce view publish",
+ "tier": "S",
+ "declaration": {
+  "name": "view publish",
+  "tier": "S",
+  "summary": "Publish the built viewer at \u003cname\u003e.oopuo.nl through `oo publish add` (needs approval)",
+  "args": [],
+  "flags": [
+   {
+    "name": "name",
+    "type": "string",
+    "desc": "subdomain (default \u003cslug\u003e-view)"
+   },
+   {
+    "name": "auth",
+    "type": "string",
+    "enum": [
+     "none",
+     "device"
+    ]
+   }
+  ],
+  "needs": [
+   "oopuo"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "auth": {
+      "description": "",
+      "enum": [
+       "none",
+       "device"
+      ],
+      "type": "string"
+     },
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "name": {
+      "description": "subdomain (default \u003cslug\u003e-view)",
+      "type": "string"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "dir": {
+    "type": "string"
+   },
+   "name": {
+    "type": "string"
+   },
+   "snapshot_of_previous": {
+    "type": "string"
+   },
+   "url": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "dir",
+   "name",
+   "url"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "dir": "string",
+  "name": "string",
+  "snapshot_of_previous": "string",
+  "url": "string"
+ }
+}

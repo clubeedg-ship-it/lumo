@@ -1,0 +1,142 @@
+{
+ "command": "ce offer status",
+ "tier": "W",
+ "declaration": {
+  "name": "offer status",
+  "tier": "W",
+  "summary": "Record the client's answer to an offer: accepted (project becomes won), rejected or revised",
+  "args": [
+   {
+    "name": "status",
+    "type": "string",
+    "required": true,
+    "enum": [
+     "accepted",
+     "rejected",
+     "revised"
+    ]
+   }
+  ],
+  "flags": [
+   {
+    "name": "rev",
+    "type": "int",
+    "desc": "offer revision (required)"
+   },
+   {
+    "name": "note",
+    "type": "string"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "status": {
+      "description": "",
+      "enum": [
+       "accepted",
+       "rejected",
+       "revised"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "note": {
+      "description": "",
+      "type": "string"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "rev": {
+      "description": "offer revision (required)",
+      "type": "integer"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "new_status": {
+    "type": "string"
+   },
+   "old_status": {
+    "type": "string"
+   },
+   "project_status": {
+    "type": "string"
+   },
+   "rev": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "new_status",
+   "old_status",
+   "project_status",
+   "rev"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "new_status": "string",
+  "old_status": "string",
+  "project_status": "string",
+  "rev": "number"
+ }
+}

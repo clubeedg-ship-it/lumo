@@ -1,0 +1,151 @@
+{
+ "command": "oo host copy",
+ "tier": "W",
+ "declaration": {
+  "name": "host copy",
+  "tier": "W",
+  "tier_note": "tier depends on arguments (see summary)",
+  "summary": "Copy files between hosts with rsync; tier D with --delete",
+  "args": [
+   {
+    "name": "src",
+    "type": "string",
+    "desc": "[host:]path",
+    "required": true
+   },
+   {
+    "name": "dst",
+    "type": "string",
+    "desc": "[host:]path",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "delete",
+    "type": "bool",
+    "desc": "delete files at the destination that are not in the source (tier D)"
+   }
+  ],
+  "needs": [
+   "rsync"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "dst": {
+      "description": "[host:]path",
+      "type": "string"
+     },
+     "src": {
+      "description": "[host:]path",
+      "type": "string"
+     }
+    },
+    "required": [
+     "dst",
+     "src"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "delete": {
+      "description": "delete files at the destination that are not in the source (tier D)",
+      "type": "boolean"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "changes": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "count": {
+    "type": "integer"
+   },
+   "delete": {
+    "type": "boolean"
+   },
+   "dry_run": {
+    "type": "boolean"
+   },
+   "dst": {
+    "type": "string"
+   },
+   "src": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "changes",
+   "count",
+   "delete",
+   "dry_run",
+   "dst",
+   "src"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "changes": [
+   "string"
+  ],
+  "count": "number",
+  "delete": "bool",
+  "dry_run": "bool",
+  "dst": "string",
+  "src": "string"
+ }
+}

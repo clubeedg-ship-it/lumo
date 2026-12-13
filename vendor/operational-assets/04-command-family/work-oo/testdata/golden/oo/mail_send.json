@@ -1,0 +1,108 @@
+{
+ "command": "oo mail send",
+ "tier": "S",
+ "declaration": {
+  "name": "mail send",
+  "tier": "S",
+  "summary": "Send a draft: needs a person's approval, then mailgate queues it for its own Telegram approval",
+  "args": [
+   {
+    "name": "draft-id",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "needs": [
+   "mailgate"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "draft-id": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "draft-id"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "draft": {
+    "type": "string"
+   },
+   "note": {
+    "type": "string"
+   },
+   "queued": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "draft",
+   "note",
+   "queued"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "draft": "string",
+  "note": "string",
+  "queued": "string"
+ }
+}

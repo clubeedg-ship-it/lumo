@@ -1,0 +1,187 @@
+{
+ "command": "oo publish add",
+ "tier": "S",
+ "declaration": {
+  "name": "publish add",
+  "tier": "S",
+  "summary": "Publish a folder or local port at \u003cname\u003e.oopuo.nl through the shared tunnel (snapshot of the previous target is kept)",
+  "args": [
+   {
+    "name": "name",
+    "type": "string",
+    "desc": "subdomain label, e.g. demo for demo.oopuo.nl",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "dir",
+    "type": "path",
+    "desc": "static folder"
+   },
+   {
+    "name": "port",
+    "type": "int",
+    "desc": "local service port"
+   },
+   {
+    "name": "public",
+    "type": "bool",
+    "desc": "public via the Cloudflare tunnel (the only mode that exists)"
+   },
+   {
+    "name": "tailnet",
+    "type": "bool",
+    "desc": "tailnet-only (not implemented)"
+   },
+   {
+    "name": "noindex",
+    "type": "bool",
+    "desc": "send X-Robots-Tag noindex"
+   },
+   {
+    "name": "auth",
+    "type": "string",
+    "desc": "access gate (device is not implemented)",
+    "enum": [
+     "none",
+     "device"
+    ]
+   }
+  ],
+  "needs": [
+   "oopuo"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "name": {
+      "description": "subdomain label, e.g. demo for demo.oopuo.nl",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "auth": {
+      "description": "access gate (device is not implemented)",
+      "enum": [
+       "none",
+       "device"
+      ],
+      "type": "string"
+     },
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dir": {
+      "description": "static folder",
+      "type": "string"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "noindex": {
+      "description": "send X-Robots-Tag noindex",
+      "type": "boolean"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "port": {
+      "description": "local service port",
+      "type": "integer"
+     },
+     "public": {
+      "description": "public via the Cloudflare tunnel (the only mode that exists)",
+      "type": "boolean"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "tailnet": {
+      "description": "tailnet-only (not implemented)",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "name": {
+    "type": "string"
+   },
+   "oopuo_output": {
+    "type": "string"
+   },
+   "previous_target": {
+    "type": "string"
+   },
+   "snapshot_of_previous": {
+    "type": "string"
+   },
+   "target": {
+    "type": "string"
+   },
+   "url": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "name",
+   "oopuo_output",
+   "previous_target",
+   "snapshot_of_previous",
+   "target",
+   "url"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "name": "string",
+  "oopuo_output": "string",
+  "previous_target": "string",
+  "snapshot_of_previous": "string",
+  "target": "string",
+  "url": "string"
+ }
+}

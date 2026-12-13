@@ -1,0 +1,160 @@
+{
+ "command": "ce price set",
+ "tier": "W",
+ "declaration": {
+  "name": "price set",
+  "tier": "W",
+  "summary": "Set a price in the project price book (--global for the shared one)",
+  "args": [
+   {
+    "name": "item",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "price",
+    "type": "string",
+    "desc": "EUR per unit",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "unit",
+    "type": "string",
+    "desc": "unit (required when the item is new)"
+   },
+   {
+    "name": "supplier",
+    "type": "string"
+   },
+   {
+    "name": "valid-until",
+    "type": "string",
+    "desc": "YYYY-MM-DD"
+   },
+   {
+    "name": "global",
+    "type": "bool"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "item": {
+      "description": "",
+      "type": "string"
+     },
+     "price": {
+      "description": "EUR per unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "item",
+     "price"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "global": {
+      "description": "",
+      "type": "boolean"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "supplier": {
+      "description": "",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "unit": {
+      "description": "unit (required when the item is new)",
+      "type": "string"
+     },
+     "valid-until": {
+      "description": "YYYY-MM-DD",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "file": {
+    "type": "string"
+   },
+   "item": {
+    "type": "string"
+   },
+   "old_price": {
+    "type": "number"
+   },
+   "price": {
+    "type": "number"
+   }
+  },
+  "required": [
+   "file",
+   "item",
+   "old_price",
+   "price"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "file": "string",
+  "item": "string",
+  "old_price": "number",
+  "price": "number"
+ }
+}

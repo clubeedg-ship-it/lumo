@@ -1,0 +1,133 @@
+{
+ "command": "oo svc probe",
+ "tier": "R",
+ "declaration": {
+  "name": "svc probe",
+  "tier": "R",
+  "summary": "HTTP code, latency and TLS of a unit's listening port or a URL",
+  "args": [
+   {
+    "name": "target",
+    "type": "string",
+    "desc": "unit name or http(s) URL",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "target": {
+      "description": "unit name or http(s) URL",
+      "type": "string"
+     }
+    },
+    "required": [
+     "target"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "error": {
+    "type": "string"
+   },
+   "http_code": {
+    "type": "integer"
+   },
+   "latency_ms": {
+    "type": "integer"
+   },
+   "ok": {
+    "type": "boolean"
+   },
+   "target": {
+    "type": "string"
+   },
+   "tls": {
+    "properties": {
+     "days_left": {
+      "type": "integer"
+     },
+     "expires": {
+      "type": "string"
+     },
+     "issuer": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "days_left",
+     "expires",
+     "issuer"
+    ],
+    "type": "object"
+   }
+  },
+  "required": [
+   "http_code",
+   "latency_ms",
+   "ok",
+   "target"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "http_code": "number",
+  "latency_ms": "number",
+  "ok": "bool",
+  "target": "string"
+ }
+}

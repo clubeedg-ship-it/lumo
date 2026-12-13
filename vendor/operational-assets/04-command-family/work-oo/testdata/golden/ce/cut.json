@@ -1,0 +1,184 @@
+{
+ "command": "ce cut",
+ "tier": "W",
+ "declaration": {
+  "name": "cut",
+  "tier": "W",
+  "summary": "Nest sheet parts and write the cut list (csv), layouts (dxf, svg, pdf) per material",
+  "args": [],
+  "flags": [
+   {
+    "name": "material",
+    "type": "string",
+    "desc": "only this material (default: all sheet materials)"
+   },
+   {
+    "name": "sheet",
+    "type": "string",
+    "desc": "sheet size LxW in mm (default: from the material)"
+   },
+   {
+    "name": "kerf",
+    "type": "float",
+    "desc": "saw kerf in mm",
+    "default": "4"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "kerf": {
+      "default": "4",
+      "description": "saw kerf in mm",
+      "type": "number"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "material": {
+      "description": "only this material (default: all sheet materials)",
+      "type": "string"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "sheet": {
+      "description": "sheet size LxW in mm (default: from the material)",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "dir": {
+    "type": "string"
+   },
+   "kerf_mm": {
+    "type": "number"
+   },
+   "materials": {
+    "items": {
+     "properties": {
+      "files": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "material": {
+       "type": "string"
+      },
+      "pdf": {
+       "type": "string"
+      },
+      "pieces": {
+       "type": "integer"
+      },
+      "sheets": {
+       "type": "integer"
+      },
+      "unplaceable": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "utilization_pct": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "files",
+      "material",
+      "pdf",
+      "pieces",
+      "sheets",
+      "unplaceable",
+      "utilization_pct"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "model_rev": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "dir",
+   "kerf_mm",
+   "materials",
+   "model_rev"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "dir": "string",
+  "kerf_mm": "number",
+  "materials": [
+   {
+    "files": [
+     "string"
+    ],
+    "material": "string",
+    "pdf": "string",
+    "pieces": "number",
+    "sheets": "number",
+    "unplaceable": "[]",
+    "utilization_pct": "number"
+   }
+  ],
+  "model_rev": "number"
+ }
+}

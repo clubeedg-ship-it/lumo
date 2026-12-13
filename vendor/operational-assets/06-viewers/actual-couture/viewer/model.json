@@ -1,0 +1,27 @@
+{
+  "title": "Langestraat 14, Amersfoort \u2014 public exterior building model",
+  "prepared_at_utc": "2026-12-12T18:29:29.750259+00:00",
+  "model": "assets/building.76e69225da51.glb",
+  "blend": "downloads/building-source.d47f0a9b8dfa.blend",
+  "poster": "assets/exterior-poster.aeb7e1d41d16.png",
+  "aerial": "assets/bag-aerial-overlay.febe5a3c1444.png",
+  "reference_pdf": "downloads/building-evidence.891c15bd9ea7.pdf",
+  "point_cloud_source_year": 2023,
+  "footprint_area_display": "90.1",
+  "registered_address_area_m2": 289,
+  "registered_uses": "winkelfunctie,woonfunctie",
+  "sources": {
+    "three_d_bag": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0307100000334058",
+    "bag_building": "https://service.pdok.nl/lv/bag/wfs/v2_0?service=WFS&version=2.0.0&request=GetFeature&typeNames=bag%3Apand&count=2&outputFormat=application%2Fjson&FILTER=%3Cfes%3AFilter+xmlns%3Afes%3D%22http%3A%2F%2Fwww.opengis.net%2Ffes%2F2.0%22%3E%3Cfes%3APropertyIsEqualTo%3E%3Cfes%3AValueReference%3Eidentificatie%3C%2Ffes%3AValueReference%3E%3Cfes%3ALiteral%3E0307100000334058%3C%2Ffes%3ALiteral%3E%3C%2Ffes%3APropertyIsEqualTo%3E%3C%2Ffes%3AFilter%3E",
+    "bag_address": "https://service.pdok.nl/lv/bag/wfs/v2_0?service=WFS&version=2.0.0&request=GetFeature&typeNames=bag%3Averblijfsobject&count=2&outputFormat=application%2Fjson&FILTER=%3Cfes%3AFilter+xmlns%3Afes%3D%22http%3A%2F%2Fwww.opengis.net%2Ffes%2F2.0%22%3E%3Cfes%3APropertyIsEqualTo%3E%3Cfes%3AValueReference%3Eidentificatie%3C%2Ffes%3AValueReference%3E%3Cfes%3ALiteral%3E0307010000446836%3C%2Ffes%3ALiteral%3E%3C%2Ffes%3APropertyIsEqualTo%3E%3C%2Ffes%3AFilter%3E",
+    "three_d_bag_license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "approved_interior_plan_obtained": false,
+  "shop_interior_modelled": false,
+  "limitations": [
+    "Exterior reconstruction, not a measured interior or municipality-approved as-built plan.",
+    "2023 point-cloud source; current alterations unverified.",
+    "Building outline is not a confirmed shop tenancy boundary.",
+    "Registered 289 m\u00b2 includes both retail and residential use."
+  ]
+}

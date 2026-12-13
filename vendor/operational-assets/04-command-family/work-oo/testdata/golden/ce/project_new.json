@@ -1,0 +1,133 @@
+{
+ "command": "ce project new",
+ "tier": "W",
+ "declaration": {
+  "name": "project new",
+  "tier": "W",
+  "summary": "Create the project folders and project.yaml",
+  "args": [
+   {
+    "name": "slug",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "client",
+    "type": "string",
+    "desc": "client name"
+   },
+   {
+    "name": "site",
+    "type": "string",
+    "desc": "site address"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "slug": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "slug"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "client": {
+      "description": "client name",
+      "type": "string"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "site": {
+      "description": "site address",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "created": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "dir": {
+    "type": "string"
+   },
+   "slug": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "created",
+   "dir",
+   "slug"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "created": [
+   "string"
+  ],
+  "dir": "string",
+  "slug": "string"
+ }
+}

@@ -1,0 +1,6 @@
+# cost-estimate additions to ~/opt/kira3d-venv (on top of kira3d/scripts/requirements.lock)
+# verified 2026-10-18 on Intel i5-750 (SSE4.2, no AVX): import + XLSX write + PDF build OK
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+reportlab==5.0.1
+charset-normalizer==3.5.2

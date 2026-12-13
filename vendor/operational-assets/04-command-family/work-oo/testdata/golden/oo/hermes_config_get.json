@@ -1,0 +1,118 @@
+{
+ "command": "oo hermes config get",
+ "tier": "R",
+ "declaration": {
+  "name": "hermes config get",
+  "tier": "R",
+  "summary": "Read a Hermes config value",
+  "args": [
+   {
+    "name": "key",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "profile",
+    "type": "string",
+    "desc": "Hermes profile (default: the default profile)"
+   }
+  ],
+  "needs": [
+   "hermes"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "key": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "key"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "profile": {
+      "description": "Hermes profile (default: the default profile)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "key": {
+    "type": "string"
+   },
+   "profile": {
+    "type": "string"
+   },
+   "value": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "key",
+   "profile",
+   "value"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "key": "string",
+  "profile": "string",
+  "value": "string"
+ }
+}

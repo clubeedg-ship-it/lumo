@@ -1,0 +1,122 @@
+{
+ "command": "ce page build",
+ "tier": "W",
+ "declaration": {
+  "name": "page build",
+  "tier": "W",
+  "summary": "Build a client page (status, timeline or offer); internal costs and margins never appear on it",
+  "args": [],
+  "flags": [
+   {
+    "name": "kind",
+    "type": "string",
+    "default": "status",
+    "enum": [
+     "status",
+     "timeline",
+     "offer"
+    ]
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "kind": {
+      "default": "status",
+      "description": "",
+      "enum": [
+       "status",
+       "timeline",
+       "offer"
+      ],
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "bytes": {
+    "type": "integer"
+   },
+   "file": {
+    "type": "string"
+   },
+   "kind": {
+    "type": "string"
+   },
+   "visible_to_client": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "bytes",
+   "file",
+   "kind",
+   "visible_to_client"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "bytes": "number",
+  "file": "string",
+  "kind": "string",
+  "visible_to_client": "string"
+ }
+}

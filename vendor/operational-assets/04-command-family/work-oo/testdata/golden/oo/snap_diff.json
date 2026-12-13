@@ -1,0 +1,138 @@
+{
+ "command": "oo snap diff",
+ "tier": "R",
+ "declaration": {
+  "name": "snap diff",
+  "tier": "R",
+  "summary": "What changed between two snapshots, or between a snapshot and the files now",
+  "args": [
+   {
+    "name": "from",
+    "type": "handle",
+    "required": true
+   },
+   {
+    "name": "to",
+    "type": "handle"
+   }
+  ],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "from": {
+      "description": "",
+      "type": "string"
+     },
+     "to": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "from"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "changes": {
+    "items": {
+     "properties": {
+      "change": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "change",
+      "path"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "count": {
+    "type": "integer"
+   },
+   "from": {
+    "type": "string"
+   },
+   "to": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "changes",
+   "count",
+   "from",
+   "to"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "changes": [
+   {
+    "change": "string",
+    "path": "string"
+   }
+  ],
+  "count": "number",
+  "from": "string",
+  "to": "string"
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "command": "ce model import",
+ "tier": "W",
+ "declaration": {
+  "name": "model import",
+  "tier": "W",
+  "summary": "Import a plan (DXF walls, PDF dimensions and pages) into the project's site model; scans are not supported yet",
+  "args": [
+   {
+    "name": "source",
+    "type": "path",
+    "desc": "plan.pdf, file.dxf or scan",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "source": {
+      "description": "plan.pdf, file.dxf or scan",
+      "type": "string"
+     }
+    },
+    "required": [
+     "source"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "dimension_candidates": {
+    "type": "integer"
+   },
+   "dims_sample": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "kind": {
+    "type": "string"
+   },
+   "note": {
+    "type": "string"
+   },
+   "pages": {
+    "type": "integer"
+   },
+   "room_area_m2": {
+    "type": "number"
+   },
+   "segments": {
+    "type": "integer"
+   },
+   "site_file": {
+    "type": "string"
+   },
+   "source": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "dimension_candidates",
+   "dims_sample",
+   "kind",
+   "note",
+   "room_area_m2",
+   "segments",
+   "site_file",
+   "source"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "dimension_candidates": "number",
+  "dims_sample": "[]",
+  "kind": "string",
+  "note": "string",
+  "room_area_m2": "number",
+  "segments": "number",
+  "site_file": "string",
+  "source": "string"
+ }
+}

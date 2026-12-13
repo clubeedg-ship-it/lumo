@@ -1,0 +1,27 @@
+# TEST FIXTURE - synthetic numbers for automated tests only. Not a template, not a demo, not prices.
+schema: kira3d/cost-specs@1
+project:
+  name: "TEST FIXTURE - demo apartment"
+  client: "test"
+  reference: "TEST-001"
+  revision: "T1"
+  date: "2026-10-18"
+  valid_until: "2026-11-17"
+  prepared_by: "tests/run_tests.sh"
+  language: nl
+  notes: ["Synthetic test fixture: amounts are not prices."]
+currency: EUR
+rooms:
+  "*":
+    floor: T-FLOOR
+    walls: T-PAINT
+    skirting: T-SKIRT
+items:
+  - {code: T-DOOR, quantity: door_count}
+  - {code: T-SKIP, qty: 3, note: "3 hire days (test)"}
+  - {code: T-CLEAN, qty: 1, note: "one final clean (test)"}
+markups:
+  contingency_pct: 5
+  overhead_pct: 8
+  profit_pct: 6
+  btw_pct: 21

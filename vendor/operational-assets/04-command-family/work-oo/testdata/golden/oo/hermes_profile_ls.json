@@ -1,0 +1,127 @@
+{
+ "command": "oo hermes profile ls",
+ "tier": "R",
+ "declaration": {
+  "name": "hermes profile ls",
+  "tier": "R",
+  "summary": "Hermes profiles with model, skills and cron counts",
+  "args": [],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "profiles": {
+    "items": {
+     "properties": {
+      "cron_jobs": {
+       "type": "integer"
+      },
+      "has_soul": {
+       "type": "boolean"
+      },
+      "has_state_db": {
+       "type": "boolean"
+      },
+      "model": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      },
+      "skills": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "cron_jobs",
+      "has_soul",
+      "has_state_db",
+      "model",
+      "name",
+      "path",
+      "skills"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "profiles"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "profiles": [
+   {
+    "cron_jobs": "number",
+    "has_soul": "bool",
+    "has_state_db": "bool",
+    "model": "string",
+    "name": "string",
+    "path": "string",
+    "skills": "number"
+   }
+  ]
+ }
+}

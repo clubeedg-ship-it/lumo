@@ -1,0 +1,146 @@
+{
+ "command": "oo plan show",
+ "tier": "R",
+ "declaration": {
+  "name": "plan show",
+  "tier": "R",
+  "summary": "A staged mutation: command, preview and precondition hash",
+  "args": [
+   {
+    "name": "plan",
+    "type": "handle",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "plan": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "plan"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "applied_at": {
+    "type": "string"
+   },
+   "argv": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "cmd": {
+    "type": "string"
+   },
+   "created": {
+    "type": "string"
+   },
+   "cwd": {
+    "type": "string"
+   },
+   "id": {
+    "type": "string"
+   },
+   "precondition": {
+    "type": "string"
+   },
+   "preview": {},
+   "status": {
+    "type": "string"
+   },
+   "tier": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "argv",
+   "cmd",
+   "created",
+   "cwd",
+   "id",
+   "precondition",
+   "preview",
+   "status",
+   "tier"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "argv": [
+   "string"
+  ],
+  "cmd": "string",
+  "created": "string",
+  "cwd": "string",
+  "id": "string",
+  "precondition": "string",
+  "preview": {
+   "name": "string",
+   "target": "string",
+   "undo": "string",
+   "url": "string"
+  },
+  "status": "string",
+  "tier": "string"
+ }
+}

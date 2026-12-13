@@ -1,0 +1,29 @@
+# TEST FIXTURE - synthetic numbers for automated tests only. Not a template, not a demo, not prices.
+schema: kira3d/cost-specs@1
+project:
+  name: "TEST FIXTURE - winkel + kelder (traced DXF)"
+  client: "test"
+  reference: "TEST-002"
+  revision: "T1"
+  date: "2026-10-18"
+  valid_until: "2026-11-17"
+  prepared_by: "tests/test_all.py"
+  language: nl
+  notes: ["Synthetic test fixture: amounts are not prices.",
+          "kelder-1 has no height label in the drawing: its walls are not priced until the height is known."]
+currency: EUR
+rooms:
+  "*":
+    floor: T-FLOOR
+    walls: T-PAINT
+    skirting: T-SKIRT
+  kelder-1:
+    walls: null
+items:
+  - {code: T-SKIP, qty: 5, note: "5 hire days (test)"}
+  - {code: T-CLEAN, qty: 1, note: "one final clean (test)"}
+markups:
+  contingency_pct: 5
+  overhead_pct: 8
+  profit_pct: 6
+  btw_pct: 21

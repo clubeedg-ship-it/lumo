@@ -1,0 +1,235 @@
+{
+ "command": "oo check",
+ "tier": "R",
+ "declaration": {
+  "name": "check",
+  "tier": "R",
+  "summary": "Run a project's tests: pass/fail, delta vs the last run and a repeat counter per failure (exit 0 even when tests fail: read data.pass)",
+  "args": [
+   {
+    "name": "path",
+    "type": "path",
+    "desc": "project directory (default: cwd)"
+   }
+  ],
+  "flags": [
+   {
+    "name": "suite",
+    "type": "string",
+    "default": "auto",
+    "enum": [
+     "auto",
+     "pytest",
+     "go",
+     "npm"
+    ]
+   },
+   {
+    "name": "only-failed",
+    "type": "bool",
+    "desc": "re-run only what failed last time"
+   },
+   {
+    "name": "since-last",
+    "type": "bool",
+    "desc": "list only failures that are new since the last run"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "path": {
+      "description": "project directory (default: cwd)",
+      "type": "string"
+     }
+    },
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "only-failed": {
+      "description": "re-run only what failed last time",
+      "type": "boolean"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "since-last": {
+      "description": "list only failures that are new since the last run",
+      "type": "boolean"
+     },
+     "suite": {
+      "default": "auto",
+      "description": "",
+      "enum": [
+       "auto",
+       "pytest",
+       "go",
+       "npm"
+      ],
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "dur_ms": {
+    "type": "integer"
+   },
+   "failed": {
+    "type": "integer"
+   },
+   "failures": {
+    "items": {
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "message": {
+       "type": "string"
+      },
+      "new": {
+       "type": "boolean"
+      },
+      "repeat": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "id",
+      "new",
+      "repeat"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "fixed_since_last": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "last_run": {
+    "type": "string"
+   },
+   "new_failures": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "note": {
+    "type": "string"
+   },
+   "output_handle": {
+    "type": "string"
+   },
+   "pass": {
+    "type": "boolean"
+   },
+   "passed": {
+    "type": "integer"
+   },
+   "path": {
+    "type": "string"
+   },
+   "skipped": {
+    "type": "integer"
+   },
+   "still_failing": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "suite": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "dur_ms",
+   "failed",
+   "failures",
+   "fixed_since_last",
+   "new_failures",
+   "output_handle",
+   "pass",
+   "passed",
+   "path",
+   "skipped",
+   "still_failing",
+   "suite"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "dur_ms": "number",
+  "failed": "number",
+  "failures": [
+   {
+    "id": "string",
+    "message": "string",
+    "new": "bool",
+    "repeat": "number"
+   }
+  ],
+  "fixed_since_last": "[]",
+  "new_failures": [
+   "string"
+  ],
+  "output_handle": "string",
+  "pass": "bool",
+  "passed": "number",
+  "path": "string",
+  "skipped": "number",
+  "still_failing": "[]",
+  "suite": "string"
+ }
+}

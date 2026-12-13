@@ -1,0 +1,158 @@
+{
+ "command": "oo py run",
+ "tier": "W",
+ "declaration": {
+  "name": "py run",
+  "tier": "W",
+  "summary": "Run a script or -c code in a venv with a clean environment (no PYTHONPATH leak)",
+  "args": [
+   {
+    "name": "venv",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "script",
+    "type": "path",
+    "desc": "script file or h: handle"
+   }
+  ],
+  "flags": [
+   {
+    "name": "code",
+    "short": "c",
+    "type": "string",
+    "desc": "inline code"
+   }
+  ],
+  "rest": true,
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "script": {
+      "description": "script file or h: handle",
+      "type": "string"
+     },
+     "venv": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "venv"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "code": {
+      "description": "inline code",
+      "type": "string"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "rest": {
+    "description": "arguments after --",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "dur_ms": {
+    "type": "integer"
+   },
+   "env_passed": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "exit": {
+    "type": "integer"
+   },
+   "handle": {
+    "type": "string"
+   },
+   "stderr": {
+    "type": "string"
+   },
+   "stdout": {
+    "type": "string"
+   },
+   "venv": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "dur_ms",
+   "env_passed",
+   "exit",
+   "handle",
+   "stderr",
+   "stdout",
+   "venv"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "dur_ms": "number",
+  "env_passed": [
+   "string"
+  ],
+  "exit": "number",
+  "handle": "string",
+  "stderr": "string",
+  "stdout": "string",
+  "venv": "string"
+ }
+}

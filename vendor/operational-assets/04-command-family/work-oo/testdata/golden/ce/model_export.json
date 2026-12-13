@@ -1,0 +1,137 @@
+{
+ "command": "ce model export",
+ "tier": "W",
+ "declaration": {
+  "name": "model export",
+  "tier": "W",
+  "summary": "Export glb, stl or obj (step needs a CAD kernel and is not implemented)",
+  "args": [],
+  "flags": [
+   {
+    "name": "format",
+    "type": "string",
+    "default": "glb",
+    "enum": [
+     "glb",
+     "stl",
+     "step",
+     "obj"
+    ]
+   },
+   {
+    "name": "part",
+    "type": "string"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "format": {
+      "default": "glb",
+      "description": "",
+      "enum": [
+       "glb",
+       "stl",
+       "step",
+       "obj"
+      ],
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "part": {
+      "description": "",
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "bytes": {
+    "type": "integer"
+   },
+   "file": {
+    "type": "string"
+   },
+   "format": {
+    "type": "string"
+   },
+   "handle": {
+    "type": "string"
+   },
+   "pieces": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "bytes",
+   "file",
+   "format",
+   "handle",
+   "pieces"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "bytes": "number",
+  "file": "string",
+  "format": "string",
+  "handle": "string",
+  "pieces": "number"
+ }
+}

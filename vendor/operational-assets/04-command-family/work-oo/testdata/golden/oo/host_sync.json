@@ -1,0 +1,184 @@
+{
+ "command": "oo host sync",
+ "tier": "W",
+ "declaration": {
+  "name": "host sync",
+  "tier": "W",
+  "summary": "rsync changed files to a host, then run a command there",
+  "args": [
+   {
+    "name": "dir",
+    "type": "path",
+    "required": true
+   },
+   {
+    "name": "target",
+    "type": "string",
+    "desc": "host:dir",
+    "required": true
+   }
+  ],
+  "flags": [],
+  "rest": true,
+  "needs": [
+   "rsync"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "dir": {
+      "description": "",
+      "type": "string"
+     },
+     "target": {
+      "description": "host:dir",
+      "type": "string"
+     }
+    },
+    "required": [
+     "dir",
+     "target"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "rest": {
+    "description": "arguments after --",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "changes": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "count": {
+    "type": "integer"
+   },
+   "ran": {
+    "properties": {
+     "capped": {
+      "type": "boolean"
+     },
+     "command": {
+      "type": "string"
+     },
+     "dur_ms": {
+      "type": "integer"
+     },
+     "exit": {
+      "type": "integer"
+     },
+     "handle": {
+      "type": "string"
+     },
+     "host": {
+      "type": "string"
+     },
+     "route": {
+      "type": "string"
+     },
+     "stderr": {
+      "type": "string"
+     },
+     "stdout": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "capped",
+     "command",
+     "dur_ms",
+     "exit",
+     "host",
+     "stderr",
+     "stdout"
+    ],
+    "type": "object"
+   },
+   "target": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "changes",
+   "count",
+   "target"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "changes": [
+   "string"
+  ],
+  "count": "number",
+  "ran": {
+   "capped": "bool",
+   "command": "string",
+   "dur_ms": "number",
+   "exit": "number",
+   "handle": "string",
+   "host": "string",
+   "route": "string",
+   "stderr": "string",
+   "stdout": "string"
+  },
+  "target": "string"
+ }
+}

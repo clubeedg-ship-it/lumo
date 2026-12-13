@@ -1,0 +1,138 @@
+{
+ "command": "ce rfq send",
+ "tier": "S",
+ "declaration": {
+  "name": "rfq send",
+  "tier": "S",
+  "summary": "Send an RFQ: by mail through mailgate, or --portal NAME to upload through the supplier portal (needs approval)",
+  "args": [
+   {
+    "name": "rfq-id",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "portal",
+    "type": "string",
+    "desc": "portal name from suppliers.yaml (steps are run in headless chromium)"
+   },
+   {
+    "name": "account",
+    "type": "string",
+    "desc": "mailgate account (default: project mail_account)"
+   }
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "rfq-id": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": [
+     "rfq-id"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "account": {
+      "description": "mailgate account (default: project mail_account)",
+      "type": "string"
+     },
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "portal": {
+      "description": "portal name from suppliers.yaml (steps are run in headless chromium)",
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "channel": {
+    "type": "string"
+   },
+   "id": {
+    "type": "string"
+   },
+   "note": {
+    "type": "string"
+   },
+   "portal": {
+    "type": "string"
+   },
+   "portal_steps_run": {
+    "type": "integer"
+   },
+   "queued": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "channel",
+   "id",
+   "note"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "channel": "string",
+  "id": "string",
+  "note": "string",
+  "queued": "string"
+ }
+}

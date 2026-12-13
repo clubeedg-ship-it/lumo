@@ -1,0 +1,190 @@
+{
+ "command": "oo mail search",
+ "tier": "R",
+ "declaration": {
+  "name": "mail search",
+  "tier": "R",
+  "summary": "Search mail across accounts",
+  "args": [
+   {
+    "name": "query",
+    "type": "string",
+    "desc": "full-text query",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "account",
+    "type": "string"
+   },
+   {
+    "name": "from",
+    "type": "string"
+   },
+   {
+    "name": "since",
+    "type": "duration",
+    "desc": "e.g. 30d"
+   }
+  ],
+  "needs": [
+   "mailgate"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "query": {
+      "description": "full-text query",
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "account": {
+      "description": "",
+      "type": "string"
+     },
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "from": {
+      "description": "",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "since": {
+      "description": "e.g. 30d",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "messages": {
+    "items": {
+     "properties": {
+      "account": {
+       "type": "string"
+      },
+      "date": {
+       "type": "string"
+      },
+      "folder": {
+       "type": "string"
+      },
+      "from": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "seen": {
+       "type": "boolean"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      },
+      "uid": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account",
+      "date",
+      "folder",
+      "from",
+      "id",
+      "seen",
+      "subject",
+      "to",
+      "uid"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "query": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "count",
+   "messages",
+   "query"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "messages": [
+   {
+    "account": "string",
+    "date": "string",
+    "folder": "string",
+    "from": "string",
+    "id": "string",
+    "seen": "bool",
+    "subject": "string",
+    "to": "string",
+    "uid": "string"
+   }
+  ],
+  "query": "string"
+ }
+}

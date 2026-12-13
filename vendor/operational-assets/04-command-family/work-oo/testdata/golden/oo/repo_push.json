@@ -1,0 +1,126 @@
+{
+ "command": "oo repo push",
+ "tier": "S",
+ "declaration": {
+  "name": "repo push",
+  "tier": "S",
+  "summary": "Push the current branch to a remote (leaves the machine: needs approval)",
+  "args": [
+   {
+    "name": "path",
+    "type": "path",
+    "desc": "repository directory",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "remote",
+    "type": "string",
+    "desc": "remote name",
+    "default": "origin"
+   }
+  ],
+  "needs": [
+   "git"
+  ],
+  "dry_run": true
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "path": {
+      "description": "repository directory",
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "remote": {
+      "default": "origin",
+      "description": "remote name",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "branch": {
+    "type": "string"
+   },
+   "output": {
+    "type": "string"
+   },
+   "path": {
+    "type": "string"
+   },
+   "remote": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "branch",
+   "output",
+   "path",
+   "remote"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "branch": "string",
+  "output": "string",
+  "path": "string",
+  "remote": "string"
+ }
+}

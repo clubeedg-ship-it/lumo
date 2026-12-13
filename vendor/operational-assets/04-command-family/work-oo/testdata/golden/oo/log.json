@@ -1,0 +1,197 @@
+{
+ "command": "oo log",
+ "tier": "R",
+ "declaration": {
+  "name": "log",
+  "tier": "R",
+  "summary": "Everything that changed something (log.jsonl), newest first",
+  "args": [],
+  "flags": [
+   {
+    "name": "since",
+    "type": "duration",
+    "desc": "e.g. 1d",
+    "default": "1d"
+   },
+   {
+    "name": "tier",
+    "type": "list",
+    "desc": "S,D"
+   },
+   {
+    "name": "cmd",
+    "type": "string",
+    "desc": "regular expression on the command"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "cmd": {
+      "description": "regular expression on the command",
+      "type": "string"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "since": {
+      "default": "1d",
+      "description": "e.g. 1d",
+      "type": "string"
+     },
+     "tier": {
+      "description": "S,D",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "entries": {
+    "items": {
+     "properties": {
+      "argv": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "bin": {
+       "type": "string"
+      },
+      "cmd": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "cwd": {
+       "type": "string"
+      },
+      "dry_run": {
+       "type": "boolean"
+      },
+      "dur_ms": {
+       "type": "integer"
+      },
+      "exit": {
+       "type": "integer"
+      },
+      "id": {
+       "type": "string"
+      },
+      "ok": {
+       "type": "boolean"
+      },
+      "plan": {
+       "type": "string"
+      },
+      "snap": {
+       "type": "string"
+      },
+      "tier": {
+       "type": "string"
+      },
+      "ts": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "argv",
+      "bin",
+      "cmd",
+      "dur_ms",
+      "exit",
+      "id",
+      "ok",
+      "tier",
+      "ts"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "count",
+   "entries"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "entries": [
+   {
+    "argv": [
+     "string"
+    ],
+    "bin": "string",
+    "cmd": "string",
+    "code": "string",
+    "cwd": "string",
+    "dur_ms": "number",
+    "exit": "number",
+    "id": "string",
+    "ok": "bool",
+    "tier": "string",
+    "ts": "string"
+   }
+  ]
+ }
+}

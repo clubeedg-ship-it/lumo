@@ -1,0 +1,177 @@
+{
+ "command": "oo hermes cron doctor",
+ "tier": "R",
+ "declaration": {
+  "name": "hermes cron doctor",
+  "tier": "R",
+  "summary": "Failing or stuck cron jobs with the reason and a fix",
+  "args": [],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "checked": {
+    "type": "integer"
+   },
+   "healthy": {
+    "type": "boolean"
+   },
+   "issues": {
+    "items": {
+     "properties": {
+      "fix": {
+       "type": "string"
+      },
+      "job": {
+       "properties": {
+        "enabled": {
+         "type": "boolean"
+        },
+        "failure_streak": {
+         "type": "integer"
+        },
+        "id": {
+         "type": "string"
+        },
+        "last_error": {
+         "type": "string"
+        },
+        "last_run": {
+         "type": "string"
+        },
+        "last_status": {
+         "type": "string"
+        },
+        "model": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "next_run": {
+         "type": "string"
+        },
+        "profile": {
+         "type": "string"
+        },
+        "schedule": {
+         "type": "string"
+        },
+        "state": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "enabled",
+        "failure_streak",
+        "id",
+        "last_status",
+        "name",
+        "profile",
+        "schedule",
+        "state"
+       ],
+       "type": "object"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "fix",
+      "job",
+      "reason"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "checked",
+   "healthy",
+   "issues"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "checked": "number",
+  "healthy": "bool",
+  "issues": [
+   {
+    "fix": "string",
+    "job": {
+     "enabled": "bool",
+     "failure_streak": "number",
+     "id": "string",
+     "last_error": "string",
+     "last_status": "string",
+     "model": "string",
+     "name": "string",
+     "next_run": "string",
+     "profile": "string",
+     "schedule": "string",
+     "state": "string"
+    },
+    "reason": "string"
+   }
+  ]
+ }
+}

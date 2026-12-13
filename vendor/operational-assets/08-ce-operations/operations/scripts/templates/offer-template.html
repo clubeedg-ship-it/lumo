@@ -1,0 +1,2107 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e9">
+<title>Indicatieve raming — Huis Mahdi · Amersfoort · Cutting Edge</title>
+<meta name="description" content="Interieurverbouwing Huis Mahdi, Amersfoort. Indicatieve raming — prijzen onder voorbehoud. Cutting Edge Production / Design.">
+
+<!--
+  ═══════════════════════════════════════════════════════════════════════
+  HOW TO SWAP THE MOOD PLACEHOLDERS WITH REAL PHOTOS
+  ═══════════════════════════════════════════════════════════════════════
+  Every chapter has 1–2 <div class="mood-tile" data-hue="N">…</div> tiles.
+  To replace a hue-tinted placeholder with a real image, add ONE element:
+
+      <div class="mood-tile" data-hue="3">
+        <img class="mood-img" src="img/living-corner.jpg" alt="">   ← add this
+        <span class="mood-cap">…existing caption stays here…</span>
+      </div>
+
+  The .mood-img absolutely fills the tile; the gradient + caption stay.
+  Before/after pairs: add two tiles back-to-back (the mood column is
+  vertical on desktop, horizontal on mobile).
+  No stock photos. No AI-generated photos of the actual home.
+  ═══════════════════════════════════════════════════════════════════════
+-->
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f1e9'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='22' fill='%239a6b3f' text-anchor='middle' font-style='italic'%3Ec%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+/* ─── 1 · tokens ──────────────────────────────────────────────────────── */
+:root{
+  /* surface */
+  --paper:#f4f1e9; --paper-2:#eee8dc; --surface:#fbf9f3;
+  /* ink */
+  --ink:#1c1814; --ink-2:#3a342c; --muted:#6f685c; --faint:#9a9486;
+  /* hairlines */
+  --line:rgba(28,24,20,.12); --line-2:rgba(28,24,20,.20); --line-3:rgba(28,24,20,.32);
+  /* accents */
+  --bronze:#9a6b3f; --bronze-2:#b07b42; --bronze-soft:rgba(154,107,63,.12);
+  --warm:#e3a35f; --cool:#8fb0bd;
+  --ok:#5f7d52; --ok-soft:rgba(95,125,82,.14);
+  /* section hues */
+  --hue-1:#c8b596; --hue-2:#b78a58; --hue-3:#a9663b; --hue-4:#e0a867; --hue-5:#8a5a34;
+  --hue-6:#9e8b6e; --hue-7:#7e94a0; --hue-8:#b8b0a2; --hue-9:#6e7b82; --hue-10:#bfc4c2;
+  /* type */
+  --serif:'Fraunces','Cormorant','Cormorant Garamond',Georgia,serif;
+  --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  /* motion */
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --dur-fast:250ms; --dur-base:420ms; --dur-slow:900ms;
+  /* spacing scale */
+  --s1:.5rem; --s2:.875rem; --s3:1.25rem; --s4:1.75rem; --s5:2.5rem; --s6:4rem; --s7:6rem;
+  /* header */
+  --header-h:62px;
+}
+
+/* ─── 2 · reset + base ────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth; scroll-padding-top:var(--header-h)}
+body{
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:16px;
+  line-height:1.55;
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:var(--bronze);text-decoration:none}
+a:hover{color:var(--bronze-2);text-decoration:underline;text-underline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:3px}
+
+/* ─── 3 · atmosphere: paper grain + cove glow ─────────────────────────── */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:30;mix-blend-mode:multiply;opacity:.5}
+.grain svg{width:100%;height:100%}
+
+/* ─── 4 · typography primitives ───────────────────────────────────────── */
+.eyebrow{
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--muted); font-weight:500;
+}
+.kicker{
+  font-family:var(--mono); font-size:.74rem; letter-spacing:.08em;
+  color:var(--faint); font-weight:400;
+}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.005em}
+.num{
+  font-family:var(--mono); font-variant-numeric:tabular-nums;
+  letter-spacing:-.01em; white-space:nowrap;
+}
+.serif-it{font-family:var(--serif);font-style:italic;font-weight:400}
+
+/* ─── 5 · layout primitives ───────────────────────────────────────────── */
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(1.25rem,3.5vw,3rem)}
+.section{position:relative;padding:clamp(5rem,9vh,9rem) 0}
+.hairline{height:1px;background:var(--line);width:100%}
+.tick-rule{
+  height:14px; width:100%;
+  background-image:linear-gradient(to right, var(--line-2) 1px, transparent 1px);
+  background-size:48px 14px; background-repeat:repeat-x;
+  background-position:bottom left;
+  opacity:.7;
+}
+
+/* ─── 6 · scroll progress + dot nav ───────────────────────────────────── */
+.progress{
+  position:fixed; top:0; left:0; height:3px;
+  background:linear-gradient(90deg,var(--warm) 0%,var(--bronze) 50%,var(--cool) 100%);
+  width:0%; z-index:50; transition:width 80ms linear;
+  box-shadow:0 1px 4px rgba(154,107,63,.15);
+}
+/* sticky section sub-bar — sits below the main header, blur-cross-fades on section change */
+.sub-bar{
+  position:fixed; top:var(--header-h); left:0; right:0; z-index:38;
+  min-height:44px;
+  background:rgba(244,241,233,.55);
+  backdrop-filter:saturate(150%) blur(20px);
+  -webkit-backdrop-filter:saturate(150%) blur(20px);
+  border-bottom:1px solid transparent;
+  opacity:0; transform:translateY(-100%);
+  transition:opacity 520ms var(--ease), transform 520ms var(--ease), border-color var(--dur-fast) var(--ease);
+  pointer-events:none;
+}
+.sub-bar.shown{
+  opacity:1; transform:translateY(0);
+  border-bottom-color:var(--line);
+}
+.sub-bar .wrap{padding-block:0; display:flex; align-items:center; gap:.9rem; min-height:44px}
+.sub-name{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(1rem,1.4vw,1.18rem); line-height:1;
+  letter-spacing:-.005em; color:var(--ink);
+  transition:opacity 340ms var(--ease), filter 340ms var(--ease), transform 340ms var(--ease);
+  display:inline-block; will-change:filter, opacity, transform;
+}
+.sub-alt{
+  font:400 .72rem/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--faint);
+  transition:opacity 340ms var(--ease), filter 340ms var(--ease), transform 340ms var(--ease);
+  display:inline-block; will-change:filter, opacity, transform;
+}
+.sub-bar.swapping .sub-name,
+.sub-bar.swapping .sub-alt{
+  opacity:0; filter:blur(10px); transform:translateY(-3px);
+}
+@media (max-width:560px){
+  .sub-alt{display:none}
+  .sub-bar{height:38px}
+  .sub-bar .wrap{min-height:38px}
+}
+
+/* ─── 7 · header ──────────────────────────────────────────────────────── */
+header.top{
+  position:fixed; top:0; left:0; right:0; z-index:40;
+  height:var(--header-h);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 clamp(1.25rem,3.5vw,3rem);
+  background:rgba(244,241,233,.7);
+  backdrop-filter:saturate(140%) blur(14px);
+  -webkit-backdrop-filter:saturate(140%) blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+header.top.scrolled{border-bottom-color:var(--line); background:rgba(244,241,233,.86)}
+.brand{display:flex; align-items:center; gap:1rem; min-width:0}
+.wordmark{
+  font:500 .72rem/1 var(--mono);
+  letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink); white-space:nowrap;
+}
+.wordmark em{color:var(--bronze); font-style:normal}
+.brand .meta{
+  font:400 .72rem/1 var(--mono); color:var(--muted);
+  letter-spacing:.06em; white-space:nowrap;
+  border-left:1px solid var(--line-2); padding-left:1rem;
+}
+.hctrl{display:flex; align-items:center; gap:.7rem}
+.totalchip{
+  display:inline-flex; align-items:baseline; gap:.55rem;
+  padding:.42rem .8rem; border:1px solid var(--line-2);
+  border-radius:999px; background:var(--surface);
+}
+.totalchip .label{font:500 .65rem/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.totalchip .num{font-size:.82rem; color:var(--ink); font-weight:500}
+
+/* segmented toggle */
+.seg{
+  display:inline-flex; padding:3px; background:var(--surface);
+  border:1px solid var(--line-2); border-radius:999px;
+}
+.seg button{
+  padding:.4rem .75rem; border-radius:999px;
+  font:500 .68rem/1 var(--mono); letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); transition:all var(--dur-fast) var(--ease);
+  white-space:nowrap;
+}
+.seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+.seg.vat button[aria-pressed="true"]{background:var(--bronze); color:var(--paper)}
+.seg button:not([aria-pressed="true"]):hover{color:var(--ink)}
+
+@media (max-width:900px){
+  .brand .meta{display:none}
+}
+@media (max-width:780px){
+  .totalchip{display:none}
+}
+@media (max-width:680px){
+  .hctrl{gap:.4rem}
+  .seg button{padding:.35rem .55rem; font-size:.62rem}
+  header.top{padding:0 1rem}
+  .brand{flex:0 1 auto; min-width:0; overflow:hidden}
+  .wordmark{overflow:hidden; text-overflow:ellipsis}
+}
+@media (max-width:400px){
+  .wordmark{letter-spacing:.08em; font-size:.66rem}
+  .seg button{padding:.32rem .45rem; font-size:.58rem; letter-spacing:.06em}
+  .hctrl{gap:.3rem}
+  .seg{padding:2px}
+}
+
+/* ─── 8 · cover / hero ────────────────────────────────────────────────── */
+.cover{
+  min-height:70svh; padding-top:var(--header-h);
+  display:grid; grid-template-rows:1fr auto 1fr;
+  position:relative; isolation:isolate;
+}
+.cover::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(ellipse 70% 50% at 50% 60%, rgba(227,163,95,.18), transparent 70%);
+  pointer-events:none;
+}
+
+/* architectural-drafting watermark behind the hero content */
+.cover-art{
+  position:absolute; inset:0; z-index:-1;
+  width:100%; height:100%;
+  color:var(--bronze);
+  pointer-events:none;
+  opacity:0;
+  animation:artFade 1.4s var(--ease) .15s forwards;
+}
+.cover-art .grid{
+  opacity:0;
+  animation:gridIn 1.6s var(--ease) .35s forwards;
+}
+.cover-art .ink{opacity:.78}
+.cover-art .draw{
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  opacity:0;
+  animation:strokeIn var(--dur, 1.2s) cubic-bezier(.65,.05,.36,1) var(--d, 0s) forwards;
+}
+.cover-art .draw.fill{
+  fill:currentColor; fill-opacity:0;
+  animation:strokeIn var(--dur, 1.2s) cubic-bezier(.65,.05,.36,1) var(--d, 0s) forwards,
+            fillIn 1s var(--ease) calc(var(--d, 0s) + .9s) forwards;
+}
+.cover-art .fade{opacity:0; animation:textIn .9s var(--ease) var(--d, 0s) forwards}
+
+/* slow ambient drift after the lines settle */
+.cover-art{will-change:transform}
+.cover-art.settled{animation:artDrift 18s ease-in-out infinite alternate}
+
+@keyframes artFade{to{opacity:.34}}
+@keyframes gridIn{to{opacity:.55}}
+@keyframes strokeIn{
+  0%  {stroke-dashoffset:1; opacity:0}
+  8%  {opacity:1}
+  100%{stroke-dashoffset:0; opacity:1}
+}
+@keyframes fillIn{to{fill-opacity:.65}}
+@keyframes textIn{
+  0%{opacity:0; transform:translateY(2px)}
+  100%{opacity:.85; transform:translateY(0)}
+}
+@keyframes artDrift{
+  0%  {transform:translate(0,0)}
+  100%{transform:translate(-6px,-3px)}
+}
+
+/* ───── continuous motion (kicks in after the initial draw-in finishes ~3s) ───── */
+
+/* parallax layers — driven by --cover-p (0 at top of hero, 1 at hero bottom) */
+.cover-art .px-slow { transform: translateY(calc(var(--cover-p, 0) * -32px)) translateX(calc(var(--cover-p, 0) *  18px)); transition: transform 60ms linear; }
+.cover-art .px-mid  { transform: translateY(calc(var(--cover-p, 0) * -80px));  transition: transform 60ms linear; }
+.cover-art .px-fast { transform: translateY(calc(var(--cover-p, 0) * -140px)) translateX(calc(var(--cover-p, 0) * -14px)); transition: transform 60ms linear; }
+
+/* whole layer drifts a touch + opacity dips slightly as you leave the hero */
+.cover-art { will-change: opacity, transform; }
+.cover-art.settled { opacity: calc(.34 - var(--cover-p, 0) * .14); }
+
+/* compass crosshair spins continuously (one rev / 60s) */
+.cover-art .rotor {
+  transform-box: view-box;
+  transform-origin: 1180px 180px;
+  animation: rotorSpin 60s linear 2.6s infinite;
+}
+@keyframes rotorSpin { to { transform: rotate(360deg); } }
+
+/* scan line — sweeps across the floor plan, loops every 7s */
+.cover-art .scan {
+  opacity: 0;
+  transform-box: view-box;
+  animation: scanSweep 7s ease-in-out 3.4s infinite;
+}
+@keyframes scanSweep {
+  0%   { transform: translateX(0);     opacity: 0; }
+  10%  { opacity: .8; }
+  90%  { opacity: .8; }
+  100% { transform: translateX(460px); opacity: 0; }
+}
+
+/* dot grid: subtle breathing after fade-in (9s loop) */
+.cover-art .grid {
+  animation:
+    gridIn 1.6s var(--ease) .35s forwards,
+    gridBreathe 9s ease-in-out 2.6s infinite;
+}
+@keyframes gridBreathe {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: .32; }
+}
+
+/* section circle: gentle pulse */
+.cover-art .pulse {
+  transform-box: view-box;
+  transform-origin: 900px 510px;
+  animation:
+    strokeIn var(--dur, 1.2s) cubic-bezier(.65,.05,.36,1) var(--d, 0s) forwards,
+    sectionPulse 4.5s ease-in-out 3.2s infinite;
+}
+@keyframes sectionPulse {
+  0%, 100% { transform: scale(1);    stroke-opacity: 1; }
+  50%      { transform: scale(1.12); stroke-opacity: .55; }
+}
+
+/* SCROLL-GROWN lines — extend from 0 to full length as the user scrolls the hero */
+.cover-art .grow-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--cover-p, 0));
+  opacity: calc(var(--cover-p, 0) * .8);
+  transition: stroke-dashoffset 100ms linear, opacity 120ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-art .rotor,
+  .cover-art .scan,
+  .cover-art .pulse,
+  .cover-art .grid { animation: none !important; transform: none !important; }
+  .cover-art .px-slow, .cover-art .px-mid, .cover-art .px-fast { transform: none !important; transition: none !important; }
+  .cover-art .grow-line { stroke-dashoffset: 0 !important; opacity: .65 !important; }
+}
+
+/* mobile: dim it slightly + drop the corner ticks (they sit off-screen anyway) */
+@media (max-width:680px){
+  .cover-art{opacity:0; animation:artFadeMobile 1.4s var(--ease) .15s forwards}
+  @keyframes artFadeMobile{to{opacity:.22}}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .cover-art{opacity:.28; animation:none}
+  .cover-art .grid{opacity:.5; animation:none}
+  .cover-art .draw, .cover-art .draw.fill, .cover-art .fade{
+    stroke-dashoffset:0 !important; opacity:1 !important;
+    fill-opacity:.65; animation:none !important; transform:none !important;
+  }
+}
+.cover .inner{align-self:end; padding-bottom:0}
+.cover .lower{align-self:start; padding-top:clamp(2rem,4vh,3rem)}
+.cover .eye{display:flex; gap:1rem; align-items:center; margin-bottom:1.4rem}
+.cover .eye .dot{width:6px; height:6px; border-radius:50%; background:var(--bronze)}
+
+.hero-title{
+  font-family:var(--serif);
+  font-variation-settings:"opsz" 144;
+  font-weight:300; line-height:.92; letter-spacing:-.03em;
+  font-size:clamp(2.8rem,11.2vw,9.2rem);
+  color:var(--ink);
+  margin:0;
+}
+.hero-title .light{font-weight:300}
+.hero-title em{font-style:italic; font-weight:300; color:var(--bronze)}
+.hero-title .alt{
+  display:block; font:400 clamp(.78rem,1.05vw,.95rem)/1 var(--mono);
+  color:var(--muted); letter-spacing:.18em; text-transform:uppercase;
+  margin-top:1.4rem; padding-left:.2rem;
+}
+
+.hero-framer{
+  font-family:var(--serif); font-style:italic; font-weight:400;
+  font-size:clamp(1.15rem,1.7vw,1.4rem); line-height:1.45;
+  color:var(--ink-2); max-width:48ch;
+  margin-top:clamp(2rem,3.5vh,3rem);
+}
+
+.hero-total{
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:.4rem clamp(1.2rem,3vw,3rem);
+  align-items:end; margin-top:clamp(3rem,5vh,4rem);
+  position:relative;
+}
+@media (max-width:680px){
+  .hero-total{grid-template-columns:1fr; align-items:start}
+  .hero-total .second{display:flex; gap:1rem; align-items:baseline; flex-wrap:wrap}
+  .hero-total .second .num{display:inline; margin-top:0}
+}
+.hero-total::before{
+  content:""; position:absolute; left:-2vw; right:-2vw; top:-5vh; bottom:-5vh;
+  background:radial-gradient(ellipse 60% 70% at 30% 50%, rgba(227,163,95,.28), transparent 70%);
+  z-index:-1; pointer-events:none;
+}
+.hero-total .big{
+  font:500 clamp(2.6rem,7.5vw,5.6rem)/.95 var(--mono);
+  letter-spacing:-.04em; color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.hero-total .big .cur{color:var(--bronze); margin-right:.04em}
+.hero-total .second{font:400 clamp(.85rem,1vw,1rem)/1.4 var(--mono); color:var(--muted)}
+.hero-total .second .num{display:block; font-size:clamp(1rem,1.3vw,1.15rem); color:var(--ink-2); margin-top:.2rem}
+
+.hero-mini{
+  margin-top:clamp(2.2rem,3.5vh,3rem);
+  display:flex; flex-wrap:wrap; gap:.5rem 1.3rem;
+  font:400 .78rem/1.4 var(--mono); color:var(--muted); letter-spacing:.06em;
+}
+.hero-mini b{color:var(--ink-2); font-weight:500}
+.hero-mini .sep{color:var(--faint)}
+
+.scroll-cue{
+  display:flex; flex-direction:column; align-items:center; gap:.6rem;
+  font:500 .65rem/1 var(--mono); letter-spacing:.2em; text-transform:uppercase;
+  color:var(--muted);
+  position:absolute; bottom:clamp(1.5rem,3.5vh,2.5rem); left:50%; transform:translateX(-50%);
+}
+.scroll-cue::after{
+  content:""; width:1px; height:42px;
+  background:linear-gradient(to bottom, var(--bronze) 0%, var(--bronze) 50%, transparent 50%);
+  background-size:1px 84px; background-position:0 -42px;
+  animation:cue 2.2s var(--ease) infinite;
+}
+@keyframes cue{
+  0%{background-position:0 -42px}
+  100%{background-position:0 42px}
+}
+
+/* ─── 9 · composition / overview ──────────────────────────────────────── */
+.overview{
+  background:var(--paper-2); border-block:1px solid var(--line);
+}
+.overview-grid{display:grid; gap:clamp(2.5rem,5vh,4rem)}
+.overview h2.eye-title{
+  font-family:var(--serif); font-weight:400; font-size:clamp(2rem,4.5vw,3.4rem);
+  line-height:1; letter-spacing:-.02em; margin:0 0 .5rem;
+}
+.overview h2 .alt{display:block; margin-top:.6rem; font:400 .9rem/1 var(--mono); color:var(--muted); letter-spacing:.16em; text-transform:uppercase}
+.overview .lead{font:400 1.05rem/1.55 var(--sans); color:var(--ink-2); max-width:62ch; margin:1rem 0 0}
+
+/* composition bar */
+.comp{display:flex; width:100%; height:clamp(56px,7vh,84px); border-radius:8px; overflow:hidden; box-shadow:inset 0 0 0 1px var(--line); background:var(--surface)}
+.comp .seg-sec{
+  position:relative; flex:1 1 0; min-width:44px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:filter var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  border-right:1px solid rgba(255,255,255,.4);
+  background:linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(0,0,0,.06) 100%), var(--seg-c, #ccc);
+  color:var(--ink);
+}
+.comp .seg-sec:last-child{border-right:0}
+.comp .seg-sec:hover{filter:brightness(1.06)}
+.comp .seg-sec .lbl{
+  font:500 .72rem/1 var(--mono); color:var(--ink);
+  text-shadow:0 1px 0 rgba(255,255,255,.4);
+  letter-spacing:.04em; padding:0 .4rem;
+  white-space:nowrap;
+}
+.comp .seg-sec[data-narrow] .lbl{display:none}
+.comp .seg-sec .tip{
+  position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%) translateY(4px);
+  background:var(--ink); color:var(--paper);
+  padding:.55rem .8rem; border-radius:6px;
+  font:500 .72rem/1.3 var(--mono); white-space:nowrap;
+  opacity:0; pointer-events:none; transition:opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  z-index:3; box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+.comp .seg-sec .tip::after{
+  content:""; position:absolute; left:50%; top:100%; transform:translateX(-50%);
+  border:5px solid transparent; border-top-color:var(--ink);
+}
+.comp .seg-sec:hover .tip{opacity:1; transform:translateX(-50%) translateY(0)}
+.comp .seg-sec .tip b{display:block; font-weight:500; color:var(--warm)}
+
+/* legend */
+.legend{
+  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+  column-gap:clamp(1.5rem,3vw,3rem); row-gap:.5rem;
+  margin-top:1rem;
+}
+.legend a{
+  display:grid; grid-template-columns:24px 1fr auto auto;
+  align-items:baseline; gap:.7rem;
+  padding:.7rem 0; border-bottom:1px solid var(--line);
+  color:var(--ink); text-decoration:none;
+  transition:padding var(--dur-fast) var(--ease);
+}
+.legend a:hover{padding-left:.4rem; color:var(--bronze)}
+.legend .chip{width:14px; height:14px; border-radius:3px; background:var(--c)}
+.legend .ttl{font-family:var(--serif); font-size:1.06rem; font-weight:400; line-height:1.2}
+.legend .ttl .alt{display:block; font:400 .68rem/1 var(--mono); color:var(--faint); margin-top:.2rem; letter-spacing:.1em; text-transform:uppercase}
+.legend .pct{font:500 .72rem/1 var(--mono); color:var(--muted); letter-spacing:.06em; min-width:36px; text-align:right}
+.legend .sub{font:500 .92rem/1 var(--mono); color:var(--ink-2); min-width:78px; text-align:right}
+
+/* build-up */
+.buildup{
+  display:flex; align-items:center; flex-wrap:wrap;
+  gap:.6rem;
+  margin-top:.5rem;
+}
+.bchip{
+  display:inline-flex; flex-direction:column; gap:.2rem;
+  padding:.7rem .9rem; border:1px solid var(--line-2); background:var(--surface);
+  border-radius:8px; min-width:140px;
+}
+.bchip .lab{font:500 .62rem/1 var(--mono); color:var(--muted); letter-spacing:.14em; text-transform:uppercase}
+.bchip .val{font:500 1rem/1 var(--mono); color:var(--ink); font-variant-numeric:tabular-nums; margin-top:.15rem}
+.bchip.minus .val, .bchip.plus .val{color:var(--ink-2)}
+.bchip.final{background:var(--ink); color:var(--paper); border-color:var(--ink); padding:.7rem 1.1rem}
+.bchip.final .lab{color:var(--warm)}
+.bchip.final .val{color:var(--paper); font-size:1.18rem}
+.bop{font:400 1.2rem/1 var(--mono); color:var(--faint); padding:0 .15rem; user-select:none}
+
+@media (max-width:680px){
+  .legend{grid-template-columns:1fr}
+  .bop{display:none}
+  .buildup{gap:.45rem}
+  .bchip{min-width:0; flex:1 1 calc(50% - .25rem); padding:.6rem .7rem}
+}
+
+/* ─── 10 · chapter system ─────────────────────────────────────────────── */
+.chapter{
+  border-top:1px solid var(--line);
+  padding:clamp(4rem,7vh,7rem) 0;
+}
+.chapter:nth-child(even){background:var(--paper)}
+.chapter:nth-child(odd){background:var(--paper)}
+.chapter .grid{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+  gap:clamp(2rem,4vw,4rem);
+}
+.chapter.no-mood .grid{
+  grid-template-columns:minmax(0,1fr);
+  max-width:880px; margin:0 auto;
+}
+@media (max-width:880px){
+  .chapter .grid{grid-template-columns:1fr; gap:2rem}
+}
+.chapter .moodcol{
+  display:flex; flex-direction:column; gap:1rem;
+  position:sticky; top:calc(var(--header-h) + 1.5rem);
+  align-self:start;
+  max-height:calc(100svh - var(--header-h) - 3rem);
+}
+.chapter .moodcol.many{
+  position:static; max-height:none;
+}
+.chapter .moodcol.many .mood-tile.compact{aspect-ratio: 5 / 4}
+@media (max-width:880px){
+  .chapter .moodcol, .chapter .moodcol.many{position:static; max-height:none; flex-direction:row; overflow-x:auto; padding-bottom:.5rem}
+  .chapter .moodcol .mood-tile{flex:0 0 78%; min-width:240px}
+  .chapter .moodcol.many .mood-tile.compact{aspect-ratio: 4 / 5}
+}
+.mood-tile{
+  position:relative; aspect-ratio: 4 / 5;
+  border-radius:8px; overflow:hidden;
+  background:
+    radial-gradient(ellipse 90% 60% at 30% 30%, color-mix(in oklab, var(--hue) 18%, var(--paper-2)), var(--paper-2) 75%),
+    var(--paper-2);
+  box-shadow:inset 0 0 0 1px var(--line);
+}
+.mood-tile.short{aspect-ratio: 5 / 4}
+.mood-tile .mood-img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:center;
+  z-index:1; cursor:zoom-in;
+  transition:transform 400ms var(--ease), filter 250ms var(--ease);
+}
+.mood-tile:hover .mood-img{transform:scale(1.03); filter:brightness(1.04)}
+
+/* lightbox — click any mood image to view at ~70 % of viewport */
+.lightbox{
+  position:fixed; inset:0; z-index:60;
+  background:rgba(22,19,15,.82);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none;
+  transition:opacity 280ms var(--ease);
+  padding:1rem;
+}
+.lightbox.open{opacity:1; pointer-events:auto}
+.lightbox img{
+  max-width:70vw; max-height:70vh;
+  width:auto; height:auto;
+  display:block; border-radius:8px;
+  box-shadow:0 24px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(244,241,233,.08);
+  transform:scale(.96); cursor:zoom-out;
+  transition:transform 320ms var(--ease);
+}
+.lightbox.open img{transform:scale(1)}
+.lb-close{
+  position:absolute; top:max(1.25rem, env(safe-area-inset-top, 0)); right:1.25rem;
+  width:42px; height:42px;
+  background:rgba(244,241,233,.08); border:1px solid rgba(244,241,233,.18);
+  border-radius:50%; color:#f4f1e9;
+  font:300 1.5rem/1 var(--serif);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:background var(--dur-fast) var(--ease);
+}
+.lb-close:hover{background:rgba(244,241,233,.18)}
+@media (max-width:680px){
+  .lightbox img{max-width:92vw; max-height:80vh}
+}
+@media (prefers-reduced-motion: reduce){
+  .lightbox, .lightbox img, .mood-img, .mood-tile:hover .mood-img{transition:none; transform:none}
+}
+.mood-tile .mood-img + .mood-cap{background:linear-gradient(180deg, transparent 50%, rgba(0,0,0,.55))}
+.mood-tile .mood-cap{
+  position:absolute; left:0; right:0; bottom:0; z-index:2;
+  padding:.85rem 1rem .9rem; color:#fbf9f3;
+  font:500 .72rem/1.35 var(--mono); letter-spacing:.08em;
+  text-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+.mood-tile .mood-pip{
+  position:absolute; top:.7rem; left:.7rem; z-index:2;
+  font:500 .65rem/1 var(--mono); letter-spacing:.2em;
+  color:#fbf9f3; background:rgba(0,0,0,.32);
+  padding:.32rem .5rem; border-radius:2px;
+  backdrop-filter:blur(4px);
+}
+
+/* chapter header */
+.ch-head{
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+  gap:clamp(1rem,2vw,2rem); align-items:end;
+  margin-bottom:1.8rem; padding-bottom:1.2rem;
+  border-bottom:1px solid var(--line);
+}
+.ch-num{
+  width:clamp(48px,5vw,68px); height:clamp(48px,5vw,68px);
+  align-self:end; display:flex; align-items:center; justify-content:center;
+  color:var(--hue);
+}
+.ch-num svg{
+  width:100%; height:100%;
+  stroke:currentColor; fill:none;
+  stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round;
+}
+.ch-title{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(1.6rem,2.6vw,2.2rem); line-height:1.05;
+  letter-spacing:-.015em; color:var(--ink);
+  margin:0; align-self:end;
+}
+.ch-sub{text-align:right; min-width:100px; align-self:end}
+.ch-sub .num{
+  display:block; font-size:clamp(1rem,1.4vw,1.2rem);
+  font-weight:500; color:var(--ink);
+}
+.ch-sub .rate{
+  display:block; margin-top:.35rem;
+  font:400 .62rem/1 var(--mono); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted);
+}
+@media (max-width:680px){
+  .ch-head{grid-template-columns:auto 1fr; row-gap:.9rem; align-items:end}
+  .ch-sub{grid-column:1 / -1; text-align:left; border-top:1px dashed var(--line); padding-top:.8rem}
+  .ch-sub .num, .ch-sub .rate{display:inline-block; margin-right:.6rem; margin-top:0}
+}
+
+/* banner */
+.ch-banner{
+  display:flex; align-items:center; gap:.7rem;
+  padding:.7rem 1rem; margin:.4rem 0 1.4rem;
+  background:var(--surface); border:1px dashed var(--line-3);
+  border-radius:6px;
+  font:400 .86rem/1.4 var(--sans); color:var(--ink-2);
+}
+.ch-banner::before{
+  content:"⁂"; font:500 1rem/1 var(--serif); color:var(--bronze); flex-shrink:0;
+}
+
+/* line items */
+.lines{display:flex; flex-direction:column}
+.li{
+  display:block; border-bottom:1px solid var(--line);
+  transition:background var(--dur-fast) var(--ease);
+  position:relative;
+}
+.li:first-child{border-top:1px solid var(--line)}
+.li-row{
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto 20px;
+  gap:.5rem 1rem; align-items:baseline;
+  padding:1rem .25rem; min-height:48px;
+  cursor:pointer; width:100%; text-align:left;
+}
+.li-row .li-no{min-width:32px}
+.li-no{font:500 .68rem/1.4 var(--mono); color:var(--faint); letter-spacing:.08em; padding-top:.2rem}
+.li-desc{
+  font-family:var(--serif); font-weight:400;
+  font-size:1.02rem; line-height:1.35; color:var(--ink);
+}
+.li-amt{font:500 1rem/1.2 var(--mono); color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+.li-chev{
+  width:16px; height:16px; align-self:center; justify-self:end;
+  color:var(--faint); transition:transform var(--dur-base) var(--ease), color var(--dur-fast) var(--ease);
+}
+.li-chev svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.5}
+.li:hover{background:linear-gradient(90deg, var(--bronze-soft), transparent 95%)}
+.li:hover .li-chev{color:var(--bronze)}
+.li.open .li-chev{transform:rotate(180deg); color:var(--bronze)}
+@media (max-width:680px){
+  .li-row{grid-template-columns:28px minmax(0,1fr) auto; gap:.4rem .8rem}
+  .li-chev{display:none}
+}
+
+/* badges */
+.badges{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.4rem}
+.badge{
+  display:inline-flex; align-items:center; gap:.3rem;
+  padding:.22rem .5rem; border-radius:3px;
+  font:500 .62rem/1 var(--mono); letter-spacing:.1em; text-transform:uppercase;
+  border:1px solid var(--line-2); color:var(--ink-2);
+  background:var(--surface);
+}
+.badge.vat-9{background:color-mix(in oklab, var(--cool) 18%, var(--surface)); border-color:var(--cool); color:#3d525e}
+.badge.vat-21{color:var(--ink-2)}
+.badge.qty{font-weight:400; color:var(--muted)}
+.badge.confirm{background:transparent; color:var(--bronze); border-color:var(--bronze)}
+.badge.confirm::before{content:"●"; font-size:.5em; padding-right:.2em}
+.badge.client{border-style:dashed; color:var(--muted)}
+.badge.changed{background:color-mix(in oklab, var(--cool) 14%, var(--surface)); border-color:var(--cool); color:#3d525e}
+
+/* L3 detail — grid-rows trick (no magic heights) */
+.li-detail{
+  display:grid; grid-template-rows:0fr;
+  transition:grid-template-rows var(--dur-base) var(--ease);
+}
+.li-detail > .li-detail-inner{overflow:hidden}
+.li.open .li-detail{grid-template-rows:1fr}
+@media (hover:hover){
+  .li:hover .li-detail{grid-template-rows:1fr}
+}
+.li-detail-inner{
+  padding:0 .25rem 1.4rem 32px;
+  display:grid; gap:.95rem;
+}
+.li-rationale{font:400 .94rem/1.55 var(--sans); color:var(--ink-2); max-width:62ch}
+.li-altlang{
+  font:400 .8rem/1.5 var(--mono); color:var(--faint); max-width:62ch;
+  padding-left:.7rem; border-left:1px solid var(--line-2);
+}
+.li-breakdown{display:grid; gap:.3rem; max-width:520px}
+.li-breakdown .row{display:grid; grid-template-columns:1fr auto; gap:1rem; padding:.42rem 0; border-bottom:1px dashed var(--line)}
+.li-breakdown .row:last-child{border-bottom:0; padding-top:.6rem; border-top:1px solid var(--line-2); margin-top:.2rem}
+.li-breakdown .row.sum{font-weight:500}
+.li-breakdown .desc{font:400 .85rem/1.3 var(--sans); color:var(--ink-2)}
+.li-breakdown .v{font:500 .85rem/1.3 var(--mono); color:var(--ink-2)}
+
+.li-ml{display:grid; gap:.5rem; max-width:380px}
+.li-ml .label{font:500 .62rem/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.li-ml .bar{display:flex; height:8px; border-radius:3px; overflow:hidden; box-shadow:inset 0 0 0 1px var(--line)}
+.li-ml .bar .m{background:var(--hue, var(--bronze))}
+.li-ml .bar .l{background:color-mix(in oklab, var(--hue, var(--bronze)) 35%, var(--surface))}
+.li-ml .legend{
+  display:flex; gap:1rem; font:400 .74rem/1.2 var(--mono); color:var(--muted);
+  grid-template-columns:none; row-gap:0;
+}
+.li-ml .legend span b{color:var(--ink-2); font-weight:500}
+.li-ml .legend span::before{content:""; display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:.4rem; vertical-align:.05em; background:var(--c)}
+
+.li-confirm{
+  display:flex; gap:.7rem; padding:.85rem 1rem;
+  background:color-mix(in oklab, var(--bronze) 8%, var(--surface));
+  border-left:2px solid var(--bronze); border-radius:0 4px 4px 0;
+}
+.li-confirm .q{font:400 1.6rem/1 var(--serif); color:var(--bronze); flex-shrink:0; line-height:.9}
+.li-confirm .text{font:500 .9rem/1.45 var(--sans); color:var(--ink); max-width:60ch}
+
+.li-xref{
+  display:inline-flex; align-items:center; gap:.4rem;
+  padding:.42rem .7rem; border:1px solid var(--bronze); color:var(--bronze);
+  border-radius:999px; font:500 .72rem/1 var(--mono); letter-spacing:.08em;
+  text-decoration:none; cursor:pointer; transition:all var(--dur-fast) var(--ease);
+}
+.li-xref:hover{background:var(--bronze); color:var(--paper); text-decoration:none}
+.li-xref::after{content:"→"; font-family:var(--mono)}
+
+/* ─── 11 · modifiers ──────────────────────────────────────────────────── */
+.mods{background:var(--paper-2); border-block:1px solid var(--line)}
+.mods .head{display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:2rem}
+.mods h2.eye-title{font-family:var(--serif); font-weight:400; font-size:clamp(2rem,4.5vw,3.4rem); line-height:1; letter-spacing:-.02em; margin:.4rem 0 .2rem}
+.mods h2 .alt{display:block; margin-top:.6rem; font:400 .9rem/1 var(--mono); color:var(--muted); letter-spacing:.16em; text-transform:uppercase}
+.mods .lead{font:400 1.05rem/1.55 var(--sans); color:var(--ink-2); max-width:54ch; margin:.6rem 0 0}
+.mod-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(1rem,2vw,2rem)}
+@media (max-width:880px){.mod-grid{grid-template-columns:1fr}}
+.mod-card{
+  background:var(--surface); border:1px dashed var(--line-3);
+  padding:clamp(1.5rem,2.5vw,2.2rem); border-radius:10px;
+  display:grid; gap:.5rem;
+}
+.mod-card .tag{font:500 .68rem/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--bronze)}
+.mod-card .name{font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(1.6rem,2.5vw,2.1rem); line-height:1.1; color:var(--ink); margin:.2rem 0 0}
+.mod-card .sub{font:400 .85rem/1.4 var(--mono); color:var(--muted); letter-spacing:.04em}
+.mod-card .amt{font:500 clamp(1.8rem,3vw,2.4rem)/1 var(--mono); color:var(--ink); font-variant-numeric:tabular-nums; margin-top:.7rem}
+.mod-card .amt .vat{font-size:.5em; color:var(--muted); margin-left:.4rem}
+.mod-card .note{font:400 .9rem/1.55 var(--sans); color:var(--ink-2); margin-top:.6rem}
+
+/* ─── 12 · VAT ────────────────────────────────────────────────────────── */
+.vat-sec{background:var(--paper)}
+.vat-sec h2.eye-title{font-family:var(--serif); font-weight:400; font-size:clamp(2rem,4.5vw,3.4rem); line-height:1; letter-spacing:-.02em; margin:.4rem 0 .2rem}
+.vat-sec h2 .alt{display:block; margin-top:.6rem; font:400 .9rem/1 var(--mono); color:var(--muted); letter-spacing:.16em; text-transform:uppercase}
+.vat-sec .lead{font:400 1.05rem/1.55 var(--sans); color:var(--ink-2); max-width:62ch; margin:.6rem 0 2rem}
+
+.vat-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(1rem,2vw,1.6rem); margin-bottom:1.5rem}
+@media (max-width:880px){.vat-grid{grid-template-columns:1fr}}
+.vat-card{
+  padding:clamp(1.3rem,2vw,1.8rem); border-radius:10px;
+  border:1px solid var(--line-2);
+  display:grid; gap:.65rem;
+}
+.vat-card.c9{background:color-mix(in oklab, var(--cool) 14%, var(--surface)); border-color:color-mix(in oklab, var(--cool) 50%, var(--line-2))}
+.vat-card.c21{background:color-mix(in oklab, var(--warm) 10%, var(--surface)); border-color:color-mix(in oklab, var(--warm) 38%, var(--line-2))}
+.vat-card .stream{
+  display:flex; align-items:baseline; gap:.5rem;
+}
+.vat-card .pct{font:500 clamp(2rem,4vw,2.6rem)/1 var(--serif); color:var(--ink); font-style:italic}
+.vat-card.c9 .pct{color:#3d525e}
+.vat-card.c21 .pct{color:#7a4f1d}
+.vat-card .stream .lab{font:500 .7rem/1.3 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.vat-card .desc{font:400 .88rem/1.4 var(--sans); color:var(--ink-2); margin-top:.1rem}
+.vat-card .calc{
+  display:grid; gap:.35rem; padding-top:.7rem; border-top:1px solid var(--line);
+}
+.vat-card .calc .row{display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:baseline}
+.vat-card .calc .lab{font:500 .66rem/1.4 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.vat-card .calc .num{font:500 .95rem/1.3 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums}
+.vat-card .calc .row.incl .num{font-size:1.1rem; font-weight:500; color:var(--ink)}
+.vat-card .calc .row.incl .lab{color:var(--ink)}
+
+.vat-total{
+  background:var(--ink); color:var(--paper);
+  padding:clamp(1.5rem,2.5vw,2rem); border-radius:10px;
+  display:grid; grid-template-columns:1fr auto auto; gap:1rem 2rem; align-items:end;
+}
+@media (max-width:680px){.vat-total{grid-template-columns:1fr}}
+.vat-total .lab{font:500 .68rem/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:#a99d88}
+.vat-total .row{display:grid; gap:.3rem}
+.vat-total .num{font:500 clamp(1.1rem,1.8vw,1.4rem)/1 var(--mono); color:var(--paper); font-variant-numeric:tabular-nums}
+.vat-total .grand .num{font-size:clamp(1.6rem,2.8vw,2.3rem); color:var(--warm)}
+
+.vat-saving{
+  display:grid; grid-template-columns:auto 1fr; gap:clamp(1rem,2.5vw,2.5rem);
+  align-items:center;
+  margin-top:1.5rem; padding:clamp(1.4rem,2vw,1.8rem);
+  border:1px solid var(--bronze); border-radius:10px;
+  background:color-mix(in oklab, var(--bronze) 4%, var(--paper));
+}
+@media (max-width:680px){.vat-saving{grid-template-columns:1fr}}
+.vat-saving .big{font:500 clamp(2.4rem,5vw,3.6rem)/1 var(--serif); color:var(--bronze); font-variant-numeric:tabular-nums; font-style:italic}
+.vat-saving .copy{display:grid; gap:.3rem}
+.vat-saving .copy .lab{font:500 .68rem/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--bronze)}
+.vat-saving .copy p{margin:.4rem 0 0; font:400 .94rem/1.5 var(--sans); color:var(--ink-2); max-width:54ch}
+.vat-saving .copy .compare{display:flex; flex-wrap:wrap; gap:.8rem; margin-top:.55rem; font:500 .82rem/1 var(--mono); color:var(--ink-2)}
+.vat-saving .copy .compare s{color:var(--faint); text-decoration:line-through}
+.vat-saving .copy .compare b{color:var(--bronze)}
+.vat-condition{margin-top:1rem; font:400 .85rem/1.45 var(--sans); color:var(--muted)}
+.vat-condition a{font-weight:500}
+
+/* ─── 13 · decisions ──────────────────────────────────────────────────── */
+.dec-sec{background:var(--paper-2); border-block:1px solid var(--line)}
+.dec-sec h2.eye-title{font-family:var(--serif); font-weight:400; font-size:clamp(2rem,4.5vw,3.4rem); line-height:1; letter-spacing:-.02em; margin:.4rem 0 .2rem}
+.dec-sec h2 .alt{display:block; margin-top:.6rem; font:400 .9rem/1 var(--mono); color:var(--muted); letter-spacing:.16em; text-transform:uppercase}
+.dec-sec .lead{font:400 1.05rem/1.55 var(--sans); color:var(--ink-2); max-width:62ch; margin:.6rem 0 2rem}
+
+.filters{display:grid; gap:.8rem; margin-bottom:2rem}
+.filt-row{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem}
+.filt-row .filt-lab{font:500 .65rem/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-right:.6rem}
+.chip{
+  display:inline-flex; align-items:center; gap:.4rem;
+  padding:.4rem .75rem; border-radius:999px;
+  border:1px solid var(--line-2); background:var(--surface);
+  font:500 .72rem/1 var(--mono); letter-spacing:.06em; color:var(--ink-2);
+  transition:all var(--dur-fast) var(--ease);
+}
+.chip:hover{border-color:var(--bronze); color:var(--bronze)}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+
+.dec-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:clamp(1rem,1.5vw,1.4rem)}
+.dec-card{
+  background:var(--surface); border:1px solid var(--line-2);
+  padding:1.2rem 1.3rem 1.1rem;
+  border-radius:8px; display:grid; gap:.7rem;
+  transition:opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+}
+.dec-card[hidden]{display:none}
+.dec-card .stat{
+  display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .55rem;
+  border-radius:3px; font:500 .62rem/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
+  width:fit-content;
+}
+.dec-card .stat.todecide{background:color-mix(in oklab, var(--bronze) 14%, transparent); color:var(--bronze)}
+.dec-card .stat.assumed{background:var(--ok-soft); color:var(--ok)}
+.dec-card .stat::before{display:inline-block; font:500 .9em/1 var(--mono)}
+.dec-card .stat.todecide::before{content:"◷"}
+.dec-card .stat.assumed::before{content:"✓"}
+.dec-card h3{font-family:var(--serif); font-weight:400; font-size:1.15rem; line-height:1.25; margin:0; color:var(--ink); letter-spacing:-.01em}
+.dec-card .body{font:400 .9rem/1.5 var(--sans); color:var(--ink-2); margin:0}
+.dec-card .foot{display:flex; flex-wrap:wrap; gap:.4rem; padding-top:.5rem; border-top:1px dashed var(--line); align-items:center}
+.dec-card .meta{display:inline-flex; align-items:baseline; gap:.4rem; font:400 .68rem/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.dec-card .meta b{color:var(--ink-2); font-weight:500; letter-spacing:.08em}
+.dec-card .impact{padding:.22rem .5rem; border-radius:3px; font:500 .62rem/1 var(--mono); letter-spacing:.14em; text-transform:uppercase}
+.dec-card .impact.high{background:color-mix(in oklab, var(--bronze) 16%, transparent); color:var(--bronze)}
+.dec-card .impact.med{border:1px solid var(--bronze); color:var(--bronze)}
+.dec-card .impact.low{border:1px solid var(--line-2); color:var(--muted)}
+.dec-card .impact.none{border:1px solid var(--line-2); color:var(--faint)}
+.dec-card .jumpto{margin-left:auto; color:var(--bronze); font:500 .7rem/1 var(--mono); letter-spacing:.08em}
+
+.dec-private{
+  margin-top:2rem; padding:1rem 1.2rem;
+  border-top:1px solid var(--line);
+  font:400 .82rem/1.55 var(--sans); color:var(--muted); max-width:62ch;
+}
+.dec-private::before{content:"⁂  "; color:var(--faint); font-family:var(--serif)}
+
+/* ─── 14 · finale (dark) ──────────────────────────────────────────────── */
+.finale{
+  background:#16130f; color:#efe7d9;
+  min-height:100svh; padding:clamp(5rem,8vh,8rem) 0 clamp(3rem,5vh,5rem);
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative; overflow:hidden;
+  --line:rgba(239,231,217,.14); --line-2:rgba(239,231,217,.22);
+  --ink:#efe7d9; --ink-2:#d2c9b6; --muted:#a99d88; --faint:#8a7e6c;
+}
+.finale::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:1px;
+  background:linear-gradient(90deg, transparent, var(--warm) 30%, var(--bronze) 50%, var(--cool) 70%, transparent);
+  box-shadow:0 0 18px rgba(227,163,95,.4);
+}
+.finale::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 50% 70%, rgba(227,163,95,.18), transparent 65%);
+}
+.finale .inner{position:relative; z-index:1}
+.finale .eye{font-family:var(--mono); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:#a99d88}
+.finale .closing{
+  font-family:var(--serif); font-weight:300;
+  font-size:clamp(1.6rem,3vw,2.4rem); line-height:1.25; letter-spacing:-.01em;
+  margin:1.5rem 0 clamp(2.5rem,4vh,3.5rem); max-width:24ch;
+  color:#efe7d9;
+}
+.finale .closing em{font-style:italic; color:var(--warm); font-weight:300}
+.finale .big-total{
+  font:500 clamp(3rem,9vw,7.6rem)/.95 var(--mono);
+  letter-spacing:-.04em; font-variant-numeric:tabular-nums;
+  color:#efe7d9; margin:0;
+}
+.finale .big-total .cur{color:var(--warm); margin-right:.04em}
+.finale .breakdown{
+  display:flex; flex-wrap:wrap; gap:1.6rem 2.5rem;
+  margin-top:clamp(1.5rem,3vh,2.5rem); padding-top:1.5rem;
+  border-top:1px solid rgba(239,231,217,.14);
+  font:500 .72rem/1.4 var(--mono); letter-spacing:.12em; text-transform:uppercase;
+  color:#a99d88;
+}
+.finale .breakdown div b{display:block; font:500 1.05rem/1.3 var(--mono); color:#efe7d9; margin-top:.4rem; letter-spacing:-.01em}
+.finale .breakdown div.incl b{color:var(--warm)}
+
+.finale .signoff{
+  margin-top:clamp(3rem,5vh,4rem); display:grid; gap:1.5rem;
+  grid-template-columns:1fr auto; align-items:end;
+}
+@media (max-width:680px){.finale .signoff{grid-template-columns:1fr}}
+.finale .studio{font-family:var(--serif); font-weight:400; font-size:1.4rem; line-height:1.2; color:#efe7d9}
+.finale .studio .alt{display:block; font:400 .72rem/1 var(--mono); color:#a99d88; letter-spacing:.16em; text-transform:uppercase; margin-top:.5rem}
+.finale .studio a{color:var(--warm); font-family:var(--mono); font-size:.92rem; display:inline-block; margin-top:.5rem}
+.finale .signoff .back{
+  display:inline-flex; align-items:center; gap:.6rem;
+  padding:.65rem 1.1rem; border:1px solid rgba(239,231,217,.32);
+  border-radius:999px; color:#efe7d9; text-decoration:none;
+  font:500 .7rem/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
+  transition:all var(--dur-fast) var(--ease);
+}
+.finale .signoff .back:hover{background:#efe7d9; color:#16130f}
+.finale .powered-by{
+  display:block; margin-top:.9rem;
+  font-family:'Times New Roman', Times, Georgia, serif;
+  font-style:italic; font-weight:400;
+  font-size:.92rem; line-height:1.4;
+  letter-spacing:.005em; text-transform:none;
+  color:rgba(239,231,217,.42);
+}
+.finale .powered-by a{
+  font-family:'Times New Roman', Times, Georgia, serif;
+  font-style:normal; font-weight:700;
+  font-size:1.02em; letter-spacing:.05em;
+  color:#fefcf7; margin-left:.32em;
+  text-decoration:none;
+  text-shadow:
+    0 0 1px rgba(255,255,255,.9),
+    0 0 6px rgba(255,255,255,.45),
+    0 0 14px rgba(255,255,255,.22),
+    0 0 22px rgba(227,163,95,.28),
+    0 0 36px rgba(227,163,95,.14);
+  transition:text-shadow var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.finale .powered-by a:hover{
+  color:#ffffff;
+  text-shadow:
+    0 0 1px rgba(255,255,255,1),
+    0 0 8px rgba(255,255,255,.6),
+    0 0 18px rgba(255,255,255,.35),
+    0 0 28px rgba(227,163,95,.42),
+    0 0 46px rgba(227,163,95,.22);
+  opacity:1; text-decoration:none;
+}
+
+/* ─── 15 · footer ─────────────────────────────────────────────────────── */
+footer.foot{
+  background:var(--ink); color:#a99d88;
+  padding:clamp(2rem,4vh,3rem) 0;
+  font:400 .76rem/1.5 var(--mono); letter-spacing:.04em;
+}
+footer.foot .grid{display:grid; grid-template-columns:1fr auto; gap:2rem; align-items:end}
+@media (max-width:680px){footer.foot .grid{grid-template-columns:1fr}}
+footer.foot p{margin:0 0 .5rem; max-width:64ch}
+
+/* ─── 16 · scroll reveals (motion engine) ─────────────────────────────── */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease)}
+.reveal.in{opacity:1; transform:none}
+.reveal.d1{transition-delay:80ms}
+.reveal.d2{transition-delay:160ms}
+.reveal.d3{transition-delay:240ms}
+.reveal.d4{transition-delay:320ms}
+.reveal.d5{transition-delay:400ms}
+
+/* ─── 17 · scroll padding + gentle snap on major anchors ────────────── */
+html{
+  scroll-padding-top:calc(var(--header-h) + 44px);
+  scroll-snap-type:y proximity;
+}
+.cover, .overview, .finale {scroll-snap-align:start}
+.cover {scroll-snap-stop:normal}
+
+/* ─── 18 · reduced motion ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important}
+  html{scroll-behavior:auto; scroll-snap-type:none}
+  .reveal{opacity:1; transform:none}
+  .progress{transition:none}
+  .sub-bar.swapping .sub-name,
+  .sub-bar.swapping .sub-alt{opacity:1; filter:none; transform:none}
+}
+
+/* ─── 19 · minimalist additions ──────────────────────────────────────── */
+/* qty + tag inside L3 detail */
+.li-qty{
+  font:500 .78rem/1 var(--mono); color:var(--muted);
+  letter-spacing:.04em;
+}
+.li-tag{
+  display:inline-block; padding:.35rem .65rem; width:fit-content;
+  border:1px dashed var(--line-3); border-radius:3px;
+  font:500 .66rem/1 var(--mono); letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted);
+}
+/* studio sign-off — minimal links row */
+.studio-links{
+  display:flex; gap:.55rem; flex-wrap:wrap; align-items:baseline;
+  margin-top:.7rem; font:400 .82rem/1.4 var(--mono);
+}
+.studio-links a{color:var(--warm); text-decoration:none; transition:opacity var(--dur-fast) var(--ease)}
+.studio-links a:hover{opacity:.7; text-decoration:underline; text-underline-offset:3px}
+.studio-links .sep{color:#a99d88}
+/* footer right side */
+.foot-right{display:flex; flex-direction:column; gap:.5rem; text-align:right; align-items:flex-end}
+.foot-right .powered{font-size:.74rem}
+footer.foot a{color:#a99d88; text-decoration:none; transition:color var(--dur-fast) var(--ease)}
+footer.foot a:hover{color:#efe7d9; text-decoration:underline; text-underline-offset:3px}
+@media (max-width:680px){
+  .foot-right{text-align:left; align-items:flex-start; padding-top:1rem; border-top:1px solid rgba(239,231,217,.08)}
+}
+</style>
+</head>
+<body>
+
+<svg class="grain" aria-hidden="true" focusable="false">
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#grain)" opacity=".06"/>
+</svg>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="brand">
+    <span class="wordmark">Cutting <em>Edge</em></span>
+    <span class="meta" data-nl="Huis Mahdi · Amersfoort · 02-06-2026" data-en="Mahdi residence · Amersfoort · 2 Jun 2026">Huis Mahdi · Amersfoort · 02-06-2026</span>
+  </div>
+  <div class="hctrl">
+    <span class="totalchip" id="runchip">
+      <span class="label" data-nl="Lopend totaal" data-en="Running total">Lopend totaal</span>
+      <span class="num" data-excl="55290" data-incl="66900.90">€ 55.290</span>
+    </span>
+    <div class="seg vat" role="group" aria-label="VAT">
+      <button data-vat="excl" aria-pressed="true" data-nl="excl. btw" data-en="excl. VAT">excl. btw</button>
+      <button data-vat="incl" aria-pressed="false" data-nl="incl. btw" data-en="incl. VAT">incl. btw</button>
+    </div>
+    <div class="seg lang" role="group" aria-label="Taal / Language">
+      <button data-lang="nl" aria-pressed="true">NL</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="sub-bar" id="subBar" aria-hidden="true">
+  <div class="wrap">
+    <span class="sub-name" id="subName"></span>
+    <span class="sub-alt alt" id="subAlt"></span>
+  </div>
+</div>
+
+<main>
+
+<!-- ── HERO ─────────────────────────────────────────────────────────── -->
+<section id="cover" class="cover section" data-key="cover">
+
+  <!-- architectural drafting watermark — draws in, then keeps moving + parallax + scroll-growth -->
+  <svg class="cover-art" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="dotGrid" x="0" y="0" width="44" height="44" patternUnits="userSpaceOnUse">
+        <circle cx="22" cy="22" r=".7" fill="currentColor"/>
+      </pattern>
+      <clipPath id="planClip"><rect x="120" y="380" width="460" height="280"/></clipPath>
+    </defs>
+    <!-- ambient grid (breathes slowly) -->
+    <rect class="grid" width="100%" height="100%" fill="url(#dotGrid)"/>
+
+    <!-- SLOW PARALLAX layer — compass / wind-rose, upper-right -->
+    <g class="px-slow">
+      <g class="compass ink" fill="none" stroke="currentColor" stroke-linecap="round">
+        <circle pathLength="1" cx="1180" cy="180" r="58" class="draw"     stroke-width="2"   style="--d:.4s; --dur:1.4s"/>
+        <g class="rotor">
+          <circle pathLength="1" cx="1180" cy="180" r="40" class="draw"   stroke-width="1.2" style="--d:.7s; --dur:1.2s"/>
+          <line  pathLength="1" x1="1180" y1="100" x2="1180" y2="260" class="draw" stroke-width="1.4" style="--d:1.1s"/>
+          <line  pathLength="1" x1="1100" y1="180" x2="1260" y2="180" class="draw" stroke-width="1.4" style="--d:1.3s"/>
+          <path  pathLength="1" d="M 1180 100 L 1170 130 L 1190 130 Z" class="draw fill" stroke-width="1.4" style="--d:1.6s"/>
+        </g>
+        <text x="1180" y="92" font-family="Fraunces, Georgia, serif" font-size="13" letter-spacing="2" fill="currentColor" text-anchor="middle" class="fade" style="--d:2s">N</text>
+      </g>
+    </g>
+
+    <!-- MID PARALLAX layer — floor plan with thicker perimeter + sweeping scan line -->
+    <g class="px-mid">
+      <g class="plan ink" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter">
+        <path pathLength="1" d="M 120 380 L 580 380 L 580 660 L 120 660 Z" class="draw" stroke-width="2.4" style="--d:.5s; --dur:1.6s"/>
+        <path pathLength="1" d="M 360 380 L 360 540" class="draw" stroke-width="1.3" style="--d:1.4s"/>
+        <path pathLength="1" d="M 120 540 L 360 540" class="draw" stroke-width="1.3" style="--d:1.6s"/>
+        <path pathLength="1" d="M 360 540 A 60 60 0 0 1 420 600" class="draw" stroke-width="1" style="--d:1.9s"/>
+        <line pathLength="1" x1="360" y1="540" x2="360" y2="600" class="draw" stroke-width="1" style="--d:2.1s"/>
+        <line pathLength="1" x1="220" y1="378" x2="320" y2="378" class="draw" stroke-width="3.2" style="--d:2.2s"/>
+        <line pathLength="1" x1="430" y1="378" x2="510" y2="378" class="draw" stroke-width="3.2" style="--d:2.3s"/>
+        <!-- scan line: continuously sweeps left→right across the plan, clipped to plan bounds -->
+        <g clip-path="url(#planClip)">
+          <line class="scan" x1="120" y1="380" x2="120" y2="660" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- FAST PARALLAX layer — dimension line + section marker (pulses) -->
+    <g class="px-fast">
+      <g class="dim ink" fill="none" stroke="currentColor" stroke-linecap="round">
+        <line pathLength="1" x1="120" y1="700" x2="580" y2="700" class="draw" stroke-width="1.1" style="--d:2.5s"/>
+        <line pathLength="1" x1="120" y1="692" x2="120" y2="708" class="draw" stroke-width="1.1" style="--d:2.6s"/>
+        <line pathLength="1" x1="580" y1="692" x2="580" y2="708" class="draw" stroke-width="1.1" style="--d:2.7s"/>
+        <line pathLength="1" x1="350" y1="694" x2="350" y2="706" class="draw" stroke-width="1.1" style="--d:2.7s"/>
+      </g>
+
+      <g class="section ink" fill="none" stroke="currentColor" stroke-linecap="round">
+        <line pathLength="1" x1="900" y1="420" x2="900" y2="600" class="draw" stroke-width="1.8" style="--d:1s"/>
+        <line pathLength="1" x1="892" y1="420" x2="908" y2="420" class="draw" stroke-width="1.4" style="--d:1.2s"/>
+        <line pathLength="1" x1="892" y1="600" x2="908" y2="600" class="draw" stroke-width="1.4" style="--d:1.4s"/>
+        <circle pathLength="1" cx="900" cy="510" r="22" class="draw pulse" stroke-width="1.6" style="--d:1.7s; --dur:1s"/>
+        <text x="900" y="515" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" text-anchor="middle" class="fade" style="--d:2.4s">A</text>
+      </g>
+    </g>
+
+    <!-- SCROLL-GROWN construction lines — extend as user scrolls the hero -->
+    <g class="grow ink" fill="none" stroke="currentColor" stroke-linecap="round">
+      <line class="grow-line" pathLength="1" x1="60"  y1="730" x2="1340" y2="730" stroke-width="1.3"/>
+      <line class="grow-line" pathLength="1" x1="640" y1="730" x2="640"  y2="40"  stroke-width="1.1"/>
+      <line class="grow-line" pathLength="1" x1="580" y1="380" x2="880"  y2="200" stroke-width="1"/>
+      <line class="grow-line" pathLength="1" x1="1140" y1="238" x2="900" y2="488" stroke-width="1"/>
+    </g>
+
+    <!-- corner registration ticks -->
+    <g class="ink" fill="none" stroke="currentColor" stroke-linecap="round">
+      <line pathLength="1" x1="60"   y1="60"  x2="100"  y2="60"  class="draw" stroke-width="1.6" style="--d:.2s"/>
+      <line pathLength="1" x1="60"   y1="60"  x2="60"   y2="100" class="draw" stroke-width="1.6" style="--d:.3s"/>
+      <line pathLength="1" x1="1340" y1="700" x2="1300" y2="700" class="draw" stroke-width="1.6" style="--d:2.8s"/>
+      <line pathLength="1" x1="1340" y1="700" x2="1340" y2="660" class="draw" stroke-width="1.6" style="--d:2.9s"/>
+    </g>
+  </svg>
+
+  <div class="wrap inner">
+    <div class="eye">
+      <span class="dot"></span>
+      <span class="eyebrow" data-nl="Indicatieve raming — 02-06-2026 · prijzen onder voorbehoud" data-en="Indicative estimate — 2 Jun 2026 · prices subject to change">Indicatieve raming — 02-06-2026 · prijzen onder voorbehoud</span>
+    </div>
+    <h1 class="hero-title reveal">
+      <span data-nl="Interieur" data-en="Interior" class="light">Interieur</span><em data-nl="verbouwing" data-en=" rebuild">verbouwing</em><span class="alt" data-nl="Interieurverbouwing — Amersfoort" data-en="Interior rebuild — Amersfoort">Interior rebuild — Amersfoort</span>
+    </h1>
+  </div>
+
+  <div class="wrap">
+    <div class="hero-total reveal d2">
+      <div class="big">
+        <span class="cur">€</span><span id="heroBig" class="num" data-excl="55290" data-incl="66900.90">55.290</span>
+      </div>
+      <div class="second">
+        <span class="eyebrow" id="heroBigLab" data-nl="excl. btw" data-en="excl. VAT">excl. btw</span>
+        <span class="num" id="heroSmall" data-excl="66900.90" data-incl="55290">≈ € 66.900,90 incl.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <span data-nl="scroll" data-en="scroll">scroll</span>
+  </div>
+</section>
+
+<!-- ── COMPOSITION / OVERVIEW ─────────────────────────────────────── -->
+<section id="overview" class="overview section" data-key="overview">
+  <div class="wrap overview-grid">
+    <div class="reveal">
+      <span class="eyebrow" data-nl="02 — Samenstelling" data-en="02 — Composition">02 — Samenstelling</span>
+    </div>
+    <div class="reveal d1">
+      <div class="comp" id="compBar" role="group" aria-label="Section composition"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CHAPTERS ──────────────────────────────────────────────────── -->
+<div id="chapters"></div>
+
+<!-- ── MODIFIERS ──────────────────────────────────────────────────── -->
+<section id="modifiers" class="mods section" data-key="modifiers">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:2rem">
+      <span class="eyebrow" data-nl="13 — Aanvullingen" data-en="13 — Additions">13 — Aanvullingen</span>
+    </div>
+    <div class="mod-grid reveal d1" id="modGrid"></div>
+  </div>
+</section>
+
+<!-- ── VAT ────────────────────────────────────────────────────────── -->
+<section id="vat" class="vat-sec section" data-key="vat">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:2rem">
+      <span class="eyebrow" data-nl="14 — Btw" data-en="14 — VAT">14 — Btw</span>
+    </div>
+
+    <div class="vat-grid reveal d1" style="grid-template-columns:1fr">
+      <div class="vat-card c21">
+        <div class="stream"><span class="pct">21%</span><span class="lab" data-nl="Tarief" data-en="Rate">Tarief</span></div>
+        <div class="desc" data-nl="Alle werkzaamheden — één btw-tarief op de hele raming." data-en="All works — a single VAT rate on the entire estimate.">Alle werkzaamheden — één btw-tarief op de hele raming.</div>
+        <div class="calc">
+          <div class="row"><span class="lab" data-nl="Grondslag" data-en="Base">Grondslag</span><span class="num" data-excl="55290" data-incl="55290">€ 55.290</span></div>
+          <div class="row"><span class="lab" data-nl="Btw 21 %" data-en="VAT 21 %">Btw 21 %</span><span class="num" data-excl="11610.90" data-incl="11610.90">€ 11.610,90</span></div>
+          <div class="row incl"><span class="lab" data-nl="Incl. btw" data-en="Incl. VAT">Incl. btw</span><span class="num" data-excl="66900.90" data-incl="66900.90">€ 66.900,90</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vat-total reveal d2">
+      <div class="row"><span class="lab" data-nl="Totaal excl. btw" data-en="Total excl. VAT">Totaal excl. btw</span><span class="num" data-excl="55290" data-incl="55290">€ 55.290</span></div>
+      <div class="row"><span class="lab" data-nl="Totaal btw" data-en="Total VAT">Totaal btw</span><span class="num" data-excl="11610.90" data-incl="11610.90">€ 11.610,90</span></div>
+      <div class="row grand"><span class="lab" data-nl="Totaal incl. btw" data-en="Total incl. VAT">Totaal incl. btw</span><span class="num" data-excl="66900.90" data-incl="66900.90">€ 66.900,90</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── DECISIONS ──────────────────────────────────────────────────── -->
+<section id="decisions" class="dec-sec section" data-key="decisions">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:2rem">
+      <span class="eyebrow" data-nl="15 — Beslissingen" data-en="15 — Decisions">15 — Beslissingen</span>
+    </div>
+    <div class="dec-grid reveal d2" id="decGrid"></div>
+  </div>
+</section>
+
+<!-- ── FINALE (dark) ──────────────────────────────────────────────── -->
+<section id="finale" class="finale section" data-key="finale">
+  <div class="wrap inner">
+    <span class="eye" data-nl="16 — Samenvatting" data-en="16 — In summary">16 — Samenvatting</span>
+
+    <div class="big-total">
+      <span class="cur">€</span><span id="finaleBig" class="num" data-excl="55290" data-incl="66900.90">55.290</span>
+    </div>
+
+    <div class="breakdown">
+      <div><span data-nl="Excl. btw" data-en="Excl. VAT">Excl. btw</span><b class="num" data-excl="55290" data-incl="55290">€ 55.290</b></div>
+      <div><span data-nl="Btw 21 %" data-en="VAT 21 %">Btw 21 %</span><b class="num" data-excl="11610.90" data-incl="11610.90">€ 11.610,90</b></div>
+      <div class="incl"><span data-nl="Incl. btw" data-en="Incl. VAT">Incl. btw</span><b class="num" data-excl="66900.90" data-incl="66900.90">€ 66.900,90</b></div>
+    </div>
+
+    <div class="signoff">
+      <div class="studio">
+        <span data-nl="Cutting Edge — productie / ontwerp" data-en="Cutting Edge — production / design">Cutting Edge — productie / ontwerp</span>
+        <span class="studio-links">
+          <a href="https://cuttingedge.world" target="_blank" rel="noopener">cuttingedge.world</a>
+          <span class="sep">·</span>
+          <a href="mailto:info@cuttingedge.com">info@cuttingedge.com</a>
+        </span>
+        <span class="powered-by">Powered by <a href="https://oopuo.com" target="_blank" rel="noopener">OOPUO</a></span>
+      </div>
+      <a href="#cover" class="back" data-nl="↑ naar boven" data-en="↑ back to top">↑ naar boven</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap grid">
+    <div>
+      <p data-nl="Alle bedragen in euro. Het 9 %-tarief geldt voor schilder- en stucwerk op woningen ouder dan 2 jaar (zie beslissing 1). De 50/50 kostenverdeling tussen de eigenaren is een privé-afspraak en staat niet in deze presentatie. Aan deze raming kunnen geen rechten worden ontleend." data-en="All amounts in euros. The 9 % rate applies to painting and plastering on homes older than 2 years (see decision 1). The 50/50 cost split between the owners is a private matter and not included in this presentation. No rights may be derived from this estimate.">Alle bedragen in euro. Het 9 %-tarief geldt voor schilder- en stucwerk op woningen ouder dan 2 jaar (zie beslissing 1). De 50/50 kostenverdeling tussen de eigenaren is een privé-afspraak en staat niet in deze presentatie. Aan deze raming kunnen geen rechten worden ontleend.</p>
+      <p>Cutting Edge · <a href="https://cuttingedge.world" target="_blank" rel="noopener">cuttingedge.world</a> · <a href="mailto:info@cuttingedge.com">info@cuttingedge.com</a></p>
+    </div>
+    <div class="foot-right">
+      <span data-nl="© 2026 — voor Mahdi" data-en="© 2026 — for Mahdi">© 2026 — voor Mahdi</span>
+    </div>
+  </div>
+</footer>
+
+<!-- click-to-zoom lightbox for mood-tile images -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Sluiten / Close">×</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   ZONE ICONS — monochrome line SVGs per zone. Used in chapter header
+   instead of the section number. Inherit stroke color from --hue via
+   .ch-num { color: var(--hue) }. 32×32 viewBox, stroke-width handled in CSS.
+   ═══════════════════════════════════════════════════════════════════════ */
+const ZONE_ICONS = {
+  /* Zone 1 — Woonkamer & keuken : sofa + floor lamp */
+  zone1: '<svg viewBox="0 0 40 40"><path d="M6 26v-2a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v2"/><path d="M4 26h20v6H4z"/><path d="M7 32v3M21 32v3"/><path d="M30 8v18M27 26h6"/><circle cx="30" cy="6" r="2"/></svg>',
+  /* Zone 2 — Hal & maatwerk : interior door + handle */
+  zone2: '<svg viewBox="0 0 40 40"><path d="M12 4h16v32H12z"/><path d="M8 36h24"/><circle cx="24" cy="20" r="1.2" fill="currentColor" stroke="none"/></svg>',
+  /* Zone 3 — Trappenhuis : ascending stair profile + handrail */
+  zone3: '<svg viewBox="0 0 40 40"><path d="M5 34h6v-6h6v-6h6v-6h6v-6h6"/><path d="M5 36L33 8" opacity=".55"/></svg>',
+  /* Zone 4 — Sanitair & natte ruimtes : tap with falling drop */
+  zone4: '<svg viewBox="0 0 40 40"><path d="M12 10h8v6M20 13h6a2 2 0 0 1 2 2v3"/><path d="M28 18l-2 4M28 18l2 4M26 22h4"/><path d="M20 24c-2 3-3 5-3 7a3 3 0 1 0 6 0c0-2-1-4-3-7z" transform="translate(0 2)"/></svg>',
+  /* Zone 5 — Bovenverdiepingen & opslag : stacked storage boxes */
+  zone5: '<svg viewBox="0 0 40 40"><path d="M6 20h28v14H6zM6 6h28v14H6z"/><path d="M20 6v14M20 20v14"/><path d="M14 13h12M14 27h12" opacity=".55"/></svg>',
+  /* Zone 6 — Algemeen & huisbreed : simple gable house */
+  zone6: '<svg viewBox="0 0 40 40"><path d="M5 20L20 6l15 14v14H5z"/><path d="M16 34v-8h8v8"/></svg>'
+};
+
+/* ═══════════════════════════════════════════════════════════════════════
+   DATA — single source. Verified against Raming Amersfoort Mahdi.xlsx
+   Reconciles to €55.290 excl. / €66.900,90 incl. — 6 zones, 14 items, all 21%.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+const DATA = {
+  meta:{
+    project:{nl:'Interieurverbouwing', en:'Interior rebuild'},
+    place:'Amersfoort',
+    client:'Mahdi',
+    date:'02-06-2026',
+    projectnr:3,
+    tagline:{nl:'Indicatieve raming — prijzen onder voorbehoud', en:'Indicative estimate — prices subject to change'},
+    studio:'Cutting Edge Production / Design',
+    email:'info@cuttingedge.world',
+    web:'cuttingedge.world',
+  },
+
+  sections:[
+    /* 1 ─ Zone 1 · Woonkamer & keuken */
+    { no:1, key:'zone1', hue:'var(--hue-3)', vat:0.21,
+      title:{nl:'Woonkamer & keuken', en:'Living & kitchen'},
+      ctx:{nl:'Het hart van de begane grond — koven, een verborgen tv, lichtpanelen, een verlaagd keukenplafond, en de doorbraak naar de eetkamer.',
+           en:'The heart of the ground floor — coving, a hidden TV, light panels, a lowered kitchen ceiling, and the dining-room wall opening.'},
+      mood:[
+        {img:'img/portal1.jpg',           cap:{nl:'De wand die straks niet meer dragend hoeft te zijn.', en:'The wall that no longer needs to carry the load.'}},
+        {img:'img/wall-panel-mahdi.jpg',  cap:{nl:'Woonkamerhoek — LED-wandpanelen.', en:'Living-room corner — LED wall panels.'}},
+        {img:'img/wall-panel-mahdi2.jpg', cap:{nl:'Woonkamerhoek — andere hoek.', en:'Living-room corner — alternate angle.'}}
+      ],
+      items:[
+        { no:'1.1', label:{nl:'BG koven decoratief (excl. LED) + 1e verd. lobby koof + doorbraak dining incl. LED', en:'GF decorative coving (excl. LED) + 1st-floor lobby cove + dining opening incl. LED'},
+          qty:1, unit:'post', total:3500, vat:0.21,
+          note:{nl:'BG woonkamer/keuken koven decoratief; 22 strm 1e verd. lobby koof + LED; 28 str dining incl. LED; invoeren-afwerking.',
+                en:'GF living/kitchen decorative coving; 22 strm 1st-floor lobby cove + LED; 28 str dining incl. LED; insertion finish.'} },
+        { no:'1.2 — 1.5', label:{nl:'Woonkamer-hoek paneel + tv-lift + keuken verlaagd plafond + eetkamer wandunit + portal-afwerking', en:'Living-room corner panel + TV-lift + lowered kitchen ceiling + dining wall-unit + portal finish'},
+          qty:1, unit:'post', total:6800, vat:0.21,
+          tag:{nl:'tv-toestel: klant', en:'TV set: client-supplied'},
+          note:{nl:'Verticaal paneel 1×2 m × 5 m hoog incl. LED; tv-lift kast (tv door klant geleverd); keuken verlaagd plafond −10 cm + spots + ventilatie; eetkamer wandunit met indirecte verlichting; afwerking keuken staal-portal in marmer-beton-ciré (kolommen + balk).',
+                en:'Vertical panel 1×2 m × 5 m incl. LED; TV-lift cabinet (TV supplied by client); kitchen lowered ceiling −10 cm + spots + extraction; dining wall-unit with indirect lighting; kitchen steel-portal finish in marble-béton-ciré (columns + beam).'} },
+        { no:'1.6', label:{nl:'Doorbraak eetkamer 3000×2200 mm — IPE 200 + kokers 80×80, 60 min brandwerend', en:'Dining opening 3000×2200 mm — IPE 200 + 80×80 hollow sections, 60-min fire-rated'},
+          qty:1, unit:'post', total:4500, vat:0.21,
+          note:{nl:'Optie portal + doorbraak in dragende wand naar logies-ruimte; incl. constructeur-berekening en aftimmer Rhino vlam-werend.',
+                en:'Portal + opening in load-bearing wall to lodge area; incl. structural calc and Rhino fire-rated cladding.'},
+          confirm:{nl:'Constructie + omgevingsvergunning bevestigd?',
+                   en:'Structural + permit confirmed?'} }
+      ]
+    },
+    /* 2 ─ Zone 2 · Hal & maatwerk */
+    { no:2, key:'zone2', hue:'var(--hue-6)', vat:0.21,
+      title:{nl:'Hal & maatwerk', en:'Hall & joinery'},
+      ctx:{nl:'De ingang en de kelderberging — garderobekast, spiegel, vloerkast met planken en deur.',
+           en:'The entry and basement storage — wardrobe, mirror, floor cabinet with shelves and door.'},
+      mood:[],
+      items:[
+        { no:'2.1 — 2.2', label:{nl:'Ingang hal — garderobekast, spiegel, kapstok + kelder-vloerkast (deur + planken)', en:'Entry hall — wardrobe, mirror, coat-rail + basement floor-cabinet (door + shelves)'},
+          qty:1, unit:'post', total:5120, vat:0.21,
+          note:{nl:'Maken & installeren van het volledige inkom-maatwerk en de kelderberging-toegang.',
+                en:'Make & install the full entry joinery and basement-storage access.'} }
+      ]
+    },
+    /* 3 ─ Zone 3 · Trappenhuis */
+    { no:3, key:'zone3', hue:'var(--hue-5)', vat:0.21,
+      title:{nl:'Trappenhuis', en:'Staircase'},
+      ctx:{nl:'Balustrade in walnoot fineer met LED-onderverlichting, en het lange pendelarmatuur over de verdiepingen.',
+           en:'Walnut-veneer balustrade with LED underlighting, and the long stairwell pendant.'},
+      mood:[
+        {img:'img/stairs.jpg',     cap:{nl:'De trap — walnoot fineer.', en:'The staircase — walnut veneer.'}},
+        {img:'img/stairs2.jpg',    cap:{nl:'Vanaf de overloop.',         en:'From the landing.'}},
+        {img:'img/balustrade.jpg', cap:{nl:'Balustrade — onderkant rail glimt warm.', en:'Balustrade — underside of the rail glows warm.'}}
+      ],
+      items:[
+        { no:'3.1 — 3.2', label:{nl:'Balustrade + 5 walnoot-panelen + LED-onderkant + voeding voor pendel', en:'Balustrade + 5 walnut panels + LED-underside + power for pendant'},
+          qty:1, unit:'post', total:5900, vat:0.21,
+          tag:{nl:'pendelarmatuur: klant', en:'pendant fixture: client'},
+          note:{nl:'5 panelen 500×30 mm walnoot fineer met LED-onderkant in vrezen; bevestigingsmateriaal, eindstukken 500×500×5. Lange pendel vanaf 3e verdieping — inkoop via klant; electra-voeding vanaf de LED-driver wordt geleverd.',
+                en:'5 walnut-veneer panels 500×30 mm with milled LED-underside; mounting hardware, end-pieces 500×500×5. Long pendant from 3rd floor — sourced by client; power-feed from LED driver is included.'} }
+      ]
+    },
+    /* 4 ─ Zone 4 · Sanitair & natte ruimtes */
+    { no:4, key:'zone4', hue:'var(--hue-7)', vat:0.21,
+      title:{nl:'Sanitair & natte ruimtes', en:'Sanitary ware & wet rooms'},
+      ctx:{nl:'Drie ruimtes — een compacte achter-kamer beneden, een volle eerste verdieping met ventilatie-plafond, en de gasten-badkamer op de tweede.',
+           en:'Three rooms — a compact back-room downstairs, a full 1st floor with ventilation ceiling, and the guest bathroom on the 2nd.'},
+      banner:{nl:'Tegels zitten niet in deze raming — apart te budgetteren.',
+              en:'Tiles are not included in this estimate — to be budgeted separately.'},
+      mood:[
+        {img:'img/bathroom5.jpg', cap:{nl:'BG — wc + douche.',                 en:'GF — wc + shower.'}},
+        {img:'img/bathroom2.jpg', cap:{nl:'1e verd. — badkamer + ventilatie.', en:'1st floor — bathroom + ventilation.'}},
+        {img:'img/bathroom3.jpg', cap:{nl:'2e verd. — gasten-badkamer.',       en:'2nd floor — guest bathroom.'}}
+      ],
+      items:[
+        { no:'4.1 — 4.2', label:{nl:'BG wc + douche + basin + kraan (type in overleg)', en:'GF wc + shower + basin + tap (type TBD)'},
+          qty:1, unit:'post', total:1600, vat:0.21,
+          note:{nl:'Twee wc-/douche-units in de achter-kamer + hoek-basin in gang. Afvoer-kruising en basin/kraan-type in overleg. Tegels niet inbegrepen.',
+                en:'Two wc/shower units in the back room + corner basin in hallway. Drain crossing and basin/tap type TBD. Tiles not included.'} },
+        { no:'4.3', label:{nl:'1e verd. badkamer + ventilatie-plafond + watervast stuc', en:'1st-floor bathroom + ventilation ceiling + waterproof plaster'},
+          qty:1, unit:'post', total:6300, vat:0.21,
+          note:{nl:'Plafond-concept met kanalen + ventilatie-afzuig; verlaagd gips watervast met LED-spots; stucen en schilderen muur t.b.v. afzuig-unit.',
+                en:'Ceiling concept with ducts + extraction; lowered plaster (waterproof) with LED spots; plaster + paint wall for extraction unit.'} },
+        { no:'4.4', label:{nl:'2e verd. gasten-badkamer — 2× mat-glas deuren + washbasin + handdoekkast', en:'2nd-floor guest bathroom — 2× frosted-glass doors + washbasin + linen cabinet'},
+          qty:1, unit:'post', total:5400, vat:0.21,
+          note:{nl:'2× mat-glas deuren (douche + wc), washbasin, handdoekkast met spots, verlaagd plafond met 2+2 spots (wc + douche) + ventilatie.',
+                en:'2× frosted-glass doors (shower + wc), washbasin, linen cabinet with spots, lowered ceiling with 2+2 spots (wc + shower) + extraction.'} }
+      ]
+    },
+    /* 5 ─ Zone 5 · Bovenverdiepingen & opslag */
+    { no:5, key:'zone5', hue:'var(--hue-1)', vat:0.21,
+      title:{nl:'Bovenverdiepingen & opslag', en:'Upper floors & storage'},
+      ctx:{nl:'De stille kant van het project — wasmachine-ruimte boven en de logeerkamer met hoge berging + geluidwerende wand.',
+           en:'The quiet side of the project — washing-machine room upstairs and the lodge with high storage + sound-attenuated wall.'},
+      mood:[],
+      items:[
+        { no:'5.1', label:{nl:'1e verd. wasmachine-verplaatsing naar bergruimte naast badkamer', en:'1st-floor washing-machine relocation to storage next to bathroom'},
+          qty:1, unit:'post', total:1100, vat:0.21,
+          note:{nl:'Incl. afvoer + koud water + tegelwerk-arbeid (tegels via klant of in overleg). Drain en electra worden versleept.',
+                en:'Incl. drain + cold water + tile-laying labour (tiles via client or TBD). Drain and electrical rerouted.'} },
+        { no:'5.2 — 5.4', label:{nl:'2e verd. logeerkamer — hoge berging 2.70×2.10 + geluidwerende wand + lage kasten + vaste 2e wc', en:'2nd-floor lodge — high storage 2.70×2.10 + sound-attenuated wall + low cabinets + fixed 2nd wc'},
+          qty:1, unit:'post', total:4500, vat:0.21,
+          note:{nl:'Geluidsisolatie op de wand achter wc/douche tegen overlast. Optie: lange wand met lage kasten als dressoir + vaste 2e wc.',
+                en:'Sound insulation on wall behind wc/shower to reduce noise. Option: long wall with low cabinets as dresser + fixed 2nd wc.'} }
+      ]
+    },
+    /* 6 ─ Zone 6 · Algemeen & huisbreed */
+    { no:6, key:'zone6', hue:'var(--hue-9)', vat:0.21,
+      title:{nl:'Algemeen & huisbreed', en:'General & whole-home'},
+      ctx:{nl:'Voorbereiding, schilderwerk, installaties en logistiek — het werk dat dwars door alle ruimtes loopt.',
+           en:'Prep, painting, MEP and logistics — the work that runs through every room.'},
+      mood:[{img:'img/finishes.jpg', cap:{nl:'Marmer-beton sierpleister + schilderwerk.', en:'Marble-concrete plaster + paintwork.'}}],
+      items:[
+        { no:'6.1', label:{nl:'Voorbereiding — inmeten interieur + electra + loodgieter', en:'Prep — interior survey + electrical + plumbing'},
+          qty:1, unit:'post', total:950, vat:0.21,
+          note:{nl:'Op-tekening inmeten met partners voor electra en loodgieter; voorbereiding van de bouwwerkzaamheden.',
+                en:'On-drawings survey with electrical and plumbing partners; prep for construction.'} },
+        { no:'6.2', label:{nl:'Schilderen wanden + deel plafonds + LED-koven + traphuis + 1e verd. bk watervast', en:'Painting walls + part of ceilings + LED-coves + stairwell + 1st-floor bath waterproof'},
+          qty:1, unit:'post', total:4870, vat:0.21,
+          note:{nl:'Diverse wanden + deel plafonds + LED-koven + traphuis ntb + 1e verd. badkamer plafond watervaste verf.',
+                en:'Various walls + part of ceilings + LED-coves + stairwell TBD + 1st-floor bathroom ceiling waterproof paint.'} },
+        { no:'6.3', label:{nl:'Electra + loodgieter + ventilatie-afzuigmotor (na survey ter plaatse)', en:'Electrical + plumbing + extraction motor (after on-site survey)'},
+          qty:1, unit:'post', total:3700, vat:0.21,
+          note:{nl:'Eén gecoördineerde installatiepost; afzuigmotor-type en voeding-route pas na survey ter plaatse.',
+                en:'One coordinated MEP item; extraction motor type and supply route confirmed after on-site survey.'} },
+        { no:'6.4', label:{nl:'Transport + km onvoorzien + afvoercontainer + opruimen', en:'Transport + km contingency + waste container + cleanup'},
+          qty:1, unit:'post', total:1050, vat:0.21,
+          note:{nl:'Heen-en-weer, afvoercontainer, opruimen, kilometers + de kleine dingen.',
+                en:'Back-and-forth, waste container, cleanup, mileage + the little things.'} }
+      ]
+    }
+  ],
+
+  modifiers:[],
+
+  vat:{
+    base9:0, vat9:0, incl9:0,
+    base21:55290, vat21:11610.90, incl21:66900.90,
+    totalExcl:55290, totalVat:11610.90, totalIncl:66900.90,
+    naive:66900.90, saving:0
+  },
+
+  decisions:[
+    { no:1, item:{nl:'Doorbraak eetkamer — dragend + omgevingsvergunning bevestigd?', en:'Dining wall opening — load-bearing + building permit confirmed?'},
+      status:'todecide', owner:'expert', impact:'med', xref:{key:'zone1', nl:'§ 1', en:'§1'},
+      note:{nl:'IPE 200 + kokers 80×80 + 60 min brandwerend aftimmeren — beïnvloedt staaltype, kosten en doorlooptijd.',
+            en:'IPE 200 + 80×80 hollow sections + 60-min fire-rated cladding — affects steel type, cost and lead time.'} },
+    { no:2, item:{nl:'Sanitair + tegels (3 badkamers) — wie levert, raming?', en:'Sanitary ware + tiles (3 bathrooms) — who supplies, estimate?'},
+      status:'todecide', owner:'client', impact:'high', xref:{key:'zone4', nl:'§ 4', en:'§4'},
+      note:{nl:'Tegels en sanitair zitten niet in deze raming. Apart te budgetteren door de klant.',
+            en:'Tiles and sanitary ware are not in this estimate. To be budgeted separately by the client.'} },
+    { no:3, item:{nl:'Bestaande trap behouden of nieuwe constructie?', en:'Keep existing staircase or build new?'},
+      status:'todecide', owner:'client', impact:'med', xref:{key:'zone3', nl:'§ 3', en:'§3'},
+      note:{nl:'De balustrade-post is exclusief de constructieve trap. Klant beslist of de bestaande blijft of vervangen wordt.',
+            en:'The balustrade item excludes the structural staircase. The client decides existing-or-new.'} },
+    { no:4, item:{nl:'Trapgat-pendelarmatuur — inkoop via klant', en:'Stairwell pendant — sourced by client'},
+      status:'assumed', owner:'client', impact:'low', xref:{key:'zone3', nl:'§ 3', en:'§3'},
+      note:{nl:'Lange pendel vanaf 3e verdieping — inkoop via klant. Electra-voeding vanaf de LED-driver wordt door ons aangelegd.',
+            en:'Long pendant from 3rd floor — sourced by client. Power-feed from the LED driver is run by us.'} },
+    { no:5, item:{nl:'Afzuigmotor & ventilatie-route — pas vast na survey ter plaatse', en:'Extraction motor & ventilation route — confirmed only after on-site survey'},
+      status:'assumed', owner:'builder', impact:'low', xref:{key:'zone6', nl:'§ 6', en:'§6'},
+      note:{nl:'Type en kanaal-route worden bevestigd na survey; voeding-optie wordt opgenomen. Keuken-verlaging is 10 cm — krap voor een echt kanaal, dus semi-gekanaliseerd of recirculatie.',
+            en:'Type and duct route are confirmed after survey; supply option included. Kitchen drop is 10 cm — tight for a true duct, so semi-ducted or recirculation.'} }
+  ]
+};
+
+/* ═══════════════════════════════════════════════════════════════════════
+   STATE — kept in memory only (no localStorage; fails in this sandbox).
+   ═══════════════════════════════════════════════════════════════════════ */
+const state = { lang:'nl', vat:'excl' };
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ═══════════════════════════════════════════════════════════════════════
+   COMPUTE + RECONCILE — verify §52,005.60 / §62,546.14 at boot.
+   ═══════════════════════════════════════════════════════════════════════ */
+function reconcile(){
+  let sumWorks = 0;
+  DATA.sections.forEach(s => {
+    s.subtotal = s.items.reduce((a,i)=>a+i.total, 0);
+    s.incl = +(s.subtotal * (1 + s.vat)).toFixed(2);
+    sumWorks += s.subtotal;
+  });
+  const totalExcl = +sumWorks.toFixed(2);
+  const totalVat  = +(totalExcl * 0.21).toFixed(2);
+  const totalIncl = +(totalExcl + totalVat).toFixed(2);
+
+  const eq = (a,b) => Math.abs(a-b) < 0.011;
+  const ok =
+    eq(sumWorks, 55290) &&
+    eq(totalExcl, 55290) &&
+    eq(totalVat, 11610.90) &&
+    eq(totalIncl, 66900.90);
+
+  if (!ok) {
+    console.error('[reconcile] MISMATCH', {sumWorks, totalExcl, totalVat, totalIncl});
+  } else {
+    console.log('%c[reconcile] OK', 'color:#5f7d52;font-weight:bold',
+      `works €${sumWorks} (21% flat) = excl €${totalExcl}; btw €${totalVat}; incl €${totalIncl}`);
+  }
+  return ok;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   FORMATTERS — locale + currency. 0 decimals when integer, 2 otherwise.
+   ═══════════════════════════════════════════════════════════════════════ */
+function fmtMoney(v){
+  const locale = state.lang === 'nl' ? 'nl-NL' : 'en-US';
+  const dec = Number.isInteger(v) ? 0 : 2;
+  return new Intl.NumberFormat(locale, {
+    style:'currency', currency:'EUR',
+    minimumFractionDigits:dec, maximumFractionDigits:dec
+  }).format(v);
+}
+function fmtPct(v){
+  const locale = state.lang === 'nl' ? 'nl-NL' : 'en-US';
+  return new Intl.NumberFormat(locale, {style:'percent', maximumFractionDigits:1}).format(v);
+}
+function fmtPlain(v){
+  const locale = state.lang === 'nl' ? 'nl-NL' : 'en-US';
+  const dec = Number.isInteger(v) ? 0 : 2;
+  return new Intl.NumberFormat(locale, {minimumFractionDigits:dec, maximumFractionDigits:dec}).format(v);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   In-place updaters — never re-render. The single most important rule.
+   updateFigures: every .num → re-read data-excl/data-incl per state.
+   updateText:   every [data-nl|data-en] → swap by state.lang (alt: invert)
+   ═══════════════════════════════════════════════════════════════════════ */
+function updateFigures(){
+  document.querySelectorAll('.num').forEach(el => {
+    const v = parseFloat(el.dataset[state.vat] ?? el.dataset.excl);
+    if (Number.isNaN(v)) return;
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    if (el.id === 'heroBig' || el.id === 'finaleBig') {
+      el.textContent = fmtMoney(v).replace(/^[^\d-]+/,'').trim();
+    } else if (el.classList.contains('plain')) {
+      el.textContent = prefix + fmtPlain(v) + suffix;
+    } else if (el.classList.contains('pct')) {
+      el.textContent = prefix + fmtPct(v) + suffix;
+    } else {
+      el.textContent = prefix + fmtMoney(v) + suffix;
+    }
+  });
+}
+function updateText(){
+  const lang = state.lang;
+  const other = lang === 'nl' ? 'en' : 'nl';
+  document.querySelectorAll('[data-nl],[data-en]').forEach(el => {
+    if (el.children.length && !el.dataset.nl) return; // skip wrapper nodes that only have alt children
+    const which = el.classList.contains('alt') ? other : lang;
+    const v = el.dataset[which];
+    if (v !== undefined) el.textContent = v;
+  });
+  document.documentElement.lang = lang;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RENDER — once at boot. After this we only update in place.
+   ═══════════════════════════════════════════════════════════════════════ */
+function tagMoneyAttrs(amt, vatRate){
+  // data-excl is exact amount, data-incl is amt × (1 + vatRate)
+  const incl = +(amt * (1 + vatRate)).toFixed(2);
+  return `data-excl="${amt}" data-incl="${incl}"`;
+}
+function langSpan(obj, alt=false, cls=''){
+  return `<span ${alt?'class="alt '+cls+'"':cls?'class="'+cls+'"':''} data-nl="${escapeAttr(obj.nl)}" data-en="${escapeAttr(obj.en)}">${escapeText(obj[state.lang])}</span>`;
+}
+function escapeAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function escapeText(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+function renderCompositionBar(){
+  const totalWorks = DATA.sections.reduce((a,s)=>a+s.subtotal, 0);
+  const bar = document.getElementById('compBar');
+  bar.innerHTML = DATA.sections.map(s => {
+    const pct = (s.subtotal / totalWorks * 100);
+    const narrow = pct < 4;
+    return `<button class="seg-sec" style="--seg-c:${s.hue}; flex:${s.subtotal} 1 0" data-jump="${s.key}" ${narrow?'data-narrow':''} aria-label="${escapeAttr(s.title.nl)} — €${s.subtotal}">
+      <span class="lbl">${s.no}</span>
+      <span class="tip">
+        <b>${s.no} · <span data-nl="${escapeAttr(s.title.nl)}" data-en="${escapeAttr(s.title.en)}">${escapeText(s.title[state.lang])}</span></b>
+        <span class="num" ${tagMoneyAttrs(s.subtotal, s.vat)}>${fmtMoney(s.subtotal)}</span> · ${pct.toFixed(1)}%
+      </span>
+    </button>`;
+  }).join('');
+}
+function renderLegend(){
+  const totalWorks = DATA.sections.reduce((a,s)=>a+s.subtotal, 0);
+  document.getElementById('legend').innerHTML = DATA.sections.map(s => {
+    const pct = (s.subtotal / totalWorks * 100);
+    return `<a href="#${s.key}" data-jump="${s.key}" style="--c:${s.hue}">
+      <span class="chip"></span>
+      <span class="ttl">${s.no}. <span data-nl="${escapeAttr(s.title.nl)}" data-en="${escapeAttr(s.title.en)}">${escapeText(s.title[state.lang])}</span>
+        <span class="alt" data-nl="${escapeAttr(s.title.nl)}" data-en="${escapeAttr(s.title.en)}">${escapeText(s.title.en)}</span>
+      </span>
+      <span class="pct">${pct.toFixed(1)}%</span>
+      <span class="sub num" ${tagMoneyAttrs(s.subtotal, s.vat)}>${fmtMoney(s.subtotal)}</span>
+    </a>`;
+  }).join('');
+}
+function renderBuildup(){
+  const works = DATA.sections.reduce((a,s)=>a+s.subtotal, 0);
+  const cont = DATA.modifiers[0].total;
+  const design = DATA.modifiers[1].total;
+  const chips = [
+    {lab:{nl:'Werk', en:'Works'}, val:works, vatRate:0.21}, // mixed; we just store excl
+    {op:'+'},
+    {lab:{nl:'Onvoorzien', en:'Contingency'}, val:cont, vatRate:0.21},
+    {op:'+'},
+    {lab:{nl:'Ontwerp', en:'Design'}, val:design, vatRate:0.21},
+    {op:'='},
+    {lab:{nl:'Excl. btw', en:'Excl. VAT'}, val:DATA.vat.totalExcl, total:true},
+    {op:'+'},
+    {lab:{nl:'Btw 9 + 21 %', en:'VAT 9 + 21 %'}, val:DATA.vat.totalVat, total:true},
+    {op:'='},
+    {lab:{nl:'Incl. btw', en:'Incl. VAT'}, val:DATA.vat.totalIncl, final:true}
+  ];
+  document.getElementById('buildup').innerHTML = chips.map(c => {
+    if (c.op) return `<span class="bop" aria-hidden="true">${c.op}</span>`;
+    const cls = c.final ? 'bchip final' : 'bchip';
+    // for build-up, excl = the stored amount; incl reflects VAT mode flip for the works/cont/design only
+    let excl = c.val, incl = c.val;
+    if (c.total === undefined && !c.final){
+      incl = +(c.val * 1.21).toFixed(2); // works chunks computed at the prevalent 21%
+    } else if (c.final){
+      // Final shows the same incl number regardless of toggle (it's the incl figure)
+      excl = DATA.vat.totalIncl; incl = DATA.vat.totalIncl;
+    } else if (c.lab.nl === 'Excl. btw') {
+      excl = DATA.vat.totalExcl; incl = DATA.vat.totalExcl;
+    } else if (c.lab.nl.startsWith('Btw')) {
+      excl = DATA.vat.totalVat; incl = DATA.vat.totalVat;
+    }
+    return `<span class="${cls}">
+      <span class="lab" data-nl="${escapeAttr(c.lab.nl)}" data-en="${escapeAttr(c.lab.en)}">${escapeText(c.lab[state.lang])}</span>
+      <span class="val num" data-excl="${excl}" data-incl="${incl}">${fmtMoney(excl)}</span>
+    </span>`;
+  }).join('');
+}
+function renderModifiers(){
+  document.getElementById('modGrid').innerHTML = DATA.modifiers.map(m => `
+    <div class="mod-card">
+      <h3 class="name" data-nl="${escapeAttr(m.tag.nl)}" data-en="${escapeAttr(m.tag.en)}">${escapeText(m.tag[state.lang])}</h3>
+      <div class="amt"><span class="num" ${tagMoneyAttrs(m.total, m.vat)}>${fmtMoney(m.total)}</span><span class="vat">btw ${(m.vat*100).toFixed(0)} %</span></div>
+      <p class="note" data-nl="${escapeAttr(m.note.nl)}" data-en="${escapeAttr(m.note.en)}">${escapeText(m.note[state.lang])}</p>
+    </div>
+  `).join('');
+}
+
+function renderChapters(){
+  document.getElementById('chapters').innerHTML = DATA.sections.map((s, sidx) => {
+    /* Only render mood tiles that have a real image — drop captionless / placeholder tiles. */
+    const tilesWithImg = (s.mood || []).filter(m => m.img);
+    const hasMood = tilesWithImg.length > 0;
+    const moodCount = tilesWithImg.length;
+    const moodsHTML = hasMood ? tilesWithImg.map((m,i) => {
+      const tileCls = moodCount >= 3 ? 'mood-tile compact' : `mood-tile${i===1?' short':''}`;
+      const altTxt = m.cap ? escapeAttr(m.cap.nl) : '';
+      return `
+      <div class="${tileCls}" style="--hue:${s.hue}">
+        <img class="mood-img" src="${m.img}" alt="${altTxt}" loading="lazy">
+      </div>`;
+    }).join('') : '';
+    const moodColCls = moodCount >= 3 ? 'moodcol many' : 'moodcol';
+
+    const linesHTML = renderLines(s);
+    const bannerHTML = s.banner ? `<div class="ch-banner" data-nl="${escapeAttr(s.banner.nl)}" data-en="${escapeAttr(s.banner.en)}">${escapeText(s.banner[state.lang])}</div>` : '';
+
+    return `
+    <section id="${s.key}" class="chapter section${hasMood ? '' : ' no-mood'}" data-key="${s.key}" style="--hue:${s.hue}">
+      <div class="wrap">
+        <div class="grid">
+          ${hasMood ? `<aside class="${moodColCls}">${moodsHTML}</aside>` : ''}
+          <div class="ch-body reveal">
+            <div class="ch-head">
+              <span class="ch-num" aria-hidden="true">${ZONE_ICONS[s.key] || ''}</span>
+              <h2 class="ch-title" data-nl="${escapeAttr(s.title.nl)}" data-en="${escapeAttr(s.title.en)}">${escapeText(s.title[state.lang])}</h2>
+              <div class="ch-sub">
+                <span class="num" ${tagMoneyAttrs(s.subtotal, s.vat)}>${fmtMoney(s.subtotal)}</span>
+                <span class="rate">btw ${(s.vat*100).toFixed(0)} %</span>
+              </div>
+            </div>
+            ${bannerHTML}
+            <div class="lines">${linesHTML}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    `;
+  }).join('');
+}
+
+function renderLines(s){
+  return s.items.map(it => renderLineRow(it, s)).join('');
+}
+
+function renderLineRow(it, s){
+  const lineId = 'li-' + it.no;
+
+  let detail = `<div class="li-rationale" data-nl="${escapeAttr(it.note.nl)}" data-en="${escapeAttr(it.note.en)}">${escapeText(it.note[state.lang])}</div>`;
+  if (it.qty && it.unitPrice) {
+    detail += `<div class="li-qty"><span class="num plain" data-excl="${it.qty}" data-incl="${it.qty}">${fmtPlain(it.qty)}</span> ${escapeText(it.unit)} × <span class="num plain" data-excl="${it.unitPrice}" data-incl="${it.unitPrice}">${fmtMoney(it.unitPrice)}</span></div>`;
+  }
+  if (it.confirm) {
+    detail += `<div class="li-confirm">
+      <span class="q">?</span>
+      <span class="text" data-nl="${escapeAttr(it.confirm.nl)}" data-en="${escapeAttr(it.confirm.en)}">${escapeText(it.confirm[state.lang])}</span>
+    </div>`;
+  }
+  if (it.tag) {
+    detail += `<div class="li-tag" data-nl="${escapeAttr(it.tag.nl)}" data-en="${escapeAttr(it.tag.en)}">${escapeText(it.tag[state.lang])}</div>`;
+  }
+  if (it.xref) {
+    detail += `<a class="li-xref" data-jump="${it.xref.key}" data-nl="${escapeAttr(it.xref.nl)}" data-en="${escapeAttr(it.xref.en)}">${escapeText(it.xref[state.lang])}</a>`;
+  }
+
+  return `<div class="li" id="${lineId}">
+    <button class="li-row" aria-expanded="false" aria-controls="${lineId}-d">
+      <span class="li-no">${String(it.no).padStart(2,'0')}</span>
+      <span class="li-desc" data-nl="${escapeAttr(it.label.nl)}" data-en="${escapeAttr(it.label.en)}">${escapeText(it.label[state.lang])}</span>
+      <span class="li-amt num" ${tagMoneyAttrs(it.total, it.vat)}>${fmtMoney(it.total)}</span>
+      <span class="li-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="li-detail" id="${lineId}-d"><div class="li-detail-inner">${detail}</div></div>
+  </div>`;
+}
+
+function renderDecisions(){
+  const grid = document.getElementById('decGrid');
+  grid.innerHTML = DATA.decisions.map(d => {
+    const ownerLabel = {nl:{client:'Klant', builder:'Bouwer', expert:'Expert', both:'Beide'}, en:{client:'Client', builder:'Builder', expert:'Expert', both:'Both'}};
+    const impactLabel = {nl:{high:'Hoog', med:'Middel', low:'Laag', none:'Geen'}, en:{high:'High', med:'Medium', low:'Low', none:'None'}};
+    const statusLabel = {nl:{todecide:'Te beslissen', assumed:'Aanname'}, en:{todecide:'To decide', assumed:'Assumed'}};
+    const xrefHTML = d.xref ? `<a class="jumpto" data-jump="${d.xref.key}" data-nl="→ ${escapeAttr(d.xref.nl)}" data-en="→ ${escapeAttr(d.xref.en)}">→ ${escapeText(d.xref[state.lang])}</a>` : '';
+    return `<div class="dec-card" data-status="${d.status}" data-owner="${d.owner}">
+      <span class="stat ${d.status}"><span data-nl="${statusLabel.nl[d.status]}" data-en="${statusLabel.en[d.status]}">${statusLabel[state.lang][d.status]}</span></span>
+      <h3 data-nl="${escapeAttr(d.item.nl)}" data-en="${escapeAttr(d.item.en)}">${escapeText(d.item[state.lang])}</h3>
+      <p class="body" data-nl="${escapeAttr(d.note.nl)}" data-en="${escapeAttr(d.note.en)}">${escapeText(d.note[state.lang])}</p>
+      <div class="foot">
+        <span class="meta"><span data-nl="Eigenaar" data-en="Owner">Eigenaar</span> <b data-nl="${ownerLabel.nl[d.owner]}" data-en="${ownerLabel.en[d.owner]}">${ownerLabel[state.lang][d.owner]}</b></span>
+        <span class="impact ${d.impact}" data-nl="${impactLabel.nl[d.impact]}" data-en="${impactLabel.en[d.impact]}">${impactLabel[state.lang][d.impact]}</span>
+        ${xrefHTML}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* sub-bar: maps section key → title shown in the sticky header sub-bar */
+const beatTitles = (() => {
+  const m = {
+    overview:  {nl:'Samenstelling', en:'Composition'},
+    modifiers: {nl:'Aanvullingen',  en:'Additions'},
+    vat:       {nl:'Btw',           en:'VAT'},
+    decisions: {nl:'Beslissingen',  en:'Decisions'},
+    finale:    {nl:'Samenvatting',  en:'In summary'}
+  };
+  DATA.sections.forEach(s => { m[s.key] = s.title; });
+  return m;
+})();
+
+let activeKey = null;
+let subSwapTimer = null;
+
+function setActiveSection(key){
+  if (key === activeKey) return;
+  activeKey = key;
+  const bar  = document.getElementById('subBar');
+  const name = document.getElementById('subName');
+  const alt  = document.getElementById('subAlt');
+
+  if (key === 'cover' || !beatTitles[key]) {
+    bar.classList.remove('shown');
+    return;
+  }
+  const t = beatTitles[key];
+  bar.classList.add('shown', 'swapping');
+  clearTimeout(subSwapTimer);
+  const swapDelay = reduced ? 0 : 240;
+  subSwapTimer = setTimeout(() => {
+    name.dataset.nl = t.nl; name.dataset.en = t.en;
+    name.textContent = t[state.lang];
+    alt.dataset.nl  = t.nl; alt.dataset.en  = t.en;
+    alt.textContent = t[state.lang === 'nl' ? 'en' : 'nl'];
+    bar.classList.remove('swapping');
+  }, swapDelay);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   INTERACTIONS — delegation everywhere; no re-bind on toggle.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+// Toggle handler: VAT + Language. Both via aria-pressed.
+document.addEventListener('click', e => {
+  const vat = e.target.closest('.seg.vat button');
+  if (vat) {
+    state.vat = vat.dataset.vat;
+    document.querySelectorAll('.seg.vat button').forEach(b => b.setAttribute('aria-pressed', b === vat ? 'true' : 'false'));
+    updateFigures();
+    updateHeroLabel();
+    return;
+  }
+  const lang = e.target.closest('.seg.lang button');
+  if (lang) {
+    state.lang = lang.dataset.lang;
+    document.querySelectorAll('.seg.lang button').forEach(b => b.setAttribute('aria-pressed', b === lang ? 'true' : 'false'));
+    updateText();
+    updateFigures();
+    updateHeroLabel();
+    return;
+  }
+  // Expand/collapse line items
+  const row = e.target.closest('.li-row');
+  if (row) {
+    const li = row.closest('.li');
+    const open = li.classList.toggle('open');
+    row.setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
+  // Smooth jump
+  const jump = e.target.closest('[data-jump]');
+  if (jump) {
+    e.preventDefault();
+    const tgt = document.getElementById(jump.dataset.jump);
+    if (tgt) tgt.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
+    return;
+  }
+  // Decision filters
+  const chip = e.target.closest('.filt-row .chip');
+  if (chip) {
+    const row = chip.closest('.filt-row');
+    row.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+    applyDecisionFilters();
+    return;
+  }
+});
+
+function applyDecisionFilters(){
+  const status = document.querySelector('.filt-row[data-filter="status"] .chip[aria-pressed="true"]').dataset.val;
+  const owner = document.querySelector('.filt-row[data-filter="owner"] .chip[aria-pressed="true"]').dataset.val;
+  document.querySelectorAll('.dec-card').forEach(c => {
+    const okS = status === 'all' || c.dataset.status === status;
+    const okO = owner === 'all' || c.dataset.owner === owner;
+    c.hidden = !(okS && okO);
+  });
+}
+
+function updateHeroLabel(){
+  const lab = document.getElementById('heroBigLab');
+  const small = document.getElementById('heroSmall');
+  if (state.vat === 'excl') { lab.dataset.nl = 'excl. btw'; lab.dataset.en = 'excl. VAT'; }
+  else                      { lab.dataset.nl = 'incl. btw'; lab.dataset.en = 'incl. VAT'; }
+  lab.textContent = lab.dataset[state.lang];
+  const smallVal = parseFloat(small.dataset[state.vat]);
+  const suf = state.vat === 'excl' ? ' incl.' : ' excl.';
+  small.textContent = '≈ ' + fmtMoney(smallVal) + suf;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MOTION ENGINE — progress bar, reveals, dot active, count-up.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+// Scroll progress (rAF-throttled)
+let ticking = false;
+function onScroll(){
+  if (!ticking){
+    requestAnimationFrame(() => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      document.getElementById('progress').style.width = pct + '%';
+      document.getElementById('top').classList.toggle('scrolled', h.scrollTop > 40);
+      ticking = false;
+    });
+    ticking = true;
+  }
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+
+// IntersectionObserver: reveal-in + dot active
+const dotMap = new Map();
+function initObservers(){
+  if (reduced) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    return;
+  }
+
+  const revealOb = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); revealOb.unobserve(en.target); } });
+  }, {threshold:0.12, rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.reveal').forEach(el => revealOb.observe(el));
+
+  /* Active section: trigger zone ~24% from the top — picks up the section whose
+     top edge has crossed under the sub-bar. Fires the blur cross-fade in the sub-bar. */
+  const activeOb = new IntersectionObserver((entries) => {
+    /* Pick the topmost intersecting section to avoid flapping when two are visible */
+    const hit = entries.filter(e => e.isIntersecting)
+                       .sort((a,b) => a.target.getBoundingClientRect().top - b.target.getBoundingClientRect().top)[0];
+    if (hit) setActiveSection(hit.target.dataset.key);
+  }, {rootMargin: `-${44 + 62 + 4}px 0px -65% 0px`, threshold:0});
+  document.querySelectorAll('section[data-key]').forEach(s => activeOb.observe(s));
+
+  // Count-ups: hero on load, finale on enter
+  const countUp = (el, target) => {
+    if (reduced){ el.textContent = fmtMoney(target).replace(/^[^\d-]+/,''); return; }
+    const dur = 1500; const t0 = performance.now();
+    const ease = t => 1 - Math.pow(1-t, 3);
+    const tick = (t) => {
+      const k = Math.min(1, (t-t0)/dur);
+      const v = target * ease(k);
+      el.textContent = fmtMoney(v).replace(/^[^\d-]+/,''); // strip currency symbol (we have a separate .cur)
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  // hero count-up after layout
+  setTimeout(() => {
+    const big = document.getElementById('heroBig');
+    const v = parseFloat(big.dataset[state.vat]);
+    if (!reduced) countUp(big, v);
+  }, 250);
+
+  const finaleOb = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting){
+        const el = document.getElementById('finaleBig');
+        const v = parseFloat(el.dataset[state.vat]);
+        countUp(el, v);
+        finaleOb.disconnect();
+      }
+    });
+  }, {threshold:0.45});
+  finaleOb.observe(document.getElementById('finale'));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   HERO PARALLAX + SCROLL-GROWN LINES
+   Drives a single CSS custom property --cover-p (0..1) that the .cover-art
+   layers + .grow-line stroke-dashoffset key off. rAF-throttled.
+   Also adds .settled to .cover-art once the initial draw-in finishes.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function initCoverParallax(){
+  const cover = document.getElementById('cover');
+  const art = document.querySelector('.cover-art');
+  if (!cover || !art) return;
+  let raf = 0;
+  function update(){
+    raf = 0;
+    const r = cover.getBoundingClientRect();
+    const h = Math.max(1, r.height);
+    const p = Math.max(0, Math.min(1, -r.top / h));
+    document.documentElement.style.setProperty('--cover-p', p.toFixed(4));
+  }
+  function onScroll(){ if (!raf) raf = requestAnimationFrame(update); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+  /* enable the secondary opacity-by-scroll once the initial draw-in finishes */
+  setTimeout(() => art.classList.add('settled'), 3200);
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════
+   LIGHTBOX — click any mood-tile photo to view at ~70% of the viewport.
+   Reuses one overlay element; ESC or any click outside the image closes it.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function initLightbox(){
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  let prevScroll = '';
+  function open(src, alt){
+    lbImg.src = src; lbImg.alt = alt || '';
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    prevScroll = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    if (!lb.classList.contains('open')) return;
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = prevScroll;
+    setTimeout(() => { if (!lb.classList.contains('open')) lbImg.src = ''; }, 350);
+  }
+  document.addEventListener('click', e => {
+    const img = e.target.closest('.mood-img');
+    if (img) { open(img.currentSrc || img.src, img.alt); return; }
+    if (e.target === lb || e.target === lbImg || e.target.closest('.lb-close')) close();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════
+   BOOT
+   ═══════════════════════════════════════════════════════════════════════ */
+reconcile();
+renderCompositionBar();
+renderLegend();
+renderChapters();
+renderModifiers();
+if (!DATA.modifiers.length) { const el=document.getElementById('modifiers'); if (el) el.style.display='none'; }
+renderDecisions();
+updateText();
+updateFigures();
+updateHeroLabel();
+initObservers();
+onScroll();
+
+</script>
+</body>
+</html>

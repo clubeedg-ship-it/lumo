@@ -1,0 +1,162 @@
+{
+ "command": "ce cost compare",
+ "tier": "R",
+ "declaration": {
+  "name": "cost compare",
+  "tier": "R",
+  "summary": "Side-by-side totals and categories of cost scenarios",
+  "args": [],
+  "flags": [
+   {
+    "name": "scenario",
+    "type": "list",
+    "desc": "A,B[,C]"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "scenario": {
+      "description": "A,B[,C]",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "categories": {
+    "additionalProperties": {
+     "additionalProperties": {
+      "type": "number"
+     },
+     "type": "object"
+    },
+    "type": "object"
+   },
+   "scenarios": {
+    "items": {
+     "properties": {
+      "cost": {
+       "type": "number"
+      },
+      "margin": {
+       "type": "number"
+      },
+      "price": {
+       "type": "number"
+      },
+      "price_delta_vs_first": {
+       "type": "number"
+      },
+      "scenario": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "cost",
+      "margin",
+      "price",
+      "price_delta_vs_first",
+      "scenario"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "categories",
+   "scenarios"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "categories": {
+   "contingency": {
+    "base": "number",
+    "lean": "number"
+   },
+   "labour": {
+    "base": "number",
+    "lean": "number"
+   },
+   "materials": {
+    "base": "number",
+    "lean": "number"
+   },
+   "transport": {
+    "base": "number",
+    "lean": "number"
+   }
+  },
+  "scenarios": [
+   {
+    "cost": "number",
+    "margin": "number",
+    "price": "number",
+    "price_delta_vs_first": "number",
+    "scenario": "string"
+   }
+  ]
+ }
+}

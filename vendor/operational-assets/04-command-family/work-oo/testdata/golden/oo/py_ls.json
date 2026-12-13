@@ -1,0 +1,110 @@
+{
+ "command": "oo py ls",
+ "tier": "R",
+ "declaration": {
+  "name": "py ls",
+  "tier": "R",
+  "summary": "Known python virtual environments",
+  "args": [],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "venvs": {
+    "items": {
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "ok": {
+       "type": "boolean"
+      },
+      "path": {
+       "type": "string"
+      },
+      "python_version": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "ok",
+      "path"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "venvs"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "venvs": [
+   {
+    "name": "string",
+    "ok": "bool",
+    "path": "string"
+   }
+  ]
+ }
+}

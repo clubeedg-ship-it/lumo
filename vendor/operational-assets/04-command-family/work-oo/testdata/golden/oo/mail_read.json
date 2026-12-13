@@ -1,0 +1,241 @@
+{
+ "command": "oo mail read",
+ "tier": "R",
+ "declaration": {
+  "name": "mail read",
+  "tier": "R",
+  "summary": "Read one message (id as printed by search); attachments become handles",
+  "args": [
+   {
+    "name": "id",
+    "type": "string",
+    "desc": "account/folder/uid",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "thread",
+    "type": "bool",
+    "desc": "also list messages with the same subject"
+   },
+   {
+    "name": "attachments",
+    "type": "bool",
+    "desc": "fetch attachments into handles"
+   }
+  ],
+  "needs": [
+   "mailgate"
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "id": {
+      "description": "account/folder/uid",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "attachments": {
+      "description": "fetch attachments into handles",
+      "type": "boolean"
+     },
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "thread": {
+      "description": "also list messages with the same subject",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "attachments": {
+    "items": {
+     "properties": {
+      "error": {
+       "type": "string"
+      },
+      "filename": {
+       "type": "string"
+      },
+      "handle": {
+       "type": "string"
+      },
+      "index": {
+       "type": "integer"
+      },
+      "size": {},
+      "text_handle": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "index"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "body": {
+    "type": "string"
+   },
+   "body_handle": {
+    "type": "string"
+   },
+   "date": {
+    "type": "string"
+   },
+   "from": {
+    "type": "string"
+   },
+   "id": {
+    "type": "string"
+   },
+   "message_id": {
+    "type": "string"
+   },
+   "subject": {
+    "type": "string"
+   },
+   "thread": {
+    "items": {
+     "properties": {
+      "account": {
+       "type": "string"
+      },
+      "date": {
+       "type": "string"
+      },
+      "folder": {
+       "type": "string"
+      },
+      "from": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "seen": {
+       "type": "boolean"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      },
+      "uid": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account",
+      "date",
+      "folder",
+      "from",
+      "id",
+      "seen",
+      "subject",
+      "to",
+      "uid"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "to": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "attachments",
+   "body",
+   "body_handle",
+   "date",
+   "from",
+   "id",
+   "message_id",
+   "subject",
+   "to"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "attachments": "[]",
+  "body": "string",
+  "body_handle": "string",
+  "date": "string",
+  "from": "string",
+  "id": "string",
+  "message_id": "string",
+  "subject": "string",
+  "thread": [
+   {
+    "account": "string",
+    "date": "string",
+    "folder": "string",
+    "from": "string",
+    "id": "string",
+    "seen": "bool",
+    "subject": "string",
+    "to": "string",
+    "uid": "string"
+   }
+  ],
+  "to": "string"
+ }
+}

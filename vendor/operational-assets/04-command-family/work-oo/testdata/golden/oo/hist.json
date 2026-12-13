@@ -1,0 +1,188 @@
+{
+ "command": "oo hist",
+ "tier": "R",
+ "declaration": {
+  "name": "hist",
+  "tier": "R",
+  "summary": "Search past Hermes sessions and tool calls (all profiles' state.db, read-only)",
+  "args": [
+   {
+    "name": "query",
+    "type": "string",
+    "desc": "text to find",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "since",
+    "type": "duration",
+    "desc": "only newer than this, e.g. 7d",
+    "default": "7d"
+   },
+   {
+    "name": "session",
+    "type": "string",
+    "desc": "session id prefix"
+   },
+   {
+    "name": "tool",
+    "type": "string",
+    "desc": "tool name"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "query": {
+      "description": "text to find",
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "session": {
+      "description": "session id prefix",
+      "type": "string"
+     },
+     "since": {
+      "default": "7d",
+      "description": "only newer than this, e.g. 7d",
+      "type": "string"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "tool": {
+      "description": "tool name",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "databases": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "hits": {
+    "items": {
+     "properties": {
+      "profile": {
+       "type": "string"
+      },
+      "role": {
+       "type": "string"
+      },
+      "session": {
+       "type": "string"
+      },
+      "snippet": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "tool": {
+       "type": "string"
+      },
+      "when": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "profile",
+      "role",
+      "session",
+      "snippet",
+      "when"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "query": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "count",
+   "databases",
+   "hits",
+   "query"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "databases": [
+   "string"
+  ],
+  "hits": [
+   {
+    "profile": "string",
+    "role": "string",
+    "session": "string",
+    "snippet": "string",
+    "title": "string",
+    "when": "string"
+   }
+  ],
+  "query": "string"
+ }
+}

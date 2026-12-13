@@ -1,0 +1,144 @@
+{
+ "command": "ce price ls",
+ "tier": "R",
+ "declaration": {
+  "name": "price ls",
+  "tier": "R",
+  "summary": "Price book (project entries override the global one)",
+  "args": [],
+  "flags": [
+   {
+    "name": "item",
+    "type": "string",
+    "desc": "regular expression on the item"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "item": {
+      "description": "regular expression on the item",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "prices": {
+    "items": {
+     "properties": {
+      "expired": {
+       "type": "boolean"
+      },
+      "item": {
+       "type": "string"
+      },
+      "price": {
+       "type": "number"
+      },
+      "source": {
+       "type": "string"
+      },
+      "supplier": {
+       "type": "string"
+      },
+      "unit": {
+       "type": "string"
+      },
+      "valid_until": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "expired",
+      "item",
+      "price",
+      "source",
+      "unit"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "count",
+   "prices"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "prices": [
+   {
+    "expired": "bool",
+    "item": "string",
+    "price": "number",
+    "source": "string",
+    "supplier": "string",
+    "unit": "string",
+    "valid_until": "string"
+   }
+  ]
+ }
+}

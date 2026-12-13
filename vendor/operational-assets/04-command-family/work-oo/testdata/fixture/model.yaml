@@ -1,0 +1,29 @@
+schema: 1
+name: Fixture wardrobe
+units: mm
+params:
+  width: 2400
+  depth: 600
+  height: 2100
+  t: 18
+  plinth: 80
+  back: 8
+materials:
+  PLY18: {item: PLY18-2500x1250, kind: sheet, thickness: 18, sheet: [2500, 1250], color: "#d9c3a0", grain: true}
+  PLY8: {item: PLY8-2500x1250, kind: sheet, thickness: 8, sheet: [2500, 1250], color: "#c9b48c"}
+  BEAM: {item: PINE-45x45, kind: linear, unit: m, color: "#b08d57"}
+spec:
+  overall: [width, "depth + t", height]
+  tolerance: 2
+parts:
+  - {id: side-left, name: Side panel left, material: PLY18, size: [t, depth, "height - plinth"], at: [0, 0, plinth]}
+  - {id: side-right, name: Side panel right, material: PLY18, size: [t, depth, "height - plinth"], at: ["width - t", 0, plinth]}
+  - {id: top, name: Top panel, material: PLY18, size: ["width - 2*t", "depth - back", t], at: [t, back, "height - t"]}
+  - {id: bottom, name: Bottom panel, material: PLY18, size: ["width - 2*t", "depth - back", t], at: [t, back, plinth]}
+  - {id: shelf, name: Shelf, material: PLY18, size: ["width - 2*t", "depth - back - 20", t], at: [t, back, 500], count: 3, step: [0, 0, 450]}
+  - {id: back, name: Back panel, material: PLY8, size: ["width - 2*t", back, "(height - plinth) / 2"], at: [t, 0, plinth], count: 2, step: [0, 0, "(height - plinth) / 2"]}
+  - {id: door, name: Door, material: PLY18, size: ["(width - 2*t) / 2 - 2", t, "height - plinth - 4"], at: ["t + 1", "-t", "plinth + 2"], count: 2, step: ["(width - 2*t) / 2", 0, 0]}
+  - {id: plinth, name: Plinth beam, material: BEAM, size: ["width - 2*t", 45, plinth], at: [t, 40, 0], count: 2, step: [0, 460, 0]}
+hardware:
+  - {item: HINGE-110, desc: Concealed hinge 110 degree, qty: 6, unit: pc}
+  - {item: HANDLE-BAR, desc: Bar handle, qty: 2, unit: pc}

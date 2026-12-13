@@ -1,0 +1,24 @@
+{
+  "schema": "kira3d/spec@1",
+  "name": "Demo two-room apartment",
+  "units": "mm",
+  "notes": "Brief: living ~5x4 m + bedroom ~3.5x3 m, 2.7 m ceiling, entry door, interior door, 3 windows. Room polygons are WALL CENTRELINES; net (inner-face) sizes are checked via target.",
+  "defaults": {"wall_height": 2700, "exterior_wall_thickness": 200, "interior_wall_thickness": 120,
+               "door_height": 2100, "window_height": 1400, "window_sill": 900, "floor": "oak"},
+  "rooms": [
+    {"id": "living", "name": "Living room", "rect": [0, 0, 5200, 4200],
+     "target": {"net_width": 5000, "net_depth": 4000, "tol": 20}},
+    {"id": "bedroom", "name": "Bedroom", "rect": [5200, 0, 3700, 3200], "wall_color": "#E6E1D8",
+     "target": {"net_width": 3500, "net_depth": 3000, "tol": 20}}
+  ],
+  "doors": [
+    {"id": "D1-entry", "at": [1000, 0], "width": 900, "opens_into": "living", "hinge": "min", "kind": "entry"},
+    {"id": "D2-bedroom", "at": [5200, 1600], "width": 800, "opens_into": "bedroom", "hinge": "min", "kind": "interior"}
+  ],
+  "windows": [
+    {"id": "W1-living-N", "at": [2600, 4200], "width": 2000},
+    {"id": "W2-living-W", "at": [0, 2400], "width": 1200},
+    {"id": "W3-bedroom-S", "at": [7800, 0], "width": 1200}
+  ],
+  "render": {"views": ["plan", "axo", "eye:living", "eye:bedroom"]}
+}

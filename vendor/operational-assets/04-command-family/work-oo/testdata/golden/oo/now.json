@@ -1,0 +1,122 @@
+{
+ "command": "oo now",
+ "tier": "R",
+ "declaration": {
+  "name": "now",
+  "tier": "R",
+  "summary": "UTC time, local time, weekday",
+  "args": [],
+  "flags": [
+   {
+    "name": "tz",
+    "type": "string",
+    "desc": "IANA zone, e.g. Europe/Amsterdam"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "tz": {
+      "description": "IANA zone, e.g. Europe/Amsterdam",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "date": {
+    "type": "string"
+   },
+   "iso_week": {
+    "type": "integer"
+   },
+   "local": {
+    "type": "string"
+   },
+   "tz": {
+    "type": "string"
+   },
+   "unix": {
+    "type": "integer"
+   },
+   "utc": {
+    "type": "string"
+   },
+   "weekday": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "date",
+   "iso_week",
+   "local",
+   "tz",
+   "unix",
+   "utc",
+   "weekday"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "date": "string",
+  "iso_week": "number",
+  "local": "string",
+  "tz": "string",
+  "unix": "number",
+  "utc": "string",
+  "weekday": "string"
+ }
+}

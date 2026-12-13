@@ -1,0 +1,199 @@
+{
+ "command": "oo shot",
+ "tier": "R",
+ "declaration": {
+  "name": "shot",
+  "tier": "R",
+  "summary": "Screenshots of a url, html file, pdf or glb as PNG handles",
+  "args": [
+   {
+    "name": "source",
+    "type": "string",
+    "desc": "http(s) URL, .html, .pdf or .glb path/handle",
+    "required": true
+   }
+  ],
+  "flags": [
+   {
+    "name": "viewport",
+    "type": "list",
+    "desc": "WxH,… for url/html (default 1280x800)"
+   },
+   {
+    "name": "pages",
+    "type": "string",
+    "desc": "A-B page range for pdf"
+   },
+   {
+    "name": "views",
+    "type": "list",
+    "desc": "front,iso,top,side for glb (default front,iso,top)"
+   },
+   {
+    "name": "wait-for",
+    "type": "string",
+    "desc": "CSS selector to wait for (url/html)"
+   },
+   {
+    "name": "full",
+    "type": "bool",
+    "desc": "full page height (url/html)"
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "source": {
+      "description": "http(s) URL, .html, .pdf or .glb path/handle",
+      "type": "string"
+     }
+    },
+    "required": [
+     "source"
+    ],
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "full": {
+      "description": "full page height (url/html)",
+      "type": "boolean"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "pages": {
+      "description": "A-B page range for pdf",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     },
+     "viewport": {
+      "description": "WxH,… for url/html (default 1280x800)",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "views": {
+      "description": "front,iso,top,side for glb (default front,iso,top)",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "wait-for": {
+      "description": "CSS selector to wait for (url/html)",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "kind": {
+    "type": "string"
+   },
+   "pages": {
+    "type": "integer"
+   },
+   "shots": {
+    "items": {
+     "properties": {
+      "bytes": {
+       "type": "integer"
+      },
+      "handle": {
+       "type": "string"
+      },
+      "height": {
+       "type": "integer"
+      },
+      "label": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      },
+      "width": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "bytes",
+      "handle",
+      "label",
+      "path"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "source": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "kind",
+   "shots",
+   "source"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "kind": "string",
+  "shots": [
+   {
+    "bytes": "number",
+    "handle": "string",
+    "height": "number",
+    "label": "string",
+    "path": "string",
+    "width": "number"
+   }
+  ],
+  "source": "string"
+ }
+}

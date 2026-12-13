@@ -1,0 +1,141 @@
+{
+ "command": "oo snap ls",
+ "tier": "R",
+ "declaration": {
+  "name": "snap ls",
+  "tier": "R",
+  "summary": "List snapshots, optionally only those covering a path",
+  "args": [
+   {
+    "name": "path",
+    "type": "path"
+   }
+  ],
+  "flags": [],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {
+     "path": {
+      "description": "",
+      "type": "string"
+     }
+    },
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "count": {
+    "type": "integer"
+   },
+   "snapshots": {
+    "items": {
+     "properties": {
+      "bytes": {
+       "type": "integer"
+      },
+      "created": {
+       "type": "string"
+      },
+      "files": {
+       "type": "integer"
+      },
+      "label": {
+       "type": "string"
+      },
+      "paths": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "snapshot": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "bytes",
+      "created",
+      "files",
+      "paths",
+      "snapshot"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "count",
+   "snapshots"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "count": "number",
+  "snapshots": [
+   {
+    "bytes": "number",
+    "created": "string",
+    "files": "number",
+    "label": "string",
+    "paths": [
+     "string"
+    ],
+    "snapshot": "string"
+   }
+  ]
+ }
+}

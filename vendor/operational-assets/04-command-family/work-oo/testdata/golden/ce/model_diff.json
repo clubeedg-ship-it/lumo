@@ -1,0 +1,169 @@
+{
+ "command": "ce model diff",
+ "tier": "R",
+ "declaration": {
+  "name": "model diff",
+  "tier": "R",
+  "summary": "Changed parts and dimensions between two built revisions",
+  "args": [],
+  "flags": [
+   {
+    "name": "rev",
+    "type": "string",
+    "desc": "revision number (give it twice: --rev A --rev B)",
+    "repeat": true
+   }
+  ],
+  "dry_run": false
+ },
+ "input_schema": {
+  "properties": {
+   "args": {
+    "properties": {},
+    "required": null,
+    "type": "object"
+   },
+   "flags": {
+    "properties": {
+     "bytes": {
+      "description": "max bytes of inline content (default 4000)",
+      "type": "integer"
+     },
+     "dry-run": {
+      "description": "plan only, never mutate (all W/S/D)",
+      "type": "boolean"
+     },
+     "fields": {
+      "description": "keep only these fields (JMESPath)",
+      "type": "string"
+     },
+     "limit": {
+      "description": "max items (default 20)",
+      "type": "integer"
+     },
+     "on": {
+      "description": "run on another host (host-aware commands)",
+      "type": "string"
+     },
+     "output": {
+      "description": "output format",
+      "enum": [
+       "json",
+       "text",
+       "yaml"
+      ],
+      "type": "string"
+     },
+     "project": {
+      "description": "project slug (default: project of the cwd)",
+      "type": "string"
+     },
+     "quiet": {
+      "description": "quiet",
+      "type": "boolean"
+     },
+     "rev": {
+      "description": "revision number (give it twice: --rev A --rev B)",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "timeout": {
+      "description": "e.g. 30s, 5m",
+      "type": "string"
+     },
+     "verbose": {
+      "description": "verbose",
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "type": "object"
+ },
+ "output_schema": {
+  "properties": {
+   "bbox_a_mm": {
+    "items": {
+     "type": "number"
+    },
+    "type": "array"
+   },
+   "bbox_b_mm": {
+    "items": {
+     "type": "number"
+    },
+    "type": "array"
+   },
+   "changes": {
+    "items": {
+     "properties": {
+      "change": {
+       "type": "string"
+      },
+      "detail": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "change",
+      "id"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "identical": {
+    "type": "boolean"
+   },
+   "param_changes": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "rev_a": {
+    "type": "integer"
+   },
+   "rev_b": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "bbox_a_mm",
+   "bbox_b_mm",
+   "changes",
+   "identical",
+   "param_changes",
+   "rev_a",
+   "rev_b"
+  ],
+  "type": "object"
+ },
+ "data_shape": {
+  "bbox_a_mm": [
+   "number"
+  ],
+  "bbox_b_mm": [
+   "number"
+  ],
+  "changes": [
+   {
+    "change": "string",
+    "detail": "string",
+    "id": "string"
+   }
+  ],
+  "identical": "bool",
+  "param_changes": [
+   "string"
+  ],
+  "rev_a": "number",
+  "rev_b": "number"
+ }
+}
